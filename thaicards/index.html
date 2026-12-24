@@ -76,6 +76,7 @@ img{max-width:100%}
   <div class="pick-head">
     <h2 id="pick-h" tabindex="-1">What do you want to practise?</h2>
     <p>Tap chapters and topics to turn them on or off, then start. Your last choice is remembered.</p>
+    <p class="pick-prog" id="pick-prog"></p>
     <p class="pick-tools"><button class="mini" data-pickall="1">Select everything</button><button class="mini" data-pickall="0">Clear everything</button></p>
   </div>
   <div class="groups" id="groups"></div>
@@ -245,12 +246,13 @@ html.has-voice .say{display:inline-block}
 .listfoot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;color:var(--muted);font-size:.9rem}
 @media (max-width:520px){.row{grid-template-columns:44px minmax(0,1fr) auto}.row img,.row .noimg{width:44px;height:44px;grid-row:1/3}.row .mid{grid-column:2}.row .encol{grid-column:2}.side{grid-row:1/3;grid-column:3}}
 </style>
-<p class="lead">Every card in the quiz, grouped by section. <b>BananaThai INT1</b> cards come from your slides and show their slide number; where a slide's romanization disagrees with the rest of the deck, the card uses the deck's usual spelling and its note shows what the slide prints. <b>My notes &amp; videos</b> cards come from your study notes and the videos you asked about, and keep the romanization they were written in, so a word that is in both sections can be spelled two ways; its row says where else it appears. Most English meanings are mine, and so are the explanations: open Explain on any row to see a card broken down word by word, a note on how it's used, and an example. A yellow <span class="badge">added</span> badge marks Thai that is not printed on the slides at all. Rows labelled <b>drill</b> in Classifiers are counting phrases I built from that topic's examples; in the quiz they ask you to pick the classifier. Rating a card Good or Easy three times in a row fills its dots, and the line under them shows when it is next due.</p>
+<p class="lead">Every card in the quiz, grouped by section. <b>BananaThai INT1</b> cards come from your slides and show their slide number; where a slide's romanization disagrees with the rest of the deck, the card uses the deck's usual spelling and its note shows what the slide prints. <b>My notes &amp; videos</b> cards come from your study notes and the videos you asked about, and keep the romanization they were written in, so a word that is in both sections can be spelled two ways; its row says where else it appears. Most English meanings are mine, and so are the explanations: open Explain on any row to see a card broken down word by word, a note on how it's used, and an example. A yellow <span class="badge">added</span> badge marks Thai that is not printed on the slides at all. Rows labelled <b>drill</b> in Classifiers are counting phrases I built from that topic's examples; in the quiz they ask you to pick the classifier. Rating a card Good or Easy three times in a row fills its dots, and the line under them shows when it is next due. <b>Usage drills</b> give an English sentence and the Thai sentence with a gap, and you pick the expression that fits; Explain on a drill row shows why each choice fits or does not.</p>
 <div class="find">
   <input id="q" type="search" placeholder="Search Thai, romanization or English" aria-label="Search the word list" autocomplete="off">
   <button class="chip" id="f-all" data-filter="all" aria-pressed="true">All</button>
   <button class="chip" id="f-w" data-filter="w" aria-pressed="false">Words</button>
   <button class="chip" id="f-p" data-filter="p" aria-pressed="false">Phrases</button>
+  <button class="chip" id="f-u" data-filter="u" aria-pressed="false">Drills</button>
 </div>
 <div class="find" id="f-sec" role="group" aria-label="Sections to show"></div>
 <p class="count" id="count">869 cards</p>
@@ -318,10 +320,27 @@ html.has-voice .say{display:inline-block}
 .r1{--c:var(--bad);--f:var(--bad-soft)}.r2{--c:var(--banana);--f:var(--surface)}.r3{--c:var(--teal);--f:var(--teal-soft)}.r4{--c:var(--good);--f:var(--good-soft)}
 .undo{border:0;background:none;padding:2px 0;margin-left:auto;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .due{font-size:.78rem;color:var(--muted);text-align:right}
+/* usage drills: the filled gap, and a note on every option */
+.fill{background:var(--teal-soft);border-bottom:.11em solid var(--teal);border-radius:2px 2px 0 0;padding:0 .12em}
+.whyl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.whyl li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 12px 9px;display:grid;gap:2px}
+.whyl .wk{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.whyl .wk .th{font-size:1.2rem}
+.whyl .wk .ro{color:var(--muted);font-size:.92rem}
+.whyl .wv{margin-left:auto;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.whyl li.yes{border-color:var(--good)}
+.whyl li.yes .wv{color:var(--good)}
+.whyl li.mine{border-color:var(--bad)}
+.whyl li.mine .wv{color:var(--bad)}
+.whyl p{margin:0;font-size:.94rem;line-height:1.55;max-width:68ch}
+/* start screen: what has been studied so far */
+.pick-head .pick-prog{margin-top:10px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pick-prog b{font-family:var(--display);margin-right:6px}
 /* romanization after Thai inside notes */
 .tro{font-style:italic;font-weight:500;letter-spacing:.01em}
 .fb-meta .tro,.note .tro{font-weight:400}
 </style>
+<script src="drills.js"></script>
 <script>
 // Sections are the card sets. A course section is one level (version) of that course; when a new level starts (INT2),
 // it gets its own entry here and its own cards, and everything below picks it up.
@@ -331,6 +350,9 @@ const SECTIONS = [
     chips:[null, 'First conversation', 'At a café', 'What and who', 'At the market', 'At a restaurant', 'Hobbies', 'Daily routine', 'Appointments']},
   {id:'notes', name:'My notes & videos', short:'My notes', note:'From your study notes and the videos you asked about', grpWord:'Topic', groups:[null, "Morning routine", "Goals & habits", "Time & questions", "Describing", "Verbs", "People & places", "Weather", "Days & work", "Daily routine", "Classifiers", "Colors", "Food & drink", "Animals", "Clothes", "Getting around", "Beach", "Where things are", "Phrases", "Sentences"]}
 ];
+// Usage drills (drills.js, written by store/thaicards/drills/build.py) are a third section: gap sentences, each with its own set of look-alike answers
+const DRILLS = Array.isArray(window.DRILLS) ? window.DRILLS : [];
+if (DRILLS.length) SECTIONS.push({id:'use', name:'Usage drills', short:'Drills', note:'Pick the expression that fits the sentence', grpWord:'Set', groups: window.DRILL_SETS});
 SECTIONS.forEach(S => { if (!S.chips) S.chips = S.groups; S.n = S.groups.length - 1; });
 const SEC = Object.fromEntries(SECTIONS.map(S => [S.id, S]));
 const ALLGR = id => Array.from({length: SEC[id].n}, (_, i) => i + 1);
@@ -1208,10 +1230,11 @@ const BANK = [
 {"id":"nf85305","sec":"notes","gr":19,"k":"p","g":"ph","th":"บ้านใหญ่มาก","ro":"bâan yài mâak","en":"The house is very big."},
 {"id":"ne56d71","sec":"notes","gr":19,"k":"p","g":"ph","th":"เขาออกไปโดยที่ไม่บอกใคร","ro":"khǎo àwk pai dooi thîi mâi bàwk khrai","en":"He left without telling anyone."}
 ];
+BANK.push(...DRILLS);
 // Explanations live in explanations.json, one record per card: id, p = parts [Thai, romanization, meaning], n = note, e = example [Thai, romanization, English]
 let EX = {};
 // roman.json: for each section, the romanization of every Thai word or phrase used inside a note, in that section's spelling
-let RO = {};
+let RO = {use: window.DRILL_RO || {}};
 const byId = Object.fromEntries(BANK.map(c => [c.id, c]));
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -1224,13 +1247,21 @@ function alsoIn(c){ const o = (byTh[c.th] || []).find(d => d.sec !== c.sec); ret
 const KEY = 'int1-thai-quiz:v1';
 const DIRS = {t2e:'Thai → English', e2t:'English → Thai', mix:'both ways', pic:'pictures', listen:'listening'};
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
-function persist(){ try { localStorage.setItem(KEY, JSON.stringify({settings: state.settings, stats: state.stats})); } catch(e){} }
+function persist(){ const j = JSON.stringify({settings: state.settings, stats: state.stats, log: state.log}); try { localStorage.setItem(KEY, j); } catch(e){} mirror(j); }
+/* In the iPhone app the web view's storage is not a safe place on its own (iOS may clear it), so the shell keeps the same
+   JSON in a file: the ProgressStore plugin in ios-app-thaicards. On the web there is no plugin and none of this runs. */
+const shellStore = () => { const C = window.Capacitor; return (C && C.Plugins && C.Plugins.ProgressStore) || null; };
+let mirrorOn = false, mirrorT = null, mirrorJ = null;   // mirrorOn: the shell's copy has been read, so it is safe to write over it
+function mirrorNow(){ clearTimeout(mirrorT); mirrorT = null; const P = shellStore(); if (!P || !mirrorOn || mirrorJ == null) return; const j = mirrorJ; mirrorJ = null; try { Promise.resolve(P.set({value: j})).catch(() => {}); } catch(e){} }
+function mirror(j){ if (!shellStore()) return; mirrorJ = j; clearTimeout(mirrorT); mirrorT = setTimeout(mirrorNow, 600); }
+function streak(){ let t = today(), n = 0; if (!state.log[t]) t--; while (state.log[t]){ n++; t--; } return n; }   // days in a row with at least one rating, counting today or up to yesterday
 const saved = load();
 const state = {
   view: 'play',
   mode: 'pick',                    // pick = the start screen where topics are chosen, play = a round
   settings: {v: 3, gr: Object.fromEntries(SECTIONS.map(S => [S.id, ALLGR(S.id)])), kinds:['w','p'], dir:'mix', show:'both', len:'20'},   // gr: chapters/topics switched on in each section; an empty list leaves the section out
   stats: (saved.stats && typeof saved.stats === 'object') ? saved.stats : {},
+  log: (saved.log && typeof saved.log === 'object' && !Array.isArray(saved.log)) ? saved.log : {},   // answers rated on each day (day number -> count)
   round: null, filter: 'all', secFilter: 'all', query: ''
 };
 function applySettings(s){
@@ -1270,7 +1301,7 @@ function say(text){
 
 /* ---------- round logic ---------- */
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function selection(){ const s = state.settings; return BANK.filter(c => s.gr[c.sec].includes(c.gr) && s.kinds.includes(c.k)); }
+function selection(){ const s = state.settings; return BANK.filter(c => s.gr[c.sec].includes(c.gr) && (c.k === 'u' || s.kinds.includes(c.k))); }   // drills are switched by their own sets, not by Words / Phrases
 function pool(){ const p = selection(); return state.settings.dir === 'pic' ? p.filter(c => c.img) : p; }
 /* spaced repetition, Anki style. Each card's stats hold iv = interval in days, ef = ease, due = day number it is next due,
    l = 1 while it is being learned or relearned. A new day starts at 4 am local time. */
@@ -1298,6 +1329,7 @@ function newRound(ids){
 }
 function clash(a, b){ return a.th === b.th || a.en === b.en || (a.img && a.img === b.img) || (a.q && b.q && a.q.split(',').some(t => b.q.split(',').includes(t))); }
 function makeOptions(c, dir){
+  if (dir === 'u') return shuffle(c.o.map((_, i) => '#' + i));      // a usage drill brings its own answers: '#' and the option's place in c.o
   if (dir === 'cz'){                                               // the right classifier plus three other classifier cards from the same topic
     const others = BANK.filter(d => d.sec === c.sec && d.gr === c.gr && d.k === 'w' && d.id !== c.cl && !(c.no || []).includes(d.id));
     return shuffle([c.cl, ...shuffle(others).slice(0, 3).map(d => d.id)]);
@@ -1315,6 +1347,7 @@ function pickDir(c){
   const d = state.settings.dir;
   if (d === 'listen') return 'lis';
   if (d === 'pic') return Math.random() < 0.5 ? 'p2t' : 't2p';
+  if (c.k === 'u') return 'u';                                     // usage drills always ask for the expression that fits the gap
   if (c.cz) return 'cz';                                           // drill cards always ask for the classifier
   if (d === 'mix') return Math.random() < 0.5 ? 't2e' : 'e2t';
   return d;
@@ -1326,6 +1359,7 @@ function nextCard(){
   const dir = pickDir(c);
   r.cur = {id: c.id, dir, options: makeOptions(c, dir), picked: null, ok: null};
   if (dir === 'cz') r.cur.ans = c.cl;                              // the option that counts as right, when it is not the card itself
+  if (dir === 'u') r.cur.ans = '#' + c.o.findIndex(o => o.ok);
   render();
   if (dir === 'lis' && thVoice) say(c.th);
 }
@@ -1357,11 +1391,14 @@ function rate(g){
     s.iv = had ? 1 : 0; s.l = 1; s.due = today();
     if (g === 'again'){ r.again[id] = 1; r.queue.splice(Math.min(3, r.queue.length), 0, id); } else r.queue.push(id);
   }
+  const t = today(); state.log[t] = (state.log[t] || 0) + 1; r.undo.day = t;
+  for (const d in state.log) if (+d < t - 400) delete state.log[d];
   persist(); nextCard(); showCard();
 }
 function undo(){
   const u = state.round && state.round.undo; if (!u) return;
   if (u.stat) state.stats[u.id] = u.stat; else delete state.stats[u.id];
+  if (u.day != null && state.log[u.day] && --state.log[u.day] <= 0) delete state.log[u.day];
   state.round = JSON.parse(u.round); persist(); render(); showCard();
 }
 function showCard(){ const c = $('#card'); c.focus({preventScroll: true}); if (c.getBoundingClientRect().top < 0) $('#round').scrollIntoView(); }
@@ -1385,17 +1422,18 @@ function thaiSpans(s, sec){
     return `<span class="thi" lang="th">${m}</span>` + (ro && !there ? ` <span class="tro">${ro}</span>` : '');
   });
 }
-function explain(c){
-  const e = EX[c.id]; if (!e) return '';
+function explain(c, pk){           // pk: on a usage drill, the option picked (null in the Word list); when it is left out the notes on the options are not shown
+  const e = EX[c.id] || (c.xp ? {p: c.xp} : null); if (!e) return '';
   let h = '<div class="ex">';
-  if (e.p && e.p.length) h += `<p class="ex-h">${c.k === 'p' ? 'Word by word' : 'Parts of the word'}</p><div class="gl">` +
+  if (c.o && pk !== undefined) h += drillWhy(c, pk);
+  if (e.p && e.p.length) h += `<p class="ex-h">${c.k !== 'w' ? 'Word by word' : 'Parts of the word'}</p><div class="gl">` +
     e.p.map(([th, ro, g]) => `<span class="g"><span class="th" lang="th">${esc(th)}</span><span class="ro">${esc(ro)}</span><span class="gm">${thaiSpans(g, c.sec)}</span></span>`).join('') + '</div>';
   if (e.n) h += `<p class="ex-n">${thaiSpans(e.n, c.sec)}</p>`;
   if (e.e) h += `<p class="ex-h">Example</p><p class="ex-e"><span class="th" lang="th">${esc(e.e[0])}</span><span class="ro">${esc(e.e[1])}</span><span class="en">${esc(e.e[2])}</span><button class="say" data-say="${esc(e.e[0])}">Hear it</button></p>`;
   return h + '</div>';
 }
 function explainText(c){
-  const e = EX[c.id] || {};
+  const e = EX[c.id] || (c.xp ? {p: c.xp, n: c.o.map(o => `${o.th} ${o.ro}: ${o.ok ? 'fits' : 'not here'}. ${o.why}`).join(' ')} : {});
   return [e.p && e.p.length ? e.p.map(([th, ro, g]) => `${th} ${ro} = ${g}`).join('; ') : '', e.n || '', e.e ? `Example: ${e.e[0]} (${e.e[1]}) ${e.e[2]}` : ''].filter(Boolean).join(' | ');
 }
 function count(f){ return BANK.filter(f).length; }
@@ -1410,7 +1448,8 @@ function buildControls(){
 function secSummary(S){
   const g = state.settings.gr[S.id];
   if (S.grpWord === 'Chapter') return g.length === S.n ? `${S.short} all chapters` : `${S.short} ch ${g.join(', ')}`;
-  return g.length === S.n ? `${S.short}, all topics` : g.length <= 2 ? `${S.short}: ${g.map(n => S.groups[n]).join(', ')}` : `${S.short}, ${g.length} topics`;
+  const w = S.grpWord.toLowerCase() + 's';
+  return g.length === S.n ? `${S.short}, all ${w}` : g.length <= 2 ? `${S.short}: ${g.map(n => S.groups[n]).join(', ')}` : `${S.short}, ${g.length} ${w}`;
 }
 function renderControls(){
   const s = state.settings;
@@ -1439,6 +1478,10 @@ function renderControls(){
   $('#go').disabled = !p.length;
   $('#go').textContent = live ? 'Start new round' : 'Start round';
   $('#resume').hidden = !live;
+  const pp = $('#pick-prog');
+  if (pp){ const all = tally(BANK), seen = all.due + all.later, td = state.log[today()] || 0, st = streak();
+    pp.innerHTML = seen ? `<b>Your progress</b>${seen} of ${BANK.length} cards studied · ${mastered(BANK)} mastered · ${all.due} due today` + (td ? ` · ${td} answered today` : '') + (st > 1 ? ` · ${st} days in a row` : '')
+      : '<b>Your progress</b>Nothing studied yet. Every rating is saved on this device.'; }
 }
 function renderStatus(){
   const r = state.round; const firsts = Object.values(r.first);
@@ -1446,10 +1489,50 @@ function renderStatus(){
   $('#bar').style.width = (100 * r.learned.length / Math.max(1, r.total)) + '%';
 }
 const whereTag = c => `<span class="where">${c.sec === 'int1' ? `INT1 · Chapter ${c.gr}` : `${esc(SEC[c.sec].short)} · ${esc(SEC[c.sec].groups[c.gr])}`}</span>`;
+/* usage drills: an English sentence, the Thai with a gap, and the drill's own set of expressions that get mixed up */
+function gapLine(c, mode){         // the sentence with its gap
+  const th = `<span class="th" lang="th">${esc(c.gap[0]).replace('{}', GAP)}</span>`, ro = `<span class="ro${mode === 'roman' ? ' solo' : ''}">${esc(c.gap[1]).replace('{}', GAP)}</span>`;
+  return mode === 'thai' ? th : mode === 'roman' ? ro : th + ro;
+}
+function filled(c){                // the whole sentence, with the part that was the gap marked
+  const m = (s, [a, b]) => esc(s.slice(0, a)) + '<span class="fill">' + esc(s.slice(a, b)) + '</span>' + esc(s.slice(b));
+  return `<span class="th" lang="th">${m(c.th, c.hl[0])}</span><span class="ro">${m(c.ro, c.hl[1])}</span>`;
+}
+function drillWhy(c, pk){          // a note on every option: the one that fits, then the one picked, then the rest
+  const rank = i => c.o[i].ok ? 0 : '#' + i === pk ? 1 : 2, order = c.o.map((o, i) => i).sort((a, b) => rank(a) - rank(b));
+  return `<p class="ex-h">${pk ? 'Why' : 'The choice'}</p><ul class="whyl">` + order.map(i => { const o = c.o[i], mine = '#' + i === pk && !o.ok;
+    return `<li class="${o.ok ? 'yes' : mine ? 'mine' : ''}"><span class="wk">${word(o, 'both')}<span class="wv">${o.ok ? 'Fits' : mine ? 'Your pick' : 'Not here'}</span></span><p>${thaiSpans(o.why, c.sec)}</p></li>`; }).join('') + '</ul>';
+}
+function rateBar(q){
+  const pl = plan(q.id), sug = q.ok ? 'good' : 'again';
+  return `<div class="rate" role="group" aria-label="Rate this card"><p>How well did you know it?</p><div class="rate-b">` + ['again','hard','good','easy'].map((g, i) =>
+    `<button class="r${i + 1}${g === sug ? ' sug' : ''}" data-rate="${g}">${g[0].toUpperCase() + g.slice(1)}<small>${pl[g] ? span(pl[g]) : g === 'again' ? 'soon' : 'this round'}</small></button>`).join('') + `</div></div>`;
+}
+function drillCard(c, q, show, where){
+  const answered = !!q.picked;
+  let h = `<p class="ask">Which one fits the gap? ${where}</p><div class="en-big">${esc(c.en)}</div>`;
+  h += `<div class="word-big phrase">${answered ? filled(c) : gapLine(c, show)}</div><div class="under"></div>`;
+  h += `<div class="opts${c.o.some(o => o.ro.length > 20) ? ' long' : ''}">` + q.options.map((id, i) => {
+    const o = c.o[+id.slice(1)]; let cls = 'opt tag';
+    if (answered) cls += id === q.ans ? ' right' : id === q.picked ? ' wrong' : ' dim';
+    return `<button class="${cls}" data-pick="${id}" ${answered ? 'disabled' : ''}>${word(o, answered ? 'both' : show)}${answered ? '' : `<kbd>${i + 1}</kbd>`}</button>`;
+  }).join('') + `</div>`;
+  if (answered){
+    h += `<div class="fb ${q.ok ? 'ok' : 'no'}" role="status">
+      <p class="fb-head">${q.ok ? 'Correct' : 'Not this one'}</p>
+      <div class="fb-main"><p class="fb-word">${filled(c)}<span class="en">${esc(c.en)}</span></p></div>
+      ${explain(c, q.picked)}
+      <p class="fb-meta">${esc(SEC[c.sec].name)} · ${esc(SEC[c.sec].groups[c.gr])}</p>
+      <div class="fb-actions"><button class="say" data-say="${esc(c.th)}">Hear it</button></div>
+    </div>` + rateBar(q);
+  }
+  return h;
+}
 function renderCard(){
   const r = state.round, q = r.cur, show = state.settings.show;
   if (!q){ renderDone(); return; }
-  const c = byId[q.id], answered = !!q.picked, phrase = c.k === 'p', where = whereTag(c), ans = q.ans || q.id;
+  const c = byId[q.id], answered = !!q.picked, phrase = c.k !== 'w', where = whereTag(c), ans = q.ans || q.id;
+  if (q.dir === 'u'){ $('#card').innerHTML = drillCard(c, q, show, where); return; }
   let h = '';
   if (q.dir === 't2e'){
     h += `<p class="ask">${phrase ? 'What does this phrase mean?' : 'What does this mean?'} ${where}</p>`;
@@ -1542,7 +1625,7 @@ function renderWords(){
       sh += `<h3 class="deck-h">${S.grpWord === 'Chapter' ? `Chapter ${g} · ` : ''}${esc(S.groups[g])} <small>${cs.length} ${cs.length === 1 ? 'card' : 'cards'}, ${mastered(all)} of ${all.length} mastered</small></h3><div class="rows">`;
       for (const c of cs){
         const st = state.stats[c.id] || {s:0}, also = alsoIn(c);
-        sh += `<div class="row">${c.img ? img(c, c.en) : `<span class="noimg">${c.cz ? 'drill' : c.k === 'p' ? 'phrase' : 'word'}</span>`}
+        sh += `<div class="row">${c.img ? img(c, c.en) : `<span class="noimg">${c.cz || c.k === 'u' ? 'drill' : c.k === 'p' ? 'phrase' : 'word'}</span>`}
           <div class="mid"><span class="th" lang="th">${esc(c.th)}</span><span class="ro">${esc(c.ro)}</span></div>
           <div class="encol"><span class="en">${esc(c.en)}</span> ${c.x ? '<span class="badge">added</span>' : ''}${c.s ? `<span class="meta">Slide ${c.s}</span>` : ''}${also ? `<span class="meta">${esc(also)}</span>` : ''}</div>
           <div class="side"><span class="pips" aria-label="${st.s} of 3 rated Good or Easy in a row">${[0,1,2].map(i => `<i class="${i < st.s ? 'on' : ''}"></i>`).join('')}</span><span class="due">${dueText(c.id)}</span><button class="say" data-say="${esc(c.th)}">Hear it</button></div>
@@ -1608,13 +1691,13 @@ document.addEventListener('click', e => {
   else if (act === 'again'){ newRound(); }
   else if (act === 'missed'){ newRound(state.lastMissed); }
   else if (b.id === 'reset'){
-    if (b.dataset.armed){ state.stats = {}; persist(); delete b.dataset.armed; b.textContent = 'Progress cleared'; renderWords(); }
+    if (b.dataset.armed){ state.stats = {}; state.log = {}; persist(); mirrorNow(); renderControls(); delete b.dataset.armed; b.textContent = 'Progress cleared'; renderWords(); }
     else { b.dataset.armed = '1'; b.textContent = 'Tap again to clear dots and due dates'; }
   }
 });
 document.addEventListener('toggle', e => {
   const d = e.target; if (!d.matches || !d.matches('details[data-ex]') || !d.open || d.dataset.filled) return;
-  d.insertAdjacentHTML('beforeend', explain(byId[d.dataset.ex])); d.dataset.filled = '1';
+  d.insertAdjacentHTML('beforeend', explain(byId[d.dataset.ex], null)); d.dataset.filled = '1';
 }, true);
 document.addEventListener('input', e => { if (e.target.id === 'q'){ state.query = e.target.value; renderWords(); } });
 document.addEventListener('keydown', e => {
@@ -1625,16 +1708,17 @@ document.addEventListener('keydown', e => {
   if (n >= 0 && q.options[n]){ e.preventDefault(); pick(q.options[n]); }
 });
 addEventListener('hashchange', () => { state.view = location.hash === '#words' ? 'words' : 'play'; renderView(); });
-addEventListener('claude:export', e => { try { e.detail.setRows('#wordlist', BANK.map(c => ({Section: SEC[c.sec].name, 'Chapter or topic': c.sec === 'int1' ? String(c.gr) : SEC[c.sec].groups[c.gr], Kind: c.cz ? 'classifier drill' : c.k === 'p' ? 'phrase' : 'word', Thai: c.th, Romanization: c.ro, English: c.en, Slide: c.s ? String(c.s) : '', Note: [c.x ? 'Thai not printed on the slides' : '', c.n || '', alsoIn(c)].filter(Boolean).join(' '), Explanation: explainText(c)}))); } catch(_){} });
+addEventListener('claude:export', e => { try { e.detail.setRows('#wordlist', BANK.map(c => ({Section: SEC[c.sec].name, 'Chapter or topic': c.sec === 'int1' ? String(c.gr) : SEC[c.sec].groups[c.gr], Kind: c.cz ? 'classifier drill' : c.k === 'u' ? 'usage drill' : c.k === 'p' ? 'phrase' : 'word', Thai: c.th, Romanization: c.ro, English: c.en, Slide: c.s ? String(c.s) : '', Note: [c.x ? 'Thai not printed on the slides' : '', c.n || '', alsoIn(c)].filter(Boolean).join(' '), Explanation: explainText(c)}))); } catch(_){} });
 
 /* ---------- start: the page opens on the start screen. If it is republished while open, a round in progress is kept. ---------- */
 buildControls();
+{ const t = document.querySelector('.top p'); if (t && DRILLS.length) t.textContent = `${BANK.length - DRILLS.length} cards from BananaThai INT1 and My notes & videos, plus ${DRILLS.length} usage drills`; }
 function start(d){
   d = d || {};
   applySettings(d.settings);
   if (d.view === 'words' || location.hash === '#words') state.view = 'words';
   const r = d.round;
-  const valid = r && typeof r.total === 'number' && r.first && typeof r.first === 'object' && Array.isArray(r.queue) && r.queue.every(id => byId[id]) && Array.isArray(r.learned) && r.learned.every(id => byId[id]) && (!r.cur || (byId[r.cur.id] && r.cur.options.every(id => byId[id])));
+  const valid = r && typeof r.total === 'number' && r.first && typeof r.first === 'object' && Array.isArray(r.queue) && r.queue.every(id => byId[id]) && Array.isArray(r.learned) && r.learned.every(id => byId[id]) && (!r.cur || (byId[r.cur.id] && r.cur.options.every(id => byId[id] || (r.cur.dir === 'u' && /^#\d$/.test(id)))));
   if (valid) state.round = r;
   state.mode = valid && d.mode === 'play' ? 'play' : 'pick';
   if (valid && r.v !== 2){ r.v = 2; r.again = {}; r.undo = null; if (r.cur && r.cur.picked) nextCard(); }   // a round left open from before ratings had already counted this answer
@@ -1642,8 +1726,20 @@ function start(d){
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot(() => ({settings: state.settings, round: state.round, view: state.view, mode: state.mode})); } catch(e){}
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+// the iPhone app: read the shell's copy of the progress once. If the web view came up empty and the copy has progress, take it back.
+(function(){
+  const P = shellStore(); if (!P) return;
+  Promise.resolve(P.get()).then(res => {
+    let d = null; try { d = res && res.value ? JSON.parse(res.value) : null; } catch(e){}
+    const lost = !Object.keys(state.stats).length && d && d.stats && typeof d.stats === 'object' && Object.keys(d.stats).length;
+    if (lost){ state.stats = d.stats; if (d.log && typeof d.log === 'object' && !Array.isArray(d.log)) state.log = d.log; if (!saved.settings) applySettings(d.settings); }
+    mirrorOn = true; persist(); mirrorNow();
+    if (lost){ render(); renderView(); }
+  }).catch(() => {});
+})();
+document.addEventListener('visibilitychange', () => { if (document.hidden) mirrorNow(); });
 Promise.all([fetch('explanations.json').then(r => r.json()), fetch('roman.json').then(r => r.json()).catch(() => ({}))]).then(([rows, ro]) => {
-  EX = Object.fromEntries(rows.map(r => [r.id, r])); RO = ro || {};
+  EX = Object.fromEntries(rows.map(r => [r.id, r])); RO = Object.assign({use: window.DRILL_RO || {}}, ro || {});
   const q = state.round && state.round.cur; if (state.mode === 'play' && q && q.picked) renderCard();
   if (state.view === 'words') renderWords();
   document.querySelectorAll('details[data-ex][data-filled]').forEach(d => { d.querySelector('.ex')?.remove(); delete d.dataset.filled; if (d.open) d.dispatchEvent(new Event('toggle')); });

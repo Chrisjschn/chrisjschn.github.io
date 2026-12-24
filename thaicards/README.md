@@ -7,6 +7,13 @@ day it comes back. Pictures for 58 INT1 words, a Listen mode read by the device'
 Word list with search. Written in another chat as a single-file web page and brought here on
 24 Dec 2026 to ship as an iOS app through `ios-app-thaicards/` (TestFlight, the owner's own use).
 
+Added here the same day: a third section, **Usage drills** (53 in seven sets), for expressions that
+get mixed up (พอ / แล้วก็ / หลังจาก / หลังจากนั้น, เห็น / มอง / ดู, เป็น / อยู่ / มี and so on). A drill
+shows an English sentence and the Thai sentence with a gap; the answers are the drill's own fixed
+set. After the answer it shows the whole sentence with romanization, a note on every option saying
+why it fits or does not, and the sentence word by word. Drills are cards like the rest: same
+ratings, due dates and progress key.
+
 **Not the fleet quiz engine.** This is a different app from `thai-quiz/` (Thai Blitz, the Muay Thai
 one), with its own name, directory, bundle id (`com.chrisjschn.thaicards`) and web path
 (`/thaicards/`). The engine patch scripts, bank validator, screenshot script and usage-stats test
@@ -20,6 +27,14 @@ do not know it.
   and safe-area padding on the page wrapper, `touch-action: manipulation` on buttons, the name
   "Thai Cards" in the title and header, icon links. Re-import a newer upload with the same command;
   the edits are asserted and idempotent.
+- What the repo adds to the page is in `store/thaicards/addons.py` (the drill card, the progress
+  line on the start screen, the shell's copy of the progress), and `import.py` puts it back on every
+  import. So a change to that code goes into `addons.py`, not only into `index.html`, or the next
+  upload loses it.
+- `drills.js` is written by `store/thaicards/drills/build.py` from `drills/drills.py`. Never edit it
+  by hand. The build checks each drill (one gap, the frame plus the first option gives the sentence,
+  the parts spell it, every word spelled as the My notes section spells it, romanization available
+  for every Thai word inside a note) and writes nothing if a check fails.
 - `fonts/` is written by `store/thaicards/fetch-fonts.py`: Mali, Noto Sans and Sarabun, Thai and
   Latin subsets, so the app loads nothing from the network (SIL Open Font License; `LICENSE.txt`).
 - `icons/` is drawn by `store/thaicards/art/make-art.py` (also the shell's icon and splash).
@@ -27,11 +42,29 @@ do not know it.
 ## Rules carried over from the upload
 
 - Keep the card ids and the localStorage key `int1-thai-quiz:v1`: progress is keyed on them and
-  carries over between uploads and from the owner's earlier page.
+  carries over between uploads and from the owner's earlier page. Drill ids (`u101` and up) are
+  permanent in the same way: add new ones, never reuse one.
 - The learner cannot read Thai script yet. Always show romanization with any Thai.
-- The two sections use different romanization systems on purpose. Do not merge them.
+- The two sections use different romanization systems on purpose. Do not merge them. The drills
+  use the My notes one (kâw, láew, khoei), never INT1's (gâaw, láaew, koei).
+- A drill has exactly one defensible answer. A wrong option either breaks the grammar or changes
+  the meaning, and its note says which; two expressions that both work in a frame cannot both be
+  options. New drills go through the two audits (Thai accuracy, then craft: is there a second
+  right answer) before they ship.
 - Explanations are fetched, so the page must be served (http, or the app shell); opened from disk
   it shows the cards without them.
+
+## Progress
+
+Every rating is saved at once in the browser's localStorage under `int1-thai-quiz:v1`: per card the
+right and wrong counts, the interval, the ease and the day it is next due, plus the settings and
+`log`, the number of ratings on each day. The start screen shows cards studied, mastered and due
+today, ratings today and the run of days in a row; the Word list shows each card's dots and due
+date. In the iPhone app the same JSON is also handed to the shell's ProgressStore plugin, which
+keeps it in `Application Support/progress.json`, because iOS may clear a web view's storage. At
+launch, if the web view has no progress and the file has, the page takes it back; progress in the
+web view is never replaced by the file. Clear my progress clears both. It stays on the phone (and
+in the phone's own backups); there is no sync between the phone and the web copy.
 
 ## What does not apply here
 
@@ -43,5 +76,6 @@ voice through `speechSynthesis`; nothing leaves the phone.
 
 ```bash
 python3 -m http.server 8080 --directory thai-cards    # then open http://localhost:8080/
-node store/thaicards/test/smoke.js                    # plays a round in Chromium; exits 1 on a failure
+node store/thaicards/test/smoke.js                    # plays a round and a drill in Chromium; exits 1 on a failure
+python3 store/thaicards/drills/build.py               # after editing drills/drills.py
 ```
