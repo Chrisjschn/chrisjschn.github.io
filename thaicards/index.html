@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thai Cards</title>
+<meta name="claude:search" content="One Thai vocabulary and phrase quiz in sections: a beginner course in eight chapters (BananaThai INT1) and a second set of study notes and video vocabulary in nineteen topics. After each answer you rate the card Again, Hard, Good or Easy, as in Anki, and that sets the day it comes back. It opens on a start screen where you choose the chapters and topics to practise. Question styles: Thai to English, English to Thai, both, picture cards, listening, and pick-the-classifier drills. Missed cards come back later in the round, and every answer is explained word by word with a usage note and an example. Flashcard game with paper price tags for answers, plus a searchable word list grouped by section. Also known as a vocab trainer, flashcard drill or picture quiz.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* Plan: the market flashcard table from the picture quiz, widened to the whole course. One card in the middle,
+   answers hang below it as paper price tags. Colours echo the course slides (teal frame, banana yellow). */
+:root{--bg:#f1f5ef;--surface:#ffffff;--ink:#14241d;--muted:#56675f;--line:#d3ddd5;--teal:#137a5f;--teal-soft:#dbf1e8;--banana:#ffd43b;--good:#17783f;--good-soft:#dcf3e3;--bad:#b93225;--bad-soft:#fbe4e0;--tile:#ffffff;--tile-ink:#14241d;--on-teal:#ffffff;
+  --display:"Mali","Noto Sans Thai Looped",system-ui,sans-serif;--body:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--thai:"Sarabun","Noto Sans Thai Looped","Leelawadee UI","Thonburi",Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1a16;--surface:#17261f;--ink:#e8f1ec;--muted:#9bb0a6;--line:#2c4037;--teal:#52cba6;--teal-soft:#1c3a30;--banana:#ffd43b;--good:#5fd391;--good-soft:#163826;--bad:#ff8777;--bad-soft:#40201c;--on-teal:#0e1a16}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1a16;--surface:#17261f;--ink:#e8f1ec;--muted:#9bb0a6;--line:#2c4037;--teal:#52cba6;--teal-soft:#1c3a30;--banana:#ffd43b;--good:#5fd391;--good-soft:#163826;--bad:#ff8777;--bad-soft:#40201c;--on-teal:#0e1a16}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+img{max-width:100%}
+.th{font-family:var(--thai);font-weight:600;line-height:1.45}
+.ro{font-family:var(--body);font-weight:500;letter-spacing:.01em}
+.wrap{max-width:820px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(48px + env(safe-area-inset-bottom,0px))}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:22px}
+.top h1{font:700 clamp(1.7rem,5vw,2.3rem)/1.1 var(--display);margin:0;text-wrap:balance}
+.top h1 span{text-decoration:underline;text-decoration-color:var(--banana);text-decoration-thickness:.2em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+.top p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px}
+.tabs button{border:0;background:none;padding:7px 16px;border-radius:999px;font-weight:600;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+</style>
+<header class="top">
+  <div>
+    <h1><span>Thai Cards</span></h1>
+    <p>869 cards in two sections: BananaThai INT1 and My notes &amp; videos</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button id="tab-play" role="tab" aria-selected="true" data-view="play">Play</button>
+    <button id="tab-words" role="tab" aria-selected="false" data-view="words">Word list</button>
+  </div>
+</header>
+
+<main>
+<section id="view-play" aria-labelledby="tab-play">
+
+<style>
+.setup{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px}
+.setup summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:16px}
+.setup summary::-webkit-details-marker{display:none}
+.setup-now{font-weight:600;min-width:0}
+.setup-go{flex:none;color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.setup[open] .when-closed,.setup:not([open]) .when-open{display:none}
+.controls{display:grid;gap:12px;padding:12px 14px 14px;border-top:1px solid var(--line)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.ctl-name{flex:0 0 100%;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.92rem;font-weight:500;display:inline-flex;gap:7px;align-items:baseline}
+.chip small{color:var(--muted);font-variant-numeric:tabular-nums}
+.chip b{font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal);font-weight:600}
+.row2{display:flex;flex-wrap:wrap;gap:12px 22px}
+.mini{border:0;background:none;padding:2px 4px;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:.88rem;text-transform:none;letter-spacing:0;margin-left:6px}
+@media (min-width:700px){.row2 .ctl-name{flex:0 0 auto;margin-right:4px}}
+</style>
+<div class="pick" id="pick">
+  <div class="pick-head">
+    <h2 id="pick-h" tabindex="-1">What do you want to practise?</h2>
+    <p>Tap chapters and topics to turn them on or off, then start. Your last choice is remembered.</p>
+    <p class="pick-tools"><button class="mini" data-pickall="1">Select everything</button><button class="mini" data-pickall="0">Clear everything</button></p>
+  </div>
+  <div class="groups" id="groups"></div>
+  <div class="optbox">
+    <h3>How to ask</h3>
+    <div class="row2">
+      <div class="ctl" id="ctl-kind" role="group" aria-label="Kinds of card">
+        <span class="ctl-name">Include</span>
+        <button class="chip" id="kind-w" data-kind="w" aria-pressed="true">Words <small>616</small></button>
+        <button class="chip" id="kind-p" data-kind="p" aria-pressed="true">Phrases <small>253</small></button>
+      </div>
+      <div class="ctl" id="ctl-dir" role="group" aria-label="Question type">
+        <span class="ctl-name">Ask me</span>
+        <button class="chip" id="dir-t2e" data-dir="t2e" aria-pressed="false">Thai → English</button>
+        <button class="chip" id="dir-e2t" data-dir="e2t" aria-pressed="false">English → Thai</button>
+        <button class="chip" id="dir-mix" data-dir="mix" aria-pressed="true">Both ways</button>
+        <button class="chip" id="dir-pic" data-dir="pic" aria-pressed="false">Pictures <small>58</small></button>
+        <button class="chip" id="dir-listen" data-dir="listen" aria-pressed="false">Listen</button>
+      </div>
+      <div class="ctl" id="ctl-show" role="group" aria-label="How Thai is written">
+        <span class="ctl-name">Write Thai as</span>
+        <button class="chip" id="show-both" data-show="both" aria-pressed="true">Thai + romanization</button>
+        <button class="chip" id="show-thai" data-show="thai" aria-pressed="false">Thai only</button>
+        <button class="chip" id="show-roman" data-show="roman" aria-pressed="false">Romanization only</button>
+      </div>
+      <div class="ctl" id="ctl-len" role="group" aria-label="Cards per round">
+        <span class="ctl-name">Round</span>
+        <button class="chip" id="len-10" data-len="10" aria-pressed="false">10 cards</button>
+        <button class="chip" id="len-20" data-len="20" aria-pressed="true">20 cards</button>
+        <button class="chip" id="len-40" data-len="40" aria-pressed="false">40 cards</button>
+      </div>
+    </div>
+  </div>
+  <div class="pick-go">
+    <p id="pick-count" aria-live="polite"></p>
+    <div class="pick-btns"><button class="ghost" id="resume" data-act="resume" hidden>Resume round</button><button class="primary big" id="go" data-act="start">Start round</button></div>
+  </div>
+</div>
+
+<div id="round" hidden>
+<div class="nowbar"><span class="setup-now" id="setup-now"></span><button class="setup-go" data-act="pick">Change topics</button></div>
+
+<style>
+.status{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+.status b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .35s ease}
+</style>
+<div class="status" id="status" aria-live="polite">
+  <span>Done <b>0</b> of <b>20</b></span><span>First try <b>0</b>/<b>0</b></span><span>Streak <b>0</b></span>
+</div>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+<style>
+.card:focus{outline:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:16px}
+.ask{font-size:.95rem;color:var(--muted);margin:0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.where{font-size:.78rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.pic{background:var(--tile);color:var(--tile-ink);border-radius:16px;border:1px solid var(--line);height:clamp(120px,22vh,190px);display:grid;place-items:center;padding:10px;overflow:hidden}
+.pic img{max-height:100%;max-width:100%;object-fit:contain;display:block}
+.word-big{text-align:center;padding:6px 0 2px}
+.word-big .th{display:block;font-size:clamp(2.6rem,11vw,4.2rem);line-height:1.35}
+.word-big .ro{display:block;font-size:clamp(1.15rem,4vw,1.5rem);color:var(--muted)}
+.word-big .ro.solo{font-size:clamp(2rem,8vw,3rem);color:var(--ink);font-weight:600}
+.word-big.phrase .th{font-size:clamp(1.6rem,6vw,2.3rem)}
+.word-big.phrase .ro{font-size:clamp(1rem,3.4vw,1.2rem)}
+.word-big.phrase .ro.solo{font-size:clamp(1.3rem,5vw,1.8rem)}
+.en-big{text-align:center;font:700 clamp(1.5rem,5.5vw,2.3rem)/1.2 var(--display);padding:8px 0;text-wrap:balance}
+.under{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;min-height:8px}
+.say{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-weight:600;font-size:.9rem;display:none}
+html.has-voice .say{display:inline-block}
+.opts{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:560px){.opts:not(.long){grid-template-columns:1fr 1fr}}
+/* answers as paper price tags: pointed left end, punched hole */
+.tag{position:relative;border:0;text-align:left;background:var(--bg);padding:10px 44px 10px 46px;min-height:64px;display:flex;flex-direction:column;justify-content:center;clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 50%);border-radius:0 12px 12px 0;transition:transform .12s ease,background .15s ease}
+.tag::before{content:"";position:absolute;left:20px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 2px var(--line)}
+.tag .th{font-size:1.6rem}
+.tag .ro{font-size:1rem;color:var(--muted)}
+.tag .ro.solo{font-size:1.3rem;color:var(--ink);font-weight:600}
+.tag .en{font-size:1.12rem;font-weight:600}
+.tag .sub{font-size:.9rem;color:var(--muted);font-weight:400}
+.opts.long .tag .th{font-size:1.3rem}
+.opts.long .tag .en{font-size:1.05rem}
+.tag kbd{position:absolute;right:12px;top:10px;font:600 .75rem var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--surface)}
+.tag:not(:disabled):hover{transform:translateX(3px);background:var(--teal-soft)}
+.tag:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--teal)}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.55}
+.tag.right{background:var(--good-soft);box-shadow:inset 0 0 0 2.5px var(--good);animation:pop .28s ease}
+.tag.wrong{background:var(--bad-soft);box-shadow:inset 0 0 0 2.5px var(--bad)}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.fb{border-radius:14px;padding:12px 14px;display:grid;gap:6px;border-left:6px solid var(--good);background:var(--good-soft)}
+.fb.no{border-left-color:var(--bad);background:var(--bad-soft)}
+.fb-head{margin:0;font:700 1.05rem var(--display)}
+.fb.ok .fb-head{color:var(--good)}.fb.no .fb-head{color:var(--bad)}
+.fb-main{display:flex;gap:12px;align-items:center}
+.fb-main img{width:64px;height:64px;border-radius:10px;background:#fff;object-fit:contain;flex:none}
+.fb-word{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.fb-word .th{font-size:1.6rem}.fb-word .ro{font-size:1.08rem}.fb-word .en{font-weight:600}
+.fb-meta{margin:0;font-size:.85rem;color:var(--muted)}
+.fb-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.primary{border:0;background:var(--teal);color:var(--on-teal);font-weight:700;border-radius:999px;padding:10px 22px}
+.ghost{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 18px;font-weight:600}
+.done{display:grid;gap:14px}
+.done h2{font:700 1.6rem/1.15 var(--display);margin:0}
+.done p{margin:0}
+.score{display:flex;flex-wrap:wrap;gap:10px}
+.score div{background:var(--bg);border-radius:12px;padding:10px 14px;min-width:118px}
+.score b{display:block;font:700 1.5rem var(--display);font-variant-numeric:tabular-nums}
+.score span{font-size:.85rem;color:var(--muted)}
+.missed{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.missed li{background:var(--bg);border-radius:12px;padding:8px 12px}
+.missed .th{font-size:1.15rem;display:block}.missed small{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+/* explanation: word-by-word chips, a note, an example */
+.ex{display:grid;gap:8px;padding-top:10px;margin-top:2px;border-top:1px dashed var(--line)}
+.ex-h{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gl{display:flex;flex-wrap:wrap;gap:6px}
+.g{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:5px 9px 6px;min-width:58px;max-width:160px}
+.g .th{font-size:1.3rem;line-height:1.3}
+.g .ro{font-size:.82rem;color:var(--muted)}
+.g .gm{font-size:.82rem;line-height:1.25;margin-top:2px}
+.ex-n{margin:0;font-size:.96rem;line-height:1.6;max-width:68ch}
+.thi{font-family:var(--thai);font-weight:600;font-size:1.08em}
+.ex-e{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.ex-e .th{font-size:1.2rem}.ex-e .ro{color:var(--muted);font-size:.92rem}.ex-e .en{font-size:.95rem}
+.ex-e .say{margin-left:auto;padding:3px 10px;font-size:.82rem}
+</style>
+<article class="card" id="card" tabindex="-1">
+  <p class="ask">What does this mean? <span class="where">Chapter 1</span></p>
+  <div class="word-big"><span class="th" lang="th">สวัสดี</span><span class="ro">sà-wàt-dii</span></div>
+  <div class="under"></div>
+  <div class="opts">
+    <button class="opt tag" data-pick="x1"><span class="en">thank you</span><kbd>1</kbd></button>
+    <button class="opt tag" data-pick="x2"><span class="en">hello</span><kbd>2</kbd></button>
+    <button class="opt tag" data-pick="x3"><span class="en">hi (casual)</span><kbd>3</kbd></button>
+    <button class="opt tag" data-pick="x4"><span class="en">thanks (casual)</span><kbd>4</kbd></button>
+  </div>
+</article>
+</div>
+</section>
+
+<section id="view-words" aria-labelledby="tab-words" hidden>
+<style>
+.lead{color:var(--muted);margin:0 0 14px;max-width:65ch}
+.find{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:6px}
+.find input{flex:1 1 220px;min-width:0;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px}
+.count{font-size:.88rem;color:var(--muted);margin:0 0 4px}
+.deck-h{font:700 1.2rem var(--display);margin:22px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.deck-h small{font:500 .85rem var(--body);color:var(--muted)}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:52px minmax(0,1.3fr) minmax(0,1fr) auto;gap:4px 14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px}
+.row img,.row .noimg{width:52px;height:52px;border-radius:10px;background:#fff;object-fit:contain}
+.row .noimg{display:grid;place-items:center;background:var(--bg);font:700 .68rem var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.row .th{font-size:1.3rem;display:block}
+.row .ro{color:var(--muted)}
+.row .en{font-weight:600}
+.row .meta{font-size:.8rem;color:var(--muted);display:block}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--banana);color:#14241d;vertical-align:middle}
+.side{display:grid;gap:6px;justify-items:end}
+.pips{display:flex;gap:4px}.pips i{width:9px;height:9px;border-radius:50%;background:var(--line)}.pips i.on{background:var(--good)}
+.note{grid-column:2/-1;font-size:.82rem;color:var(--muted);margin:0}
+.exd{grid-column:2/-1}
+.exd summary{cursor:pointer;width:max-content;color:var(--teal);font-weight:600;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;border-radius:6px;padding:1px 2px}
+.exd[open] summary{margin-bottom:4px}
+.exd .ex{border-top:0;padding-top:2px}
+.listfoot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;color:var(--muted);font-size:.9rem}
+@media (max-width:520px){.row{grid-template-columns:44px minmax(0,1fr) auto}.row img,.row .noimg{width:44px;height:44px;grid-row:1/3}.row .mid{grid-column:2}.row .encol{grid-column:2}.side{grid-row:1/3;grid-column:3}}
+</style>
+<p class="lead">Every card in the quiz, grouped by section. <b>BananaThai INT1</b> cards come from your slides and show their slide number; where a slide's romanization disagrees with the rest of the deck, the card uses the deck's usual spelling and its note shows what the slide prints. <b>My notes &amp; videos</b> cards come from your study notes and the videos you asked about, and keep the romanization they were written in, so a word that is in both sections can be spelled two ways; its row says where else it appears. Most English meanings are mine, and so are the explanations: open Explain on any row to see a card broken down word by word, a note on how it's used, and an example. A yellow <span class="badge">added</span> badge marks Thai that is not printed on the slides at all. Rows labelled <b>drill</b> in Classifiers are counting phrases I built from that topic's examples; in the quiz they ask you to pick the classifier. Rating a card Good or Easy three times in a row fills its dots, and the line under them shows when it is next due.</p>
+<div class="find">
+  <input id="q" type="search" placeholder="Search Thai, romanization or English" aria-label="Search the word list" autocomplete="off">
+  <button class="chip" id="f-all" data-filter="all" aria-pressed="true">All</button>
+  <button class="chip" id="f-w" data-filter="w" aria-pressed="false">Words</button>
+  <button class="chip" id="f-p" data-filter="p" aria-pressed="false">Phrases</button>
+</div>
+<div class="find" id="f-sec" role="group" aria-label="Sections to show"></div>
+<p class="count" id="count">869 cards</p>
+<div id="wordlist"></div>
+<div class="listfoot"><button class="ghost" id="reset">Clear my progress</button><span id="voice-note"></span></div>
+</section>
+</main>
+</div>
+
+<style>
+/* combined quiz: sections, their chapter/topic pickers, picture answers, listening cards */
+.groups{display:grid;gap:12px}
+.sec-h{font:700 clamp(1.35rem,4vw,1.6rem)/1.2 var(--display);margin:34px 0 2px;padding-bottom:6px;border-bottom:3px solid var(--banana);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+#wordlist > .sec-h:first-child{margin-top:12px}
+.sec-h small{font:500 .85rem var(--body);color:var(--muted)}
+.pic.big{height:clamp(160px,30vh,260px)}
+.pic.big img{max-height:calc(clamp(160px,30vh,260px) - 20px)}
+.opts.pics{grid-template-columns:1fr 1fr}
+.popt{position:relative;border:0;background:var(--bg);border-radius:14px;padding:8px 8px 10px;display:grid;justify-items:center;align-content:start;gap:6px;box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .12s ease}
+.popt .im{background:#fff;border-radius:10px;width:100%;height:clamp(96px,17vh,140px);display:grid;place-items:center;padding:6px;overflow:hidden}
+.popt img{max-height:calc(clamp(96px,17vh,140px) - 12px);max-width:100%;object-fit:contain;display:block}
+.popt .sub{font-size:.9rem;color:var(--muted);text-align:center}
+.popt .sub .th{font-size:1.15rem;color:var(--ink)}
+.popt kbd{position:absolute;right:12px;top:12px;font:600 .75rem var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--surface)}
+.popt:not(:disabled):hover{transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--teal)}
+.popt.right{background:var(--good-soft);box-shadow:inset 0 0 0 3px var(--good);animation:pop .28s ease}
+.popt.wrong{background:var(--bad-soft);box-shadow:inset 0 0 0 3px var(--bad)}
+.listen-big{display:grid;place-items:center;padding:18px 0 6px}
+.play{border:0;background:var(--teal);color:var(--on-teal);border-radius:999px;padding:14px 28px;font:700 1.15rem var(--display);display:inline-flex;gap:10px;align-items:center}
+.row .meta + .meta{margin-top:1px}
+/* start screen: choose chapters and topics, then start */
+.pick{display:grid;gap:14px}
+.pick-head h2{font:700 clamp(1.35rem,4.4vw,1.7rem)/1.2 var(--display);margin:0;text-wrap:balance}
+.pick-head h2:focus{outline:none}
+.pick-head p{margin:4px 0 0;color:var(--muted);font-size:.95rem;max-width:62ch}
+.pick-head .pick-tools{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+.pick-tools .mini,.secbox .mini{margin-left:0;padding:2px 0}
+.secbox,.optbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;display:grid;gap:10px}
+.secbox-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.secbox-h h3,.optbox h3{font:700 1.15rem var(--display);margin:0}
+.secbox-n{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+.secbox-h .acts{margin-left:auto;display:flex;gap:16px}
+.secbox .chips{display:flex;flex-wrap:wrap;gap:6px 8px}
+.secbox.off{background:none;border-style:dashed}
+.secbox.off h3{color:var(--muted)}
+.pick-go{position:sticky;bottom:0;z-index:2;background:var(--bg);border-top:1px solid var(--line);margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.pick-go p{margin:0;font-weight:700;font-variant-numeric:tabular-nums;flex:1 1 160px;min-width:0}
+.pick-go p small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.pick-btns{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.primary.big{padding:12px 30px;font-size:1.05rem}
+@media (max-width:520px){.primary.big{padding:11px 20px}.pick-btns .ghost{padding:10px 14px}}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.nowbar{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px}
+.nowbar .setup-go{border:0;background:none;padding:0}
+/* pick-the-classifier cards */
+.gap{display:inline-block;width:1.5em;height:.95em;margin-left:.14em;border-bottom:.11em solid var(--teal);border-radius:2px 2px 0 0;background:var(--teal-soft);vertical-align:baseline}
+.en-big.sm{font-size:clamp(1.05rem,3.8vw,1.3rem);font-weight:600;color:var(--muted);padding:0}
+/* rating bar: stays at the bottom of the screen while the explanation scrolls */
+.rate{position:sticky;bottom:0;z-index:2;margin:0 -18px -18px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 22px 22px}
+.rate p{margin:0 0 6px;font-size:.88rem;color:var(--muted);text-align:center}
+.rate-b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rate button{border:2px solid var(--c);background:var(--surface);border-radius:12px;padding:7px 2px;min-height:54px;font-weight:700;line-height:1.25}
+.rate button small{display:block;font-weight:500;font-size:.8rem;color:var(--muted)}
+.rate button.sug{background:var(--f)}
+.r1{--c:var(--bad);--f:var(--bad-soft)}.r2{--c:var(--banana);--f:var(--surface)}.r3{--c:var(--teal);--f:var(--teal-soft)}.r4{--c:var(--good);--f:var(--good-soft)}
+.undo{border:0;background:none;padding:2px 0;margin-left:auto;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.due{font-size:.78rem;color:var(--muted);text-align:right}
+/* romanization after Thai inside notes */
+.tro{font-style:italic;font-weight:500;letter-spacing:.01em}
+.fb-meta .tro,.note .tro{font-weight:400}
+</style>
+<script>
+// Sections are the card sets. A course section is one level (version) of that course; when a new level starts (INT2),
+// it gets its own entry here and its own cards, and everything below picks it up.
+const SECTIONS = [
+  {id:'int1', name:'BananaThai INT1', short:'INT1', note:'From your BananaThai slides', grpWord:'Chapter', groups:[null,
+    'Your first Thai conversation', 'At a café', 'What is it? Who is that?', 'Buying fruits at a local market', 'At a restaurant', "What's your hobby?", 'Telling your daily routines', 'Making an appointment'],
+    chips:[null, 'First conversation', 'At a café', 'What and who', 'At the market', 'At a restaurant', 'Hobbies', 'Daily routine', 'Appointments']},
+  {id:'notes', name:'My notes & videos', short:'My notes', note:'From your study notes and the videos you asked about', grpWord:'Topic', groups:[null, "Morning routine", "Goals & habits", "Time & questions", "Describing", "Verbs", "People & places", "Weather", "Days & work", "Daily routine", "Classifiers", "Colors", "Food & drink", "Animals", "Clothes", "Getting around", "Beach", "Where things are", "Phrases", "Sentences"]}
+];
+SECTIONS.forEach(S => { if (!S.chips) S.chips = S.groups; S.n = S.groups.length - 1; });
+const SEC = Object.fromEntries(SECTIONS.map(S => [S.id, S]));
+const ALLGR = id => Array.from({length: SEC[id].n}, (_, i) => i + 1);
+// Card fields: sec + gr = section and chapter/topic, k = w(ord) or p(hrase), g = group used to pick wrong answers.
+// A drill card (cz) is a counting phrase asked with its classifier blanked out: cz = [Thai, romanization] before the gap,
+// cl = the classifier card that fills it, no = classifier cards never offered as wrong answers (they could be defended).
+const BANK = [
+{"id":"166efb5","sec":"int1","gr":1,"k":"w","g":"pron","th":"ฉัน","ro":"chǎn","en":"I (female speaker)","s":3},
+{"id":"95e9afb","sec":"int1","gr":1,"k":"w","g":"pron","th":"ผม","ro":"pǒm","en":"I (male speaker)","s":3},
+{"id":"6726a41","sec":"int1","gr":1,"k":"w","g":"pron","th":"คุณ","ro":"kun","en":"you (polite)","s":3},
+{"id":"944c155","sec":"int1","gr":1,"k":"w","g":"pron","th":"เธอ","ro":"tuuh","en":"you (casual); she","s":3,"q":"she"},
+{"id":"fa6330e","sec":"int1","gr":1,"k":"w","g":"pron","th":"เขา","ro":"kǎo","en":"he, she","s":3,"q":"she"},
+{"id":"dbe2d27","sec":"int1","gr":1,"k":"w","g":"pron","th":"มัน","ro":"man","en":"it","s":3},
+{"id":"7cd5e66","sec":"int1","gr":1,"k":"w","g":"pron","th":"พวกเรา","ro":"pûuak rao","en":"we","s":4},
+{"id":"7a848c6","sec":"int1","gr":1,"k":"w","g":"pron","th":"พวกคุณ","ro":"pûuak kun","en":"you (more than one person)","s":4},
+{"id":"b4c29c7","sec":"int1","gr":1,"k":"w","g":"pron","th":"พวกเขา","ro":"pûuak kǎo","en":"they (people)","s":4,"n":"Slide 4 prints pûuak kăo."},
+{"id":"06e6b8a","sec":"int1","gr":1,"k":"w","g":"pron","th":"พวกมัน","ro":"pûuak man","en":"they (animals, things)","s":4},
+{"id":"2630aa1","sec":"int1","gr":1,"k":"w","g":"verb","th":"สบายดี","ro":"sà-baai dii","en":"to be well, fine","s":6},
+{"id":"0e66f74","sec":"int1","gr":1,"k":"w","g":"noun","th":"ชื่อ","ro":"chêeu","en":"name; to be called","s":6},
+{"id":"95074c1","sec":"int1","gr":1,"k":"w","g":"noun","th":"ชื่อเล่น","ro":"chêeu-lên","en":"nickname","s":6},
+{"id":"a737d0b","sec":"int1","gr":1,"k":"w","g":"verb","th":"มาจาก","ro":"maa-jàak","en":"to come from","s":6},
+{"id":"2adb6a0","sec":"int1","gr":1,"k":"w","g":"verb","th":"พูด","ro":"pûut","en":"to speak","s":6},
+{"id":"37c5ff7","sec":"int1","gr":1,"k":"w","g":"verb","th":"อยู่ที่","ro":"yùu-tîi","en":"to be at, to live in","s":6},
+{"id":"a505800","sec":"int1","gr":1,"k":"w","g":"noun","th":"ประเทศ","ro":"bprà-têet","en":"country","s":6},
+{"id":"242f74b","sec":"int1","gr":1,"k":"w","g":"noun","th":"ภาษา","ro":"paa-sǎa","en":"language","s":6},
+{"id":"b9bdd6a","sec":"int1","gr":1,"k":"w","g":"noun","th":"คน","ro":"kon","en":"person, people","s":6},
+{"id":"b5f5b45","sec":"int1","gr":1,"k":"w","g":"verb","th":"เป็น","ro":"bpen","en":"to be (am, is, are); also can, as in know how to","s":10,"q":"be,can"},
+{"id":"183dd9e","sec":"int1","gr":1,"k":"w","g":"part","th":"ไม่","ro":"mâi","en":"not","s":12},
+{"id":"8e6e299","sec":"int1","gr":1,"k":"w","g":"verb","th":"ไป","ro":"bpai","en":"to go","s":12},
+{"id":"106c8f8","sec":"int1","gr":1,"k":"w","g":"verb","th":"มา","ro":"maa","en":"to come","s":12},
+{"id":"6c69230","sec":"int1","gr":1,"k":"w","g":"part","th":"ใช่","ro":"châi","en":"yes, that is right","s":22},
+{"id":"8c69d6b","sec":"int1","gr":1,"k":"w","g":"part","th":"ไม่ใช่","ro":"mâi-châi","en":"is not; no","s":22},
+{"id":"856c131","sec":"int1","gr":1,"k":"w","g":"part","th":"ใช่ไหม","ro":"châi-mǎi","en":"..., right? (asks for confirmation)","s":15},
+{"id":"aecb5d5","sec":"int1","gr":1,"k":"w","g":"part","th":"ไหม","ro":"mǎi","en":"question word for yes/no questions","s":15},
+{"id":"f4773ac","sec":"int1","gr":1,"k":"w","g":"q","th":"อะไร","ro":"à-rai","en":"what","s":17},
+{"id":"365754e","sec":"int1","gr":1,"k":"w","g":"part","th":"ค่ะ","ro":"kâ","en":"polite ending, female speaker, statements","s":24},
+{"id":"66d9f7b","sec":"int1","gr":1,"k":"w","g":"part","th":"คะ","ro":"ká","en":"polite ending, female speaker, questions","s":24},
+{"id":"1eb34c0","sec":"int1","gr":1,"k":"w","g":"part","th":"ครับ","ro":"kráp","en":"polite ending, male speaker","s":24},
+{"id":"760cb3c","sec":"int1","gr":1,"k":"w","g":"greet","th":"สวัสดี","ro":"sà-wàt-dii","en":"hello","s":24},
+{"id":"fe92454","sec":"int1","gr":1,"k":"w","g":"greet","th":"ขอบคุณ","ro":"kàawp-kun","en":"thank you","s":29},
+{"id":"538b6e9","sec":"int1","gr":1,"k":"w","g":"greet","th":"ขอบใจ","ro":"kàawp-jai","en":"thanks (casual)","s":29},
+{"id":"23d6c79","sec":"int1","gr":1,"k":"w","g":"greet","th":"หวัดดี","ro":"wàt dii","en":"hi (casual)","s":29},
+{"id":"7aac366","sec":"int1","gr":1,"k":"w","g":"noun","th":"คนไทย","ro":"kon-tai","en":"Thai person","s":10},
+{"id":"6d97966","sec":"int1","gr":1,"k":"w","g":"noun","th":"ภาษาไทย","ro":"paa-sǎa tai","en":"Thai language","s":27},
+{"id":"974a2c1","sec":"int1","gr":1,"k":"w","g":"conn","th":"แต่","ro":"dtàae","en":"but","s":29,"q":"but"},
+{"id":"5034649","sec":"int1","gr":1,"k":"w","g":"adj","th":"นิดหน่อย","ro":"nít-nòi","en":"a little","s":28,"n":"Slides 40 and 124 spell it níd-nòi."},
+{"id":"cc45596","sec":"int1","gr":1,"k":"w","g":"food","th":"พิซซ่า","ro":"pít-sâa","en":"pizza","s":19},
+{"id":"008a8b8","sec":"int1","gr":1,"k":"w","g":"country","th":"ฝรั่งเศส","ro":"fà-ràng-sèet","en":"France","s":7,"img":"flag-france","x":1,"n":"Romanization from your notes on slide 7."},
+{"id":"947c719","sec":"int1","gr":1,"k":"w","g":"country","th":"จีน","ro":"jiin","en":"China","s":7,"img":"flag-china"},
+{"id":"6a30c79","sec":"int1","gr":1,"k":"w","g":"country","th":"ไทย","ro":"tai","en":"Thailand","s":7,"img":"flag-thailand"},
+{"id":"3661ddc","sec":"int1","gr":1,"k":"w","g":"country","th":"ญี่ปุ่น","ro":"yîi-bpùn","en":"Japan","s":7,"img":"flag-japan"},
+{"id":"f4fda29","sec":"int1","gr":1,"k":"w","g":"country","th":"อเมริกา","ro":"à-mee-rí-gaa","en":"USA","s":7,"img":"flag-usa","n":"Slide 27 prints à-mee-ri-gaa."},
+{"id":"e1f222d","sec":"int1","gr":1,"k":"w","g":"country","th":"อังกฤษ","ro":"ang-grìt","en":"England","s":7,"img":"flag-england"},
+{"id":"476f537","sec":"int1","gr":1,"k":"w","g":"country","th":"เยอรมนี","ro":"yuuh-rá-má-nii","en":"Germany","s":7,"img":"flag-germany","x":1,"n":"Romanization from your notes on slide 7."},
+{"id":"135b9e0","sec":"int1","gr":1,"k":"p","g":"ph","th":"สวัสดีค่ะ คุณชื่ออะไรคะ","ro":"sà-wàt-dii kâ | kun chêeu à-rai ká","en":"Hello. What is your name?","s":27},
+{"id":"b284e1b","sec":"int1","gr":1,"k":"p","g":"ph","th":"ผมชื่อมาร์ค","ro":"pǒm chêeu mâak","en":"My name is Marc.","s":27},
+{"id":"10d1f65","sec":"int1","gr":1,"k":"p","g":"ph","th":"แล้วคุณล่ะ","ro":"láaeo kun lâ","en":"And you?","s":27,"n":"Tones corrected here from lâaeo kun là. Check it against slide 27."},
+{"id":"4b0af8a","sec":"int1","gr":1,"k":"p","g":"ph","th":"ฉันมาจากประเทศไทย","ro":"chǎn maa jàak bprà-têet tai","en":"I come from Thailand.","s":27},
+{"id":"9b66330","sec":"int1","gr":1,"k":"p","g":"ph","th":"คุณมาจากประเทศอะไร","ro":"kun maa jàak bprà-têet à-rai","en":"What country do you come from?","s":27},
+{"id":"f68b70d","sec":"int1","gr":1,"k":"p","g":"ph","th":"ผมเป็นคนอเมริกัน","ro":"pǒm bpen kon à-mee-rí-gan","en":"I am American.","s":27,"n":"Slide 27 prints pǒm bpen kon à-mee-ri-gan."},
+{"id":"c370056","sec":"int1","gr":1,"k":"p","g":"ph","th":"คุณพูดภาษาไทยได้ไหม","ro":"kun pûut paa-sǎa tai dâai mǎi","en":"Can you speak Thai?","s":27},
+{"id":"c32e878","sec":"int1","gr":1,"k":"p","g":"ph","th":"ได้นิดหน่อยครับ","ro":"dâai nít-nòi kráp","en":"A little, yes.","s":28,"n":"Slide 28 prints dâai nít-nòi krâp."},
+{"id":"378cd72","sec":"int1","gr":1,"k":"p","g":"ph","th":"ฉันเป็นคนไทย","ro":"chǎn bpen kon tai","en":"I am Thai.","s":28},
+{"id":"b3b37ce","sec":"int1","gr":1,"k":"p","g":"ph","th":"ยินดีที่ได้รู้จัก","ro":"yin-dii tîi dâai rúu-jàk","en":"Nice to meet you.","s":28,"n":"Slide 28 prints yin-dii tîi dâai ruu-jàk."},
+{"id":"1aca12f","sec":"int1","gr":1,"k":"p","g":"ph","th":"เป็นอย่างไรบ้าง","ro":"bpen yàang rai bâang","en":"How are you doing?","s":29},
+{"id":"5129adc","sec":"int1","gr":1,"k":"p","g":"ph","th":"สบายดีไหม","ro":"sà-baai-dii mǎi","en":"Are you well?","s":29},
+{"id":"b7ff2a5","sec":"int1","gr":1,"k":"p","g":"ph","th":"ไม่สบาย","ro":"mâi sà-baai","en":"not well, sick","s":29},
+{"id":"21f0a03","sec":"int1","gr":1,"k":"p","g":"ph","th":"หายไวๆนะ","ro":"hǎai wai-wai ná","en":"Get well soon.","s":29},
+{"id":"6d9ec44","sec":"int1","gr":1,"k":"p","g":"ph","th":"แล้วเจอกัน","ro":"láaeo juuh gan","en":"See you later.","s":29},
+{"id":"b08e77f","sec":"int1","gr":1,"k":"p","g":"ph","th":"คุณชอบกินพิซซ่าไหม","ro":"kun châawp gin pít-sâa mǎi","en":"Do you like to eat pizza?","s":25},
+{"id":"b0bfca0","sec":"int1","gr":1,"k":"p","g":"ph","th":"คุณมาจากประเทศไทยใช่ไหม","ro":"kun maa-jàak bprà-têet tai châi-mǎi","en":"You come from Thailand, right?","s":25},
+{"id":"86f315c","sec":"int1","gr":1,"k":"p","g":"ph","th":"คุณชอบกินอะไร","ro":"kun châawp gin à-rai","en":"What do you like to eat?","s":30},
+{"id":"abfdf95","sec":"int1","gr":1,"k":"p","g":"ph","th":"คุณอยู่ที่ประเทศอะไร","ro":"kun yùu tîi bprà-têet à-rai","en":"What country do you live in?","s":30},
+{"id":"f2903e9","sec":"int1","gr":1,"k":"p","g":"ph","th":"คุณเป็นคนอังกฤษใช่ไหม","ro":"kun bpen kon ang-grìt châi mǎi","en":"You are English, right?","s":30},
+{"id":"63f79ef","sec":"int1","gr":1,"k":"p","g":"ph","th":"ฉันไม่ใช่คนไทย","ro":"chǎn mâi châi kon tai","en":"I am not Thai.","s":13},
+{"id":"b0da38c","sec":"int1","gr":2,"k":"w","g":"food","th":"น้ำ","ro":"náam","en":"water","s":37},
+{"id":"68d1275","sec":"int1","gr":2,"k":"w","g":"food","th":"น้ำแข็ง","ro":"náam-kǎeng","en":"ice","s":37},
+{"id":"adf8d33","sec":"int1","gr":2,"k":"w","g":"food","th":"น้ำส้ม","ro":"náam-sôm","en":"orange juice","s":37,"img":"orange-juice"},
+{"id":"3c1bec5","sec":"int1","gr":2,"k":"w","g":"food","th":"น้ำแอปเปิ้ล","ro":"náam-áeb-bpuhn","en":"apple juice","s":37},
+{"id":"0f5fb17","sec":"int1","gr":2,"k":"w","g":"food","th":"กาแฟ","ro":"gaa-faae","en":"coffee","s":37,"img":"coffee"},
+{"id":"b306b47","sec":"int1","gr":2,"k":"w","g":"food","th":"กาแฟเย็น","ro":"gaa-faae yen","en":"iced coffee","s":49},
+{"id":"acd7a82","sec":"int1","gr":2,"k":"w","g":"food","th":"ชา","ro":"chaa","en":"tea","s":37,"img":"tea"},
+{"id":"48eb418","sec":"int1","gr":2,"k":"w","g":"food","th":"เค้ก","ro":"kéek","en":"cake","s":46,"img":"cake","n":"Slide 37 also gives ขนมเค้ก kà-nǒm kéek."},
+{"id":"b4706b5","sec":"int1","gr":2,"k":"w","g":"food","th":"ขนม","ro":"kà-nǒm","en":"snack, sweets","s":50},
+{"id":"a5b75e7","sec":"int1","gr":2,"k":"w","g":"food","th":"ขนมปัง","ro":"kà-nǒm-bpang","en":"bread","s":49,"img":"bread"},
+{"id":"15fc219","sec":"int1","gr":2,"k":"w","g":"food","th":"ช็อกโกแลต","ro":"cháwk-goo-láet","en":"chocolate","s":38,"img":"chocolate","n":"The slides print chók-goo-láet (38) and cháwk-go-láet (52)."},
+{"id":"093c555","sec":"int1","gr":2,"k":"w","g":"food","th":"นม","ro":"nom","en":"milk","s":37},
+{"id":"f38b93e","sec":"int1","gr":2,"k":"w","g":"food","th":"น้ำตาล","ro":"náam-dtaan","en":"sugar","s":37},
+{"id":"f9c9b0e","sec":"int1","gr":2,"k":"w","g":"fruit","th":"ส้ม","ro":"sôm","en":"orange","s":38,"img":"orange"},
+{"id":"053c518","sec":"int1","gr":2,"k":"w","g":"adj","th":"เย็น","ro":"yen","en":"cold, iced","s":37},
+{"id":"1b52b80","sec":"int1","gr":2,"k":"w","g":"adj","th":"ร้อน","ro":"ráawn","en":"hot","s":37,"img":"hot"},
+{"id":"ec75c1f","sec":"int1","gr":2,"k":"w","g":"verb","th":"มี","ro":"mii","en":"to have","s":39,"img":"to-have"},
+{"id":"fd9ab06","sec":"int1","gr":2,"k":"w","g":"verb","th":"กิน","ro":"gin","en":"to eat","s":39,"img":"to-eat","q":"eat"},
+{"id":"61e28d0","sec":"int1","gr":2,"k":"w","g":"verb","th":"ชอบ","ro":"châawp","en":"to like","s":39},
+{"id":"6c38470","sec":"int1","gr":2,"k":"w","g":"verb","th":"เอา","ro":"ao","en":"to want, to take (a thing)","s":39,"img":"to-want"},
+{"id":"5ca42fc","sec":"int1","gr":2,"k":"w","g":"verb","th":"อยาก","ro":"yàak","en":"to want to (do something)","s":39},
+{"id":"feb0401","sec":"int1","gr":2,"k":"w","g":"verb","th":"ใส่","ro":"sài","en":"to put in, to add","s":39},
+{"id":"60631c8","sec":"int1","gr":2,"k":"w","g":"verb","th":"ดื่ม","ro":"dèeum","en":"to drink","s":42,"img":"to-drink"},
+{"id":"6a25d1a","sec":"int1","gr":2,"k":"w","g":"verb","th":"ทาน","ro":"taan","en":"to eat or drink (polite)","s":42,"q":"eat"},
+{"id":"b138c03","sec":"int1","gr":2,"k":"w","g":"verb","th":"สั่ง","ro":"sàng","en":"to order","s":52},
+{"id":"5789a0f","sec":"int1","gr":2,"k":"w","g":"adj","th":"มาก","ro":"mâak","en":"very, a lot","s":40,"q":"many"},
+{"id":"59ebfac","sec":"int1","gr":2,"k":"w","g":"adj","th":"อีก","ro":"ìik","en":"more, another","s":40},
+{"id":"b01081a","sec":"int1","gr":2,"k":"w","g":"clf","th":"ชิ้น","ro":"chín","en":"piece (counting word)","s":46},
+{"id":"c311109","sec":"int1","gr":2,"k":"w","g":"clf","th":"แก้ว","ro":"gâaew","en":"glass, cup; counting word for drinks","s":46,"img":"glass"},
+{"id":"2315ac4","sec":"int1","gr":2,"k":"w","g":"conn","th":"หรือ","ro":"rěeu","en":"or","s":50},
+{"id":"d7e92b1","sec":"int1","gr":2,"k":"w","g":"part","th":"เลย","ro":"loei","en":"ending word that adds emphasis","s":50},
+{"id":"9c06a97","sec":"int1","gr":2,"k":"p","g":"ph","th":"คุณชอบดื่มอะไรคะ","ro":"kun châawp dèeum à-rai ká","en":"What do you like to drink?","s":49},
+{"id":"c653853","sec":"int1","gr":2,"k":"p","g":"ph","th":"ชอบนิดหน่อยครับ","ro":"châawp níd-nòi kráp","en":"I like it a little.","s":49},
+{"id":"20c39c0","sec":"int1","gr":2,"k":"p","g":"ph","th":"ผมชอบดื่มกาแฟเย็น","ro":"pǒm châawp dèeum gaa-faae yen","en":"I like to drink iced coffee.","s":49},
+{"id":"a73ee42","sec":"int1","gr":2,"k":"p","g":"ph","th":"ฉันไม่ชอบดื่มกาแฟ","ro":"chǎn mâi châawp dèeum gaa-faae","en":"I do not like to drink coffee.","s":49},
+{"id":"dd79a67","sec":"int1","gr":2,"k":"p","g":"ph","th":"ชาร้อนหรือชาเย็น","ro":"chaa ráawn rěeu chaa yen","en":"Hot tea or iced tea?","s":50},
+{"id":"0af00d1","sec":"int1","gr":2,"k":"p","g":"ph","th":"ประเทศไทยร้อนมาก","ro":"bprà-têet tai ráawn mâak","en":"Thailand is very hot.","s":50},
+{"id":"60de532","sec":"int1","gr":2,"k":"p","g":"ph","th":"ชอบมากเลย","ro":"châawp mâak loei","en":"I like it a lot!","s":50},
+{"id":"f9b473b","sec":"int1","gr":2,"k":"p","g":"ph","th":"ผมเอากาแฟหนึ่งแก้วครับ","ro":"pǒm ao gaa-faae nèung gâaew kráp","en":"I would like one coffee, please.","s":51},
+{"id":"b806a3e","sec":"int1","gr":2,"k":"p","g":"ph","th":"ร้อนหรือเย็นคะ","ro":"ráawn rěeu yen ká","en":"Hot or iced?","s":51},
+{"id":"8869392","sec":"int1","gr":2,"k":"p","g":"ph","th":"เอากาแฟเย็นครับ","ro":"ao gaa-faae yen kráp","en":"Iced coffee, please.","s":51},
+{"id":"ad9402d","sec":"int1","gr":2,"k":"p","g":"ph","th":"ใส่นมไหมคะ","ro":"sài nom mǎi ká","en":"With milk?","s":51},
+{"id":"baf76e1","sec":"int1","gr":2,"k":"p","g":"ph","th":"ผมไม่ทานนม","ro":"pǒm mâi taan nom","en":"I do not take milk.","s":51},
+{"id":"669b393","sec":"int1","gr":2,"k":"p","g":"ph","th":"มีขนมเค้กไหมครับ","ro":"mii kà-nǒm kéek mǎi kráp","en":"Do you have cake?","s":52},
+{"id":"20e0faf","sec":"int1","gr":2,"k":"p","g":"ph","th":"เอาเค้กอีกหนึ่งชิ้นครับ","ro":"ao kéek ìik nèung chín kráp","en":"One more piece of cake, please.","s":52},
+{"id":"d14618c","sec":"int1","gr":2,"k":"p","g":"ph","th":"เอาอะไรอีกไหมคะ","ro":"ao à-rai ìik mǎi ká","en":"Would you like anything else?","s":52},
+{"id":"22ebc60","sec":"int1","gr":2,"k":"p","g":"ph","th":"ไม่ครับ ขอบคุณครับ","ro":"mâi kráp | kàawp-kun kráp","en":"No, thank you.","s":52},
+{"id":"945082c","sec":"int1","gr":3,"k":"w","g":"noun","th":"เงิน","ro":"nguhn","en":"money","s":60,"img":"money"},
+{"id":"3cf4ddf","sec":"int1","gr":3,"k":"w","g":"noun","th":"บ้าน","ro":"bâan","en":"house, home","s":60,"img":"house"},
+{"id":"276ef4c","sec":"int1","gr":3,"k":"w","g":"noun","th":"รถ","ro":"rót","en":"car","s":60,"img":"car"},
+{"id":"6755f54","sec":"int1","gr":3,"k":"w","g":"noun","th":"หมา","ro":"mǎa","en":"dog","s":60,"img":"dog"},
+{"id":"9229634","sec":"int1","gr":3,"k":"w","g":"noun","th":"แมว","ro":"maaeo","en":"cat","s":60,"img":"cat"},
+{"id":"76ad751","sec":"int1","gr":3,"k":"w","g":"noun","th":"ปลา","ro":"bplaa","en":"fish","s":60,"img":"fish"},
+{"id":"d530dd7","sec":"int1","gr":3,"k":"w","g":"noun","th":"หมู","ro":"mǔu","en":"pig; pork","s":60,"img":"pig","n":"Slide 60 prints mǒo, slide 122 prints mǔu."},
+{"id":"d5352b7","sec":"int1","gr":3,"k":"w","g":"noun","th":"ไก่","ro":"gài","en":"chicken","s":60,"img":"chicken"},
+{"id":"ab9603a","sec":"int1","gr":3,"k":"w","g":"noun","th":"วัว","ro":"wuua","en":"cow","s":60},
+{"id":"adbcb1c","sec":"int1","gr":3,"k":"w","g":"noun","th":"เพื่อน","ro":"pêeuan","en":"friend","s":60},
+{"id":"d8f9fae","sec":"int1","gr":3,"k":"w","g":"noun","th":"แฟน","ro":"faaen","en":"boyfriend, girlfriend","s":60},
+{"id":"f2fe5d9","sec":"int1","gr":3,"k":"w","g":"noun","th":"นักเรียน","ro":"nák-riian","en":"student","s":60},
+{"id":"ae663d7","sec":"int1","gr":3,"k":"w","g":"noun","th":"ครู","ro":"kruu","en":"teacher","s":60},
+{"id":"ad9be6a","sec":"int1","gr":3,"k":"w","g":"noun","th":"ผู้หญิง","ro":"pûu-yǐng","en":"woman","s":74,"n":"Slide 74 prints pôo-yǐng."},
+{"id":"bc19ee9","sec":"int1","gr":3,"k":"w","g":"noun","th":"ผู้ชาย","ro":"pûu-chaai","en":"man","s":80,"n":"Slide 80 prints pôo-chaay."},
+{"id":"16d0885","sec":"int1","gr":3,"k":"w","g":"noun","th":"แม่","ro":"mâae","en":"mother","s":74},
+{"id":"f955618","sec":"int1","gr":3,"k":"w","g":"pron","th":"นี่","ro":"nîi","en":"this (on its own)","s":61},
+{"id":"9a02388","sec":"int1","gr":3,"k":"w","g":"pron","th":"นั่น","ro":"nân","en":"that (on its own)","s":61},
+{"id":"281270e","sec":"int1","gr":3,"k":"w","g":"pron","th":"นี้","ro":"níi","en":"this (after a noun)","s":61},
+{"id":"2baebbc","sec":"int1","gr":3,"k":"w","g":"pron","th":"นั้น","ro":"nán","en":"that (after a noun)","s":61,"n":"Slide 61 prints nân; after a noun it is the high tone, nán."},
+{"id":"b18fd11","sec":"int1","gr":3,"k":"w","g":"part","th":"พวก","ro":"pûuak","en":"group; makes a plural","s":61},
+{"id":"f170c1d","sec":"int1","gr":3,"k":"w","g":"part","th":"ของ","ro":"kǎawng","en":"of, belonging to","s":65},
+{"id":"79e2dc5","sec":"int1","gr":3,"k":"w","g":"verb","th":"คือ","ro":"keeu","en":"to be (says what something is)","s":68,"q":"be"},
+{"id":"f920df9","sec":"int1","gr":3,"k":"w","g":"q","th":"ใคร","ro":"krai","en":"who","s":69},
+{"id":"014d4f9","sec":"int1","gr":3,"k":"w","g":"q","th":"ของใคร","ro":"kǎawng krai","en":"whose","s":75},
+{"id":"39471bf","sec":"int1","gr":3,"k":"w","g":"clf","th":"คัน","ro":"kan","en":"counting word for vehicles","s":80},
+{"id":"8b1a0e6","sec":"int1","gr":3,"k":"w","g":"clf","th":"ตัว","ro":"dtuua","en":"counting word for animals","s":81},
+{"id":"15c5d51","sec":"int1","gr":3,"k":"p","g":"ph","th":"นี่คืออะไร","ro":"nîi keeu à-rai","en":"What is this?","s":80},
+{"id":"42077a1","sec":"int1","gr":3,"k":"p","g":"ph","th":"นี่คือรถ","ro":"nîi keeu rót","en":"This is a car.","s":80},
+{"id":"6ad4ad9","sec":"int1","gr":3,"k":"p","g":"ph","th":"นี่คือเพื่อนของฉัน","ro":"nîi keeu pêeuan kǎawng chǎn","en":"This is my friend.","s":70},
+{"id":"a27f47a","sec":"int1","gr":3,"k":"p","g":"ph","th":"เขาเป็นเพื่อนของฉัน","ro":"kǎo bpen pêeuan kǎawng chǎn","en":"He is my friend.","s":81},
+{"id":"ec85deb","sec":"int1","gr":3,"k":"p","g":"ph","th":"นี่คือหมาใช่ไหม","ro":"nîi keeu mǎa châi mǎi","en":"This is a dog, right?","s":71},
+{"id":"be383a7","sec":"int1","gr":3,"k":"p","g":"ph","th":"นี่ไม่ใช่หมา","ro":"nîi mâi châi mǎa","en":"This is not a dog.","s":71},
+{"id":"0a0f93e","sec":"int1","gr":3,"k":"p","g":"ph","th":"เขาไม่ใช่เพื่อนของฉัน","ro":"kǎo mâi châi pêeuan kǎawng chǎn","en":"He is not my friend.","s":71},
+{"id":"1f458d8","sec":"int1","gr":3,"k":"p","g":"ph","th":"นี่คือบ้านของใคร","ro":"nîi keeu bâan kǎawng krai","en":"Whose house is this?","s":76},
+{"id":"b89e18f","sec":"int1","gr":3,"k":"p","g":"ph","th":"นี่คือบ้านของฉัน","ro":"nîi keeu bâan kǎawng chǎn","en":"This is my house.","s":76},
+{"id":"967b623","sec":"int1","gr":3,"k":"p","g":"ph","th":"รถคันนี้เป็นของฉัน","ro":"rót kan níi bpen kǎawng chǎn","en":"This car is mine.","s":80},
+{"id":"2a8e646","sec":"int1","gr":3,"k":"p","g":"ph","th":"ผู้ชายคนนั้นเป็นใคร","ro":"pûu-chaai kon nán bpen krai","en":"Who is that man?","s":80,"n":"Slide 80 prints pôo-chaay kon nân bpen krai."},
+{"id":"9946352","sec":"int1","gr":3,"k":"p","g":"ph","th":"หมาตัวนี้เป็นของใคร","ro":"mǎa dtuua níi bpen kǎawng krai","en":"Whose dog is this?","s":81},
+{"id":"8e70fcb","sec":"int1","gr":3,"k":"p","g":"ph","th":"ผมอยากกินนี่","ro":"pǒm yàak gin nîi","en":"I want to eat this.","s":62},
+{"id":"8e16406","sec":"int1","gr":3,"k":"p","g":"ph","th":"เอานี่","ro":"ao nîi","en":"I will take this.","s":62},
+{"id":"5cd02ac","sec":"int1","gr":3,"k":"p","g":"ph","th":"นั่นคืออะไร","ro":"nân keeu à-rai","en":"What is that?","s":75},
+{"id":"6eef418","sec":"int1","gr":3,"k":"p","g":"ph","th":"คุณเป็นใคร","ro":"kun bpen krai","en":"Who are you?","s":75},
+{"id":"634f503","sec":"int1","gr":4,"k":"w","g":"noun","th":"ตลาด","ro":"dtà-làat","en":"market","s":93},
+{"id":"881f28e","sec":"int1","gr":4,"k":"w","g":"noun","th":"ตลาดสด","ro":"dtà-làat sòt","en":"fresh market","s":93},
+{"id":"1c6203b","sec":"int1","gr":4,"k":"w","g":"noun","th":"ตลาดนัด","ro":"dtà-làat nát","en":"weekly market, flea market","s":93},
+{"id":"4a0ca82","sec":"int1","gr":4,"k":"w","g":"noun","th":"ร้าน","ro":"ráan","en":"shop","s":93},
+{"id":"fc547b5","sec":"int1","gr":4,"k":"w","g":"verb","th":"ขาย","ro":"kǎay","en":"to sell","s":93},
+{"id":"3186ce5","sec":"int1","gr":4,"k":"w","g":"fruit","th":"ผลไม้","ro":"pǒn-lá-máai","en":"fruit","s":93},
+{"id":"9a180bc","sec":"int1","gr":4,"k":"w","g":"fruit","th":"ผัก","ro":"pàk","en":"vegetables","s":93},
+{"id":"677898a","sec":"int1","gr":4,"k":"w","g":"food","th":"เนื้อ","ro":"néeua","en":"meat, beef","s":93},
+{"id":"6668209","sec":"int1","gr":4,"k":"w","g":"fruit","th":"มะม่วง","ro":"má-mûuang","en":"mango","s":94,"img":"mango"},
+{"id":"b0375e0","sec":"int1","gr":4,"k":"w","g":"fruit","th":"ฝรั่ง","ro":"fà-ràng","en":"guava","s":94,"img":"guava"},
+{"id":"f37628f","sec":"int1","gr":4,"k":"w","g":"fruit","th":"แตงโม","ro":"dtaaeng-moo","en":"watermelon","s":94,"img":"watermelon","x":1},
+{"id":"e29791d","sec":"int1","gr":4,"k":"w","g":"fruit","th":"กล้วย","ro":"glûuai","en":"banana","s":94,"img":"banana"},
+{"id":"cf4be3f","sec":"int1","gr":4,"k":"w","g":"fruit","th":"มะพร้าว","ro":"má-práao","en":"coconut","s":94,"img":"coconut"},
+{"id":"600de42","sec":"int1","gr":4,"k":"w","g":"fruit","th":"เงาะ","ro":"ngáw","en":"rambutan","s":94,"img":"rambutan"},
+{"id":"1511dc2","sec":"int1","gr":4,"k":"w","g":"fruit","th":"มะเขือเทศ","ro":"má-kěeua-têet","en":"tomato","s":94,"img":"tomato","x":1},
+{"id":"1e3d973","sec":"int1","gr":4,"k":"w","g":"fruit","th":"แตงกวา","ro":"dtaaeng-gwaa","en":"cucumber","s":94,"img":"cucumber","x":1},
+{"id":"048f10b","sec":"int1","gr":4,"k":"w","g":"fruit","th":"มันฝรั่ง","ro":"man-fà-ràng","en":"potato","s":94,"img":"potato"},
+{"id":"7d729fc","sec":"int1","gr":4,"k":"w","g":"clf","th":"ลูก","ro":"lûuk","en":"counting word for whole fruits","s":95},
+{"id":"bb01f14","sec":"int1","gr":4,"k":"w","g":"clf","th":"กิโลกรัม","ro":"gì-loo-gram","en":"kilogram","s":95,"q":"kilo"},
+{"id":"6d53d82","sec":"int1","gr":4,"k":"w","g":"clf","th":"กิโล","ro":"gì-loo","en":"kilo","s":105,"q":"kilo"},
+{"id":"30d39e7","sec":"int1","gr":4,"k":"w","g":"clf","th":"บาท","ro":"bàat","en":"baht","s":95},
+{"id":"e2cff37","sec":"int1","gr":4,"k":"w","g":"num","th":"ศูนย์","ro":"sǔun","en":"zero","s":98},
+{"id":"dc2e7bf","sec":"int1","gr":4,"k":"w","g":"num","th":"หนึ่ง","ro":"nèung","en":"one","s":98,"n":"Slide 98 prints nùeng."},
+{"id":"f008efb","sec":"int1","gr":4,"k":"w","g":"num","th":"สอง","ro":"sǎawng","en":"two","s":98},
+{"id":"92f256e","sec":"int1","gr":4,"k":"w","g":"num","th":"สาม","ro":"sǎam","en":"three","s":98},
+{"id":"ad50bb4","sec":"int1","gr":4,"k":"w","g":"num","th":"สี่","ro":"sìi","en":"four","s":98},
+{"id":"1e3f3e8","sec":"int1","gr":4,"k":"w","g":"num","th":"ห้า","ro":"hâa","en":"five","s":98},
+{"id":"cb2657c","sec":"int1","gr":4,"k":"w","g":"num","th":"หก","ro":"hòk","en":"six","s":98},
+{"id":"25929ab","sec":"int1","gr":4,"k":"w","g":"num","th":"เจ็ด","ro":"jèt","en":"seven","s":98},
+{"id":"7a5482c","sec":"int1","gr":4,"k":"w","g":"num","th":"แปด","ro":"bpàaet","en":"eight","s":98},
+{"id":"c935d1b","sec":"int1","gr":4,"k":"w","g":"num","th":"เก้า","ro":"gâao","en":"nine","s":98},
+{"id":"a5b14c6","sec":"int1","gr":4,"k":"w","g":"num","th":"สิบ","ro":"sìp","en":"ten","s":98},
+{"id":"affba76","sec":"int1","gr":4,"k":"w","g":"num","th":"สิบเอ็ด","ro":"sìp-èt","en":"eleven","s":98},
+{"id":"22c2cf0","sec":"int1","gr":4,"k":"w","g":"num","th":"ยี่สิบ","ro":"yîi-sìp","en":"twenty","s":98},
+{"id":"663c597","sec":"int1","gr":4,"k":"w","g":"num","th":"ร้อย","ro":"ráawi","en":"hundred","s":99,"n":"Slide 99 prints róoi."},
+{"id":"2a03efd","sec":"int1","gr":4,"k":"w","g":"num","th":"พัน","ro":"pan","en":"thousand","s":99},
+{"id":"feb7077","sec":"int1","gr":4,"k":"w","g":"num","th":"หมื่น","ro":"mèeun","en":"ten thousand","s":99},
+{"id":"12fd1a4","sec":"int1","gr":4,"k":"w","g":"num","th":"แสน","ro":"sǎaen","en":"hundred thousand","s":99},
+{"id":"4175f0c","sec":"int1","gr":4,"k":"w","g":"num","th":"ล้าน","ro":"láan","en":"million","s":99},
+{"id":"cdbc34d","sec":"int1","gr":4,"k":"w","g":"q","th":"เท่าไหร่","ro":"tâo-rài","en":"how much","s":103},
+{"id":"cdd6ddb","sec":"int1","gr":4,"k":"w","g":"q","th":"กี่","ro":"gìi","en":"how many (followed by a counting word)","s":103},
+{"id":"3499db9","sec":"int1","gr":4,"k":"w","g":"verb","th":"ซื้อ","ro":"séeu","en":"to buy","s":104},
+{"id":"29d6da8","sec":"int1","gr":4,"k":"w","g":"noun","th":"ราคา","ro":"raa-kaa","en":"price","s":106},
+{"id":"0fb1803","sec":"int1","gr":4,"k":"w","g":"clf","th":"กิโลละ","ro":"gì-loo lá","en":"per kilo","s":106},
+{"id":"9d1eb6d","sec":"int1","gr":4,"k":"w","g":"adj","th":"เยอะ","ro":"yúh","en":"many, a lot","s":109,"q":"many"},
+{"id":"46cce0a","sec":"int1","gr":4,"k":"w","g":"adj","th":"หลาย","ro":"lǎai","en":"several, many kinds of","s":109,"q":"many"},
+{"id":"232c39e","sec":"int1","gr":4,"k":"w","g":"adj","th":"น้อย","ro":"nói","en":"few, not many","s":109},
+{"id":"a924048","sec":"int1","gr":4,"k":"w","g":"noun","th":"ที่นี่","ro":"tîi-nîi","en":"here","s":112},
+{"id":"f5dc159","sec":"int1","gr":4,"k":"p","g":"ph","th":"คุณมีกล้วยกี่ลูก","ro":"kun mii glûuai gìi lûuk","en":"How many bananas do you have?","s":105},
+{"id":"42d1135","sec":"int1","gr":4,"k":"p","g":"ph","th":"ฉันมีกล้วยสองลูก","ro":"chǎn mii glûuai sǎawng lûuk","en":"I have two bananas.","s":105},
+{"id":"7e4bbba","sec":"int1","gr":4,"k":"p","g":"ph","th":"คุณซื้อมะพร้าวกี่กิโล","ro":"kun séeu má-práao gìi gì-loo","en":"How many kilos of coconut are you buying?","s":105},
+{"id":"9fb1ee0","sec":"int1","gr":4,"k":"p","g":"ph","th":"ฉันซื้อมะพร้าวห้ากิโล","ro":"chǎn séeu má-práao hâa gì-loo","en":"I am buying five kilos of coconut.","s":105},
+{"id":"f6eabc6","sec":"int1","gr":4,"k":"p","g":"ph","th":"ที่นี่มีผลไม้ไหมครับ","ro":"tîi-nîi mii pǒn-lá-máai mǎi kráp","en":"Do you have fruit here?","s":112},
+{"id":"ef95a53","sec":"int1","gr":4,"k":"p","g":"ph","th":"มีผลไม้หลายอย่าง","ro":"mii pǒn-lá-máai lǎai-yàang","en":"We have many kinds of fruit.","s":112},
+{"id":"e573fe9","sec":"int1","gr":4,"k":"p","g":"ph","th":"เอาอะไรคะ","ro":"ao à-rai ká","en":"What would you like?","s":112,"q":"wyl"},
+{"id":"f9917d7","sec":"int1","gr":4,"k":"p","g":"ph","th":"มีมะม่วงไหมครับ","ro":"mii má-mûuang mǎi kráp","en":"Do you have mangoes?","s":112},
+{"id":"1920606","sec":"int1","gr":4,"k":"p","g":"ph","th":"เอากี่กิโลคะ","ro":"ao gìi gì-loo ká","en":"How many kilos would you like?","s":112},
+{"id":"4f05267","sec":"int1","gr":4,"k":"p","g":"ph","th":"ราคากิโลละเท่าไหร่ครับ","ro":"raa-kaa gì-loo lá tâo-rài kráp","en":"How much is it per kilo?","s":112},
+{"id":"6581f8f","sec":"int1","gr":4,"k":"p","g":"ph","th":"เอาสองกิโลครับ","ro":"ao sǎawng gì-loo kráp","en":"I will take two kilos.","s":113},
+{"id":"d9fb521","sec":"int1","gr":4,"k":"p","g":"ph","th":"เอาเงาะสามกิโลครับ","ro":"ao ngáw sǎam gì-loo kráp","en":"I will take three kilos of rambutan.","s":113},
+{"id":"391bc53","sec":"int1","gr":4,"k":"p","g":"ph","th":"เอาผลไม้อย่างอื่นอีกไหมคะ","ro":"ao pǒn-lá-máai yàang èeun ìik mǎi ká","en":"Would you like any other fruit?","s":113},
+{"id":"d8dad60","sec":"int1","gr":4,"k":"p","g":"ph","th":"นี่ครับ","ro":"nîi kráp","en":"Here you are.","s":113},
+{"id":"2540d78","sec":"int1","gr":4,"k":"p","g":"ph","th":"ฉันมีเพื่อนเยอะ","ro":"chǎn mii pêeuan yúh","en":"I have a lot of friends.","s":110},
+{"id":"cee55d9","sec":"int1","gr":4,"k":"p","g":"ph","th":"คุณเอากาแฟเย็นกี่แก้ว","ro":"kun ao gaa-faae yen gìi gâaew","en":"How many iced coffees would you like?","s":104,"n":"Slide 104 prints kun ao gaa-faae yen gìi gâaeo."},
+{"id":"baa2b59","sec":"int1","gr":5,"k":"w","g":"food","th":"อาหาร","ro":"aa-hǎan","en":"food","s":121},
+{"id":"9a36c96","sec":"int1","gr":5,"k":"w","g":"noun","th":"ร้านอาหาร","ro":"ráan aa-hǎan","en":"restaurant","s":121},
+{"id":"fea7c90","sec":"int1","gr":5,"k":"w","g":"food","th":"ข้าว","ro":"kâao","en":"rice","s":121},
+{"id":"4a8dde4","sec":"int1","gr":5,"k":"w","g":"food","th":"กับข้าว","ro":"gàp-kâao","en":"dishes eaten with rice","s":121},
+{"id":"fc1cddd","sec":"int1","gr":5,"k":"w","g":"dish","th":"ข้าวผัด","ro":"kâao-pàt","en":"fried rice","s":121,"img":"fried-rice"},
+{"id":"861d5bd","sec":"int1","gr":5,"k":"w","g":"dish","th":"ก๋วยเตี๋ยว","ro":"gǔuai-dtǐiao","en":"noodle soup","s":121,"img":"noodle-soup","n":"The picture on slide 123 is labelled gǔay-dtǐiaw."},
+{"id":"ee04fec","sec":"int1","gr":5,"k":"w","g":"dish","th":"ผัดผัก","ro":"pàt-pàk","en":"stir-fried vegetables","s":121,"img":"stir-fried-vegetables"},
+{"id":"f55b134","sec":"int1","gr":5,"k":"w","g":"dish","th":"ผัดไทย","ro":"pàt thai","en":"pad thai","s":123,"img":"pad-thai"},
+{"id":"37e77ed","sec":"int1","gr":5,"k":"w","g":"dish","th":"ผัดกะเพรา","ro":"pàt gà-prao","en":"stir-fried holy basil","s":123,"img":"basil-stir-fry"},
+{"id":"18dbaa8","sec":"int1","gr":5,"k":"w","g":"dish","th":"พะแนง","ro":"pá-naeeng","en":"panang curry","s":123,"img":"panang-curry"},
+{"id":"b4f90dc","sec":"int1","gr":5,"k":"w","g":"dish","th":"ไข่เจียว","ro":"kài-jiiao","en":"Thai omelette","s":123,"img":"omelette"},
+{"id":"2679280","sec":"int1","gr":5,"k":"w","g":"dish","th":"ต้มยำ","ro":"dtôm-yam","en":"tom yum soup","s":123,"img":"tom-yum"},
+{"id":"52dcb93","sec":"int1","gr":5,"k":"w","g":"dish","th":"ส้มตำ","ro":"sôm-dtam","en":"papaya salad","s":123,"img":"papaya-salad","n":"Slide 123 prints sòm-dtam."},
+{"id":"be158b3","sec":"int1","gr":5,"k":"w","g":"food","th":"ไข่","ro":"kài","en":"egg","s":122},
+{"id":"0f87604","sec":"int1","gr":5,"k":"w","g":"food","th":"กุ้ง","ro":"gûng","en":"shrimp","s":122},
+{"id":"3ceade3","sec":"int1","gr":5,"k":"w","g":"food","th":"ทะเล","ro":"tá-lee","en":"sea (as in seafood)","s":122},
+{"id":"3abd380","sec":"int1","gr":5,"k":"w","g":"adj","th":"เผ็ด","ro":"pèt","en":"spicy","s":124},
+{"id":"bc87874","sec":"int1","gr":5,"k":"w","g":"fruit","th":"พริก","ro":"prík","en":"chili","s":125,"img":"chili"},
+{"id":"08e99f5","sec":"int1","gr":5,"k":"w","g":"verb","th":"เพิ่ม","ro":"pûuhm","en":"to add more","s":125},
+{"id":"d34088f","sec":"int1","gr":5,"k":"w","g":"food","th":"ชูรส","ro":"chuu-rót","en":"MSG","s":125},
+{"id":"3f9457c","sec":"int1","gr":5,"k":"w","g":"verb","th":"แพ้","ro":"páae","en":"to be allergic to","s":126},
+{"id":"f9f97d6","sec":"int1","gr":5,"k":"w","g":"adj","th":"พิเศษ","ro":"pí-sèet","en":"special, extra large","s":126},
+{"id":"543e0c1","sec":"int1","gr":5,"k":"w","g":"clf","th":"จาน","ro":"jaan","en":"plate","s":128,"img":"plate"},
+{"id":"8b6c5d6","sec":"int1","gr":5,"k":"w","g":"clf","th":"ชาม","ro":"chaam","en":"bowl","s":128,"img":"bowl"},
+{"id":"5369757","sec":"int1","gr":5,"k":"w","g":"clf","th":"ถุง","ro":"tǔng","en":"bag","s":128,"img":"bag"},
+{"id":"e7eaf57","sec":"int1","gr":5,"k":"w","g":"clf","th":"กล่อง","ro":"glòng","en":"box","s":128,"img":"box"},
+{"id":"476385d","sec":"int1","gr":5,"k":"w","g":"clf","th":"ขวด","ro":"kùuat","en":"bottle","s":128,"img":"bottle"},
+{"id":"07f895d","sec":"int1","gr":5,"k":"w","g":"verb","th":"รับ","ro":"ráp","en":"to take, to have (polite, when ordering)","s":131},
+{"id":"7a843c4","sec":"int1","gr":5,"k":"w","g":"verb","th":"ขอ","ro":"kǎaw","en":"may I have, to ask for","s":131},
+{"id":"83a1ef2","sec":"int1","gr":5,"k":"w","g":"noun","th":"โต๊ะ","ro":"dtó","en":"table","s":131},
+{"id":"991cadb","sec":"int1","gr":5,"k":"w","g":"adj","th":"เต็ม","ro":"dtem","en":"full","s":131},
+{"id":"f928ccc","sec":"int1","gr":5,"k":"w","g":"adj","th":"มังสวิรัติ","ro":"mang-sà-wí-rát","en":"vegetarian","s":131},
+{"id":"7863114","sec":"int1","gr":5,"k":"w","g":"adj","th":"อร่อย","ro":"à-ròi","en":"delicious","s":134},
+{"id":"18b5c0c","sec":"int1","gr":5,"k":"w","g":"adj","th":"ที่สุด","ro":"tîi-sùt","en":"the most","s":134},
+{"id":"5f57b5a","sec":"int1","gr":5,"k":"w","g":"verb","th":"รู้จัก","ro":"rúu-jàk","en":"to know (a person or place)","s":135},
+{"id":"fe72b87","sec":"int1","gr":5,"k":"w","g":"adj","th":"ด้วยกัน","ro":"dûuai gan","en":"together","s":135},
+{"id":"edd4fea","sec":"int1","gr":5,"k":"w","g":"adj","th":"หิว","ro":"hǐw","en":"hungry","s":135},
+{"id":"a0e0d27","sec":"int1","gr":5,"k":"w","g":"noun","th":"เมนู","ro":"may-nuu","en":"menu","s":136},
+{"id":"4ebe7a2","sec":"int1","gr":5,"k":"w","g":"food","th":"เบียร์","ro":"biia","en":"beer","s":137},
+{"id":"2d9c60c","sec":"int1","gr":5,"k":"w","g":"conn","th":"และ","ro":"láe","en":"and","s":134,"q":"and"},
+{"id":"9abe5b4","sec":"int1","gr":5,"k":"p","g":"ph","th":"เผ็ดไหม","ro":"pèt mǎi","en":"Is it spicy?","s":124},
+{"id":"7e6985c","sec":"int1","gr":5,"k":"p","g":"ph","th":"ไม่เผ็ด","ro":"mâi pèt","en":"not spicy","s":124},
+{"id":"06e8d89","sec":"int1","gr":5,"k":"p","g":"ph","th":"เผ็ดมาก","ro":"pèt mâak","en":"very spicy","s":124},
+{"id":"71a6a52","sec":"int1","gr":5,"k":"p","g":"ph","th":"เผ็ดนิดหน่อย","ro":"pèt níd-nòi","en":"a little spicy","s":124},
+{"id":"a122630","sec":"int1","gr":5,"k":"p","g":"ph","th":"ไม่ใส่พริก","ro":"mâi sài prík","en":"no chili","s":125},
+{"id":"5d58438","sec":"int1","gr":5,"k":"p","g":"ph","th":"ไม่ใส่น้ำตาล","ro":"mâi sài náam-dtaan","en":"no sugar","s":125},
+{"id":"6195682","sec":"int1","gr":5,"k":"p","g":"ph","th":"แพ้กุ้ง","ro":"páae gûng","en":"allergic to shrimp","s":126},
+{"id":"b64886e","sec":"int1","gr":5,"k":"p","g":"ph","th":"ขอสั่งอาหาร","ro":"kǎaw sàng aa-hǎan","en":"I would like to order food.","s":131},
+{"id":"12aa99c","sec":"int1","gr":5,"k":"p","g":"ph","th":"กินที่นี่","ro":"gin tîi-nîi","en":"eat here","s":131,"q":"eathere"},
+{"id":"0cbea10","sec":"int1","gr":5,"k":"p","g":"ph","th":"สั่งกลับบ้าน","ro":"sàng glàp bâan","en":"order to take away","s":131},
+{"id":"ea99ad7","sec":"int1","gr":5,"k":"p","g":"ph","th":"มีโต๊ะว่างไหม","ro":"mii dtó wâang mǎi","en":"Is there a free table?","s":131},
+{"id":"edb5508","sec":"int1","gr":5,"k":"p","g":"ph","th":"โต๊ะเต็ม","ro":"dtó dtem","en":"The tables are full.","s":131},
+{"id":"e962620","sec":"int1","gr":5,"k":"p","g":"ph","th":"มะลิชอบทานอาหารอะไร","ro":"má-lí châawp taan aa-hǎan à-rai","en":"What food does Mali like to eat?","s":134},
+{"id":"504b3ff","sec":"int1","gr":5,"k":"p","g":"ph","th":"อาหารไทยอร่อยที่สุด","ro":"aa-hǎan tai à-ròi tîi-sùt","en":"Thai food is the most delicious.","s":134},
+{"id":"df6da32","sec":"int1","gr":5,"k":"p","g":"ph","th":"คุณชอบกินเผ็ดเหรอคะ","ro":"kun châawp gin pèt rǔuh ká","en":"Oh, you like spicy food?","s":134},
+{"id":"d836da6","sec":"int1","gr":5,"k":"p","g":"ph","th":"ผมกินเผ็ดไม่เก่ง","ro":"pǒm gin pèt mâi gèng","en":"I am not good at eating spicy food.","s":134},
+{"id":"b7d7f1b","sec":"int1","gr":5,"k":"p","g":"ph","th":"อยากไปไหม","ro":"yàak bpai mǎi","en":"Do you want to go?","s":135},
+{"id":"d4789c5","sec":"int1","gr":5,"k":"p","g":"ph","th":"ได้เลยค่ะ หิวแล้ว","ro":"dâai loei kâ | hǐw láaew","en":"Sure! I am hungry.","s":135},
+{"id":"a7187c0","sec":"int1","gr":5,"k":"p","g":"ph","th":"ขอเมนูหน่อยครับ","ro":"kǎaw may-nuu nòi kráp","en":"May I have the menu, please?","s":136},
+{"id":"8ae6add","sec":"int1","gr":5,"k":"p","g":"ph","th":"รับอะไรครับ","ro":"ráp à-rai kráp","en":"What would you like?","s":136,"q":"wyl"},
+{"id":"745415b","sec":"int1","gr":5,"k":"p","g":"ph","th":"ผมเอาข้าวผัดหมูพิเศษหนึ่งจาน","ro":"pǒm ao kâao pàt mǔu pí-sèet nèung jaan","en":"I will have one large pork fried rice.","s":136},
+{"id":"9086e45","sec":"int1","gr":5,"k":"p","g":"ph","th":"รับน้ำอะไรครับ","ro":"ráp náam à-rai kráp","en":"What would you like to drink?","s":136},
+{"id":"7344c30","sec":"int1","gr":5,"k":"p","g":"ph","th":"ชาเย็นหนึ่งแก้วค่ะ","ro":"chaa-yen nèung gâaew kâ","en":"One iced tea, please.","s":136,"n":"Slide 136 prints chaa-yen nèung gâaeo kâ."},
+{"id":"c3f52a5","sec":"int1","gr":5,"k":"p","g":"ph","th":"ผมเอาเบียร์หนึ่งขวด","ro":"pǒm ao biia nèung kùuat","en":"I will have one bottle of beer.","s":137},
+{"id":"317e30a","sec":"int1","gr":5,"k":"p","g":"ph","th":"ไม่เอาน้ำแข็ง","ro":"mâi ao náam kǎeng","en":"no ice","s":137},
+{"id":"90d34bf","sec":"int1","gr":5,"k":"p","g":"ph","th":"กลับบ้านหรือทานที่นี่ครับ","ro":"glàp bâan rěeu taan tîi-nîi kráp","en":"To take away or to eat here?","s":137},
+{"id":"a6f745a","sec":"int1","gr":5,"k":"p","g":"ph","th":"ทานที่นี่ครับ","ro":"taan tîi-nîi kráp","en":"Eating here.","s":137,"q":"eathere"},
+{"id":"65b8365","sec":"int1","gr":6,"k":"w","g":"act","th":"ทำอาหาร","ro":"tam aa-hǎan","en":"to cook","s":144,"img":"cook"},
+{"id":"90d2e6b","sec":"int1","gr":6,"k":"w","g":"act","th":"เล่นกีฬา","ro":"lên gii-laa","en":"to play sports","s":144},
+{"id":"46f4060","sec":"int1","gr":6,"k":"w","g":"act","th":"เล่นดนตรี","ro":"lên don-dtrii","en":"to play music","s":144},
+{"id":"765590e","sec":"int1","gr":6,"k":"w","g":"act","th":"เล่นเกมส์","ro":"lên geem","en":"to play games","s":144},
+{"id":"83750cb","sec":"int1","gr":6,"k":"w","g":"act","th":"ดูหนัง","ro":"duu nǎng","en":"to watch a movie","s":144},
+{"id":"f9c5b91","sec":"int1","gr":6,"k":"w","g":"act","th":"ร้องเพลง","ro":"ráawng pleeng","en":"to sing","s":144},
+{"id":"22dd4b8","sec":"int1","gr":6,"k":"w","g":"act","th":"ฟังเพลง","ro":"fang-pleeng","en":"to listen to music","s":144},
+{"id":"164492f","sec":"int1","gr":6,"k":"w","g":"act","th":"อ่านหนังสือ","ro":"àan nǎng-sěeu","en":"to read a book","s":144},
+{"id":"0aa415c","sec":"int1","gr":6,"k":"w","g":"act","th":"ขับรถ","ro":"kàp-rót","en":"to drive a car","s":149,"img":"drive"},
+{"id":"f78a509","sec":"int1","gr":6,"k":"w","g":"act","th":"ขี่มอเตอร์ไซค์","ro":"kìi maaw-dtuuh-sai","en":"to ride a motorcycle","s":156,"img":"ride-motorcycle"},
+{"id":"4aabebf","sec":"int1","gr":6,"k":"w","g":"act","th":"ขี่ม้า","ro":"kìi máa","en":"to ride a horse","s":156},
+{"id":"4271f97","sec":"int1","gr":6,"k":"w","g":"act","th":"ขี่จักรยาน","ro":"kìi jàk-grà-yaan","en":"to ride a bicycle","s":148,"img":"ride-bicycle","x":1},
+{"id":"aee7b75","sec":"int1","gr":6,"k":"w","g":"act","th":"ว่ายน้ำ","ro":"wâai-náam","en":"to swim","s":148,"img":"swim","x":1},
+{"id":"9b6ee50","sec":"int1","gr":6,"k":"w","g":"act","th":"เต้น","ro":"dtên","en":"to dance","s":148,"img":"dance","x":1},
+{"id":"938c90b","sec":"int1","gr":6,"k":"w","g":"verb","th":"เล่น","ro":"lên","en":"to play","s":147},
+{"id":"556db29","sec":"int1","gr":6,"k":"w","g":"verb","th":"ทำ","ro":"tam","en":"to do, to make","s":147},
+{"id":"b102306","sec":"int1","gr":6,"k":"w","g":"noun","th":"กีตาร์","ro":"gii-tâa","en":"guitar","s":147},
+{"id":"50db584","sec":"int1","gr":6,"k":"w","g":"noun","th":"เทนนิส","ro":"ten-nít","en":"tennis","s":147},
+{"id":"5713ac1","sec":"int1","gr":6,"k":"w","g":"noun","th":"งานศิลปะ","ro":"ngaan-sǐn-lá-bpà","en":"art, artwork","s":147},
+{"id":"10873d2","sec":"int1","gr":6,"k":"w","g":"fruit","th":"ทุเรียน","ro":"tú-riian","en":"durian","s":147},
+{"id":"2723ad8","sec":"int1","gr":6,"k":"w","g":"noun","th":"เปียโน","ro":"bpiia-noo","en":"piano","s":159},
+{"id":"d422998","sec":"int1","gr":6,"k":"w","g":"noun","th":"ฟุตบอล","ro":"fút-bawn","en":"football","s":160},
+{"id":"c79fa45","sec":"int1","gr":6,"k":"w","g":"noun","th":"เครื่องดนตรี","ro":"krêeuang-don-dtrii","en":"musical instrument","s":159},
+{"id":"85738f3","sec":"int1","gr":6,"k":"w","g":"verb","th":"ได้","ro":"dâai","en":"can (able, free or allowed to); also OK","s":149,"q":"can"},
+{"id":"9585250","sec":"int1","gr":6,"k":"w","g":"verb","th":"ไม่ได้","ro":"mâi dâai","en":"cannot; also did not, when correcting a fact","s":149},
+{"id":"3cf4e34","sec":"int1","gr":6,"k":"w","g":"verb","th":"ไม่เป็น","ro":"mâi bpen","en":"cannot (do not know how)","s":147},
+{"id":"0c5d046","sec":"int1","gr":6,"k":"w","g":"time","th":"คืนนี้","ro":"keeun-níi","en":"tonight","s":149},
+{"id":"04a31dc","sec":"int1","gr":6,"k":"w","g":"verb","th":"เจอกัน","ro":"juuh-gan","en":"to meet up","s":149},
+{"id":"beeec20","sec":"int1","gr":6,"k":"w","g":"conn","th":"เพราะ","ro":"práw","en":"because","s":150},
+{"id":"49844e0","sec":"int1","gr":6,"k":"w","g":"adj","th":"เมา","ro":"mao","en":"drunk","s":150},
+{"id":"bb9271f","sec":"int1","gr":6,"k":"w","g":"part","th":"เคย","ro":"koei","en":"ever, to have done before","s":150},
+{"id":"c524a39","sec":"int1","gr":6,"k":"w","g":"conn","th":"แต่ว่า","ro":"dtàae-wâa","en":"but (longer form)","s":154,"q":"but"},
+{"id":"ad6f7a4","sec":"int1","gr":6,"k":"w","g":"adj","th":"เก่ง","ro":"gèng","en":"good at, skilled","s":154},
+{"id":"bee35f4","sec":"int1","gr":6,"k":"w","g":"conn","th":"กับ","ro":"gàp","en":"with, and","s":156,"q":"and"},
+{"id":"22bf1a3","sec":"int1","gr":6,"k":"w","g":"adj","th":"ปิด","ro":"bpìt","en":"closed, to close","s":157},
+{"id":"dc60af2","sec":"int1","gr":6,"k":"w","g":"adj","th":"ว่าง ๆ","ro":"wâang-wâang","en":"in my free time","s":145},
+{"id":"ee66129","sec":"int1","gr":6,"k":"w","g":"greet","th":"ขอโทษ","ro":"kǎaw-tôot","en":"sorry, excuse me","s":161},
+{"id":"1d808a9","sec":"int1","gr":6,"k":"w","g":"verb","th":"ใช้","ro":"chái","en":"to use","s":161,"n":"Slide 161 prints châi, which is the tone of ใช่ (yes); ใช้ is high tone."},
+{"id":"d6a8e28","sec":"int1","gr":6,"k":"w","g":"q","th":"ทำไม","ro":"tam-mai","en":"why","s":161},
+{"id":"94df30f","sec":"int1","gr":6,"k":"p","g":"ph","th":"ว่าง ๆ คุณชอบทำอะไร","ro":"wâang-wâang kun châawp tam à-rai","en":"What do you like to do in your free time?","s":145},
+{"id":"ab0f50e","sec":"int1","gr":6,"k":"p","g":"ph","th":"ฉันขับรถไม่เป็น","ro":"chǎn kàp rót mâi bpen","en":"I do not know how to drive.","s":150},
+{"id":"2fa5d94","sec":"int1","gr":6,"k":"p","g":"ph","th":"เพราะฉันไม่ว่าง","ro":"práw chǎn mâi wâang","en":"because I am not free","s":150},
+{"id":"2838856","sec":"int1","gr":6,"k":"p","g":"ph","th":"เพราะฉันเมา","ro":"práw chǎn mao","en":"because I am drunk","s":150},
+{"id":"60e91c9","sec":"int1","gr":6,"k":"p","g":"ph","th":"เพราะแม่ไม่อนุญาต","ro":"práw mâae mâi à-nú-yâat","en":"because Mom does not allow it","s":150},
+{"id":"dc1cf14","sec":"int1","gr":6,"k":"p","g":"ph","th":"ผมขับรถเป็นแต่ว่าผมขับรถไม่เก่ง","ro":"pǒm kàp rót bpen | dtàae-wâa pǒm kàp rót mâi gèng","en":"I can drive, but I am not good at it.","s":154},
+{"id":"b32dec3","sec":"int1","gr":6,"k":"p","g":"ph","th":"พวกเราชอบเล่นกีฬาและเล่นดนตรีด้วยกัน","ro":"pûuak rao châawp lên gii-laa láe lên don-dtrii dûuai gan","en":"We like to play sports and play music together.","s":155},
+{"id":"3859b44","sec":"int1","gr":6,"k":"p","g":"ph","th":"ผมชอบกินข้าวผัดกับต้มยำ","ro":"pǒm châawp gin kâao-pàt gàp dtôm-yam","en":"I like to eat fried rice with tom yum.","s":156},
+{"id":"31bc032","sec":"int1","gr":6,"k":"p","g":"ph","th":"ผมอยากไปดูหนังกับเพื่อน ๆ แต่ไปไม่ได้","ro":"pǒm yàak bpai duu nǎng gàp pêeuan-pêeuan | dtàae bpai mâi dâai","en":"I want to go to the movies with friends, but I cannot go.","s":156},
+{"id":"a4716f8","sec":"int1","gr":6,"k":"p","g":"ph","th":"เธอเล่นเครื่องดนตรีอะไร","ro":"tuuh lên krêeuang-don-dtrii à-rai","en":"What instrument do you play?","s":159},
+{"id":"a2897ef","sec":"int1","gr":6,"k":"p","g":"ph","th":"เล่นเปียโนเป็นไหม","ro":"lên bpiia-noo bpen mǎi","en":"Can you play the piano?","s":159},
+{"id":"4c5c9f4","sec":"int1","gr":6,"k":"p","g":"ph","th":"ผมเล่นดนตรีไม่เป็นเลย","ro":"pǒm lên don-dtrii mâi bpen loei","en":"I cannot play music at all.","s":159},
+{"id":"404775c","sec":"int1","gr":6,"k":"p","g":"ph","th":"จริงเหรอ","ro":"jing rǔuh","en":"Really?","s":160},
+{"id":"cb15acc","sec":"int1","gr":6,"k":"p","g":"ph","th":"ไม่เป็นไร","ro":"mâi-bpen-rai","en":"Never mind. It is OK.","s":160},
+{"id":"b6279ea","sec":"int1","gr":6,"k":"p","g":"ph","th":"มาเล่นเทนนิสกับผมได้นะ","ro":"maa lên ten-nít gàp pǒm dâai ná","en":"You can come and play tennis with me.","s":160},
+{"id":"aceef7b","sec":"int1","gr":6,"k":"p","g":"ph","th":"คุณขับรถได้ไหมวันนี้","ro":"kun kàp rót dâai mǎi wan-níi","en":"Can you drive today?","s":161},
+{"id":"42f91b5","sec":"int1","gr":6,"k":"p","g":"ph","th":"ขอโทษค่ะ ตอนนี้ไม่ว่าง","ro":"kǎaw-tôot kâ | dtaawn-níi mâi wâang","en":"Sorry, I am not free right now.","s":161},
+{"id":"6d82261","sec":"int1","gr":6,"k":"p","g":"ph","th":"ฉันขับรถไม่ได้","ro":"chǎn kàp rót mâi dâai","en":"I cannot drive (right now).","s":161},
+{"id":"e24b8e5","sec":"int1","gr":6,"k":"p","g":"ph","th":"ทำไมมะลิขับรถไม่ได้","ro":"tam-mai má-lí kàp rót mâi dâai","en":"Why can Mali not drive?","s":161},
+{"id":"b10e1ef","sec":"int1","gr":7,"k":"w","g":"act","th":"นอน","ro":"naawn","en":"to sleep","s":168},
+{"id":"b002676","sec":"int1","gr":7,"k":"w","g":"act","th":"ตื่นนอน","ro":"dtèeun naawn","en":"to wake up","s":168},
+{"id":"c37d4c9","sec":"int1","gr":7,"k":"w","g":"act","th":"อาบน้ำ","ro":"àap-nám","en":"to take a shower","s":168},
+{"id":"72b273c","sec":"int1","gr":7,"k":"w","g":"act","th":"แปรงฟัน","ro":"bpraaeng-fan","en":"to brush your teeth","s":168},
+{"id":"610ffc3","sec":"int1","gr":7,"k":"w","g":"act","th":"แต่งตัว","ro":"dtàaeng-dtuua","en":"to get dressed","s":168},
+{"id":"9591270","sec":"int1","gr":7,"k":"w","g":"act","th":"กินข้าว","ro":"gin kâao","en":"to eat a meal","s":168,"q":"eat"},
+{"id":"ea4afcd","sec":"int1","gr":7,"k":"w","g":"act","th":"ทำงาน","ro":"tam ngaan","en":"to work","s":169},
+{"id":"67bf29e","sec":"int1","gr":7,"k":"w","g":"act","th":"มีประชุม","ro":"mii bprà-chum","en":"to have a meeting","s":169},
+{"id":"7bf3862","sec":"int1","gr":7,"k":"w","g":"act","th":"เรียน","ro":"riian","en":"to study, to learn","s":169},
+{"id":"1bdf859","sec":"int1","gr":7,"k":"w","g":"act","th":"เลิกงาน","ro":"lûuhk ngaan","en":"to finish work","s":169},
+{"id":"1571e06","sec":"int1","gr":7,"k":"w","g":"act","th":"เจอเพื่อนๆ","ro":"juuh pêeuan pêeuan","en":"to meet friends","s":169},
+{"id":"aeae647","sec":"int1","gr":7,"k":"w","g":"act","th":"กลับบ้าน","ro":"glàp bâan","en":"to go home","s":169},
+{"id":"ea643a3","sec":"int1","gr":7,"k":"w","g":"act","th":"ออกกำลังกาย","ro":"àawk gam-lang gaai","en":"to exercise","s":169},
+{"id":"0e936d0","sec":"int1","gr":7,"k":"w","g":"act","th":"ดูทีวี","ro":"duu tii-wii","en":"to watch TV","s":173,"n":"Slide 173 prints duu tîi-wii."},
+{"id":"427feac","sec":"int1","gr":7,"k":"w","g":"act","th":"ซื้อของ","ro":"séeu kǎawng","en":"to go shopping, to buy things","s":186},
+{"id":"0fc311f","sec":"int1","gr":7,"k":"w","g":"act","th":"ไปเที่ยว","ro":"bpai-tîiao","en":"to go on a trip, to go out","s":182},
+{"id":"09ca8e1","sec":"int1","gr":7,"k":"w","g":"time","th":"ตอนกลางวัน","ro":"dtaawn glaang wan","en":"in the daytime","s":170},
+{"id":"2686e9d","sec":"int1","gr":7,"k":"w","g":"time","th":"ตอนกลางคืน","ro":"dtaawn glaang keeun","en":"at night","s":170},
+{"id":"7022f0d","sec":"int1","gr":7,"k":"w","g":"time","th":"ตอนเช้า","ro":"dtaawn cháo","en":"in the morning","s":170},
+{"id":"1868c74","sec":"int1","gr":7,"k":"w","g":"time","th":"ตอนสาย","ro":"dtaawn sǎai","en":"in the late morning","s":170},
+{"id":"b85394f","sec":"int1","gr":7,"k":"w","g":"time","th":"ตอนบ่าย","ro":"dtaawn bàai","en":"in the afternoon","s":170},
+{"id":"5953764","sec":"int1","gr":7,"k":"w","g":"time","th":"ตอนเย็น","ro":"dtaawn yen","en":"in the evening","s":170},
+{"id":"f7194e8","sec":"int1","gr":7,"k":"w","g":"time","th":"ตอนดึก ๆ","ro":"dtaawn dèuk dèuk","en":"late at night","s":170},
+{"id":"5c2bccf","sec":"int1","gr":7,"k":"w","g":"q","th":"ตอนไหน","ro":"dtaawn nǎi","en":"when (what part of the day)","s":177,"q":"when"},
+{"id":"1bc88d4","sec":"int1","gr":7,"k":"w","g":"q","th":"เมื่อไหร่","ro":"mêeua-rài","en":"when","s":176,"q":"when"},
+{"id":"6128f54","sec":"int1","gr":7,"k":"w","g":"q","th":"ที่ไหน","ro":"tîi nǎi","en":"where","s":188},
+{"id":"04f3274","sec":"int1","gr":7,"k":"w","g":"part","th":"จะ","ro":"jà","en":"will","s":177},
+{"id":"72991ec","sec":"int1","gr":7,"k":"w","g":"day","th":"วันจันทร์","ro":"wan jan","en":"Monday","s":180},
+{"id":"e8ee53d","sec":"int1","gr":7,"k":"w","g":"day","th":"วันอังคาร","ro":"wan ang-kaan","en":"Tuesday","s":180},
+{"id":"5e0e5b7","sec":"int1","gr":7,"k":"w","g":"day","th":"วันพุธ","ro":"wan pút","en":"Wednesday","s":180},
+{"id":"d090a7c","sec":"int1","gr":7,"k":"w","g":"day","th":"วันพฤหัสบดี","ro":"wan pá-réu-hàt-sà-baaw-dii","en":"Thursday","s":180},
+{"id":"d3b7ee0","sec":"int1","gr":7,"k":"w","g":"day","th":"วันศุกร์","ro":"wan sùk","en":"Friday","s":180},
+{"id":"88eca15","sec":"int1","gr":7,"k":"w","g":"day","th":"วันเสาร์","ro":"wan sǎo","en":"Saturday","s":180},
+{"id":"6e9c761","sec":"int1","gr":7,"k":"w","g":"day","th":"วันอาทิตย์","ro":"wan aa-tít","en":"Sunday","s":180},
+{"id":"f0dc7e4","sec":"int1","gr":7,"k":"w","g":"day","th":"เสาร์-อาทิตย์","ro":"sǎo aa-tít","en":"the weekend","s":180},
+{"id":"f8aab20","sec":"int1","gr":7,"k":"w","g":"day","th":"วันนี้","ro":"wan níi","en":"today","s":180},
+{"id":"a49fe0e","sec":"int1","gr":7,"k":"w","g":"day","th":"วัน","ro":"wan","en":"day","s":181},
+{"id":"5e8d237","sec":"int1","gr":7,"k":"w","g":"day","th":"อาทิตย์","ro":"aa-tít","en":"week","s":181},
+{"id":"dd31e1d","sec":"int1","gr":7,"k":"w","g":"day","th":"เดือน","ro":"deeuan","en":"month","s":181},
+{"id":"75a20ee","sec":"int1","gr":7,"k":"w","g":"day","th":"ปี","ro":"bpii","en":"year","s":181},
+{"id":"b04a1b5","sec":"int1","gr":7,"k":"w","g":"conn","th":"ถึง","ro":"těung","en":"to, until","s":182},
+{"id":"22f4c48","sec":"int1","gr":7,"k":"w","g":"conn","th":"แล้วก็","ro":"láaew-gâaw","en":"and then","s":186},
+{"id":"251bc7b","sec":"int1","gr":7,"k":"w","g":"adj","th":"ทุก","ro":"túk","en":"every","s":186},
+{"id":"58151dd","sec":"int1","gr":7,"k":"p","g":"ph","th":"ฉันออกกำลังกายตอนเช้า","ro":"chǎn àawk gam-lang gaai dtaawn cháo","en":"I exercise in the morning.","s":171},
+{"id":"9aaea08","sec":"int1","gr":7,"k":"p","g":"ph","th":"ผมดื่มกาแฟตอนสาย","ro":"pǒm dèeum gaa-faae dtaawn sǎai","en":"I drink coffee in the late morning.","s":171},
+{"id":"6aea3a8","sec":"int1","gr":7,"k":"p","g":"ph","th":"พวกเขามีประชุมตอนบ่าย","ro":"pûuak-kǎo mii bprà-chum dtaawn bàai","en":"They have a meeting in the afternoon.","s":171},
+{"id":"147256f","sec":"int1","gr":7,"k":"p","g":"ph","th":"คุณเรียนภาษาไทยตอนไหน","ro":"kun riian paa-sǎa tai dtaawn nǎi","en":"When do you study Thai?","s":177},
+{"id":"ff42814","sec":"int1","gr":7,"k":"p","g":"ph","th":"คุณกลับบ้านตอนไหน","ro":"kun glàp bâan dtaawn nǎi","en":"When do you go home?","s":177},
+{"id":"1fbbf23","sec":"int1","gr":7,"k":"p","g":"ph","th":"พวกคุณมีประชุมเมื่อไหร่","ro":"pûuak-kun mii bprà-chum mêeua-rài","en":"When do you all have a meeting?","s":177},
+{"id":"2226145","sec":"int1","gr":7,"k":"p","g":"ph","th":"เช้านี้คุณกินอะไร","ro":"cháo níi kun gin à-rai","en":"What did you eat this morning?","s":183},
+{"id":"f7b7ccb","sec":"int1","gr":7,"k":"p","g":"ph","th":"เย็นวันพุธคุณไปไหน","ro":"yen wan pút kun bpai nǎi","en":"Where do you go on Wednesday evening?","s":183},
+{"id":"68807c6","sec":"int1","gr":7,"k":"p","g":"ph","th":"คุณชอบทำอะไรตอนกลางคืน","ro":"kun châawp tam à-rai dtaawn glaang keeun","en":"What do you like to do at night?","s":183},
+{"id":"c533593","sec":"int1","gr":7,"k":"p","g":"ph","th":"คุณเรียนภาษาไทยวันอะไร","ro":"kun riian paa-sǎa tai wan à-rai","en":"What day do you study Thai?","s":183},
+{"id":"aa9188d","sec":"int1","gr":7,"k":"p","g":"ph","th":"วันนี้คุณมีนัดไหม","ro":"wan níi kun mii nát mǎi","en":"Do you have an appointment today?","s":184},
+{"id":"8820496","sec":"int1","gr":7,"k":"p","g":"ph","th":"เย็นนี้คุณจะทำอะไร","ro":"yen níi kun jà tam à-rai","en":"What will you do this evening?","s":184},
+{"id":"8099edc","sec":"int1","gr":7,"k":"p","g":"ph","th":"เสาร์อาทิตย์คุณชอบทำอะไร","ro":"sǎo aa-tít kun châawp tam à-rai","en":"What do you like to do at the weekend?","s":184},
+{"id":"fe14502","sec":"int1","gr":7,"k":"p","g":"ph","th":"วันนี้วันจันทร์","ro":"wan níi wan jan","en":"Today is Monday.","s":186,"n":"Slide 186 prints wan nii wan jan."},
+{"id":"4c694d2","sec":"int1","gr":7,"k":"p","g":"ph","th":"วันนี้คุณทำอะไรบ้างคะ","ro":"wan níi kun tam à-rai bâang ká","en":"What are you doing today?","s":186},
+{"id":"985fc75","sec":"int1","gr":7,"k":"p","g":"ph","th":"ผมมีประชุมตอนบ่าย","ro":"pǒm mii bprà-chum dtaawn bàai","en":"I have a meeting in the afternoon.","s":186,"n":"Slide 186 prints pom mii bprà-chum dtaawn bàai."},
+{"id":"ff87e96","sec":"int1","gr":7,"k":"p","g":"ph","th":"ตอนเย็นทำอะไรคะ","ro":"dtaawn yen tam à-rai ká","en":"What are you doing in the evening?","s":186},
+{"id":"f8823e0","sec":"int1","gr":7,"k":"p","g":"ph","th":"ผมเรียนภาษาไทยทุกวันพุธและวันศุกร์ครับ","ro":"pǒm riian paa-sǎa tai túk wan pút láe wan sùk kráp","en":"I study Thai every Wednesday and Friday.","s":187,"n":"Slide 187 prints pǒm riian paa-sǎa tai túk wan pút láae wan sùk kráp."},
+{"id":"7fe6a87","sec":"int1","gr":7,"k":"p","g":"ph","th":"มาร์คไปซื้อของที่ไหน","ro":"máak bpai séeu kǎawng tîi nǎi","en":"Where does Marc go shopping?","s":188},
+{"id":"6952b26","sec":"int1","gr":8,"k":"w","g":"act","th":"มีนัด","ro":"mii nát","en":"to have an appointment","s":194},
+{"id":"0297ddc","sec":"int1","gr":8,"k":"w","g":"act","th":"ขอนัด","ro":"kǎaw nát","en":"to ask for an appointment","s":194},
+{"id":"29b93e5","sec":"int1","gr":8,"k":"w","g":"adj","th":"ยุ่ง","ro":"yûng","en":"busy","s":194},
+{"id":"1cb967a","sec":"int1","gr":8,"k":"w","g":"adj","th":"ว่าง","ro":"wâang","en":"free, available","s":194},
+{"id":"d1c4b03","sec":"int1","gr":8,"k":"w","g":"adj","th":"สะดวก","ro":"sà-dùuak","en":"convenient","s":194},
+{"id":"83b34f9","sec":"int1","gr":8,"k":"w","g":"time","th":"ตอน","ro":"dtaawn","en":"at (a time of day)","s":195},
+{"id":"a6442fe","sec":"int1","gr":8,"k":"w","g":"time","th":"ตอนนี้","ro":"dtaawn níi","en":"now","s":195},
+{"id":"8ef284f","sec":"int1","gr":8,"k":"w","g":"time","th":"ชั่วโมง","ro":"chûua-moong","en":"hour","s":195},
+{"id":"a3e618f","sec":"int1","gr":8,"k":"w","g":"time","th":"นาที","ro":"naa-tii","en":"minute","s":195,"n":"Slide 195 prints naa-tîi."},
+{"id":"6db7e19","sec":"int1","gr":8,"k":"w","g":"time","th":"วินาที","ro":"wí-naa-tii","en":"second","s":195,"n":"Slide 195 prints wí-naa-tîi."},
+{"id":"3d38cfb","sec":"int1","gr":8,"k":"w","g":"time","th":"ครึ่ง","ro":"krêung","en":"half","s":195},
+{"id":"8142254","sec":"int1","gr":8,"k":"w","g":"time","th":"เที่ยง","ro":"tîiang","en":"noon","s":197},
+{"id":"e28e481","sec":"int1","gr":8,"k":"w","g":"time","th":"เที่ยงคืน","ro":"tîiang-keeun","en":"midnight","s":198},
+{"id":"e552a9d","sec":"int1","gr":8,"k":"w","g":"time","th":"โมง","ro":"moong","en":"o'clock (daytime hours)","s":199},
+{"id":"09778cc","sec":"int1","gr":8,"k":"w","g":"time","th":"โมงเช้า","ro":"moong cháo","en":"o'clock in the morning","s":199},
+{"id":"51cb67d","sec":"int1","gr":8,"k":"w","g":"time","th":"โมงเย็น","ro":"moong yen","en":"o'clock in the evening","s":199},
+{"id":"19236dd","sec":"int1","gr":8,"k":"w","g":"time","th":"ทุ่ม","ro":"tûm","en":"o'clock at night (7 to 11 pm)","s":203},
+{"id":"e312e6d","sec":"int1","gr":8,"k":"w","g":"q","th":"กี่โมง","ro":"gìi moong","en":"what time","s":204,"n":"Slides 204 to 212 print kìi moong; the deck writes กี่ as gìi elsewhere."},
+{"id":"c7d5566","sec":"int1","gr":8,"k":"w","g":"time","th":"เจ็ดโมงเช้า","ro":"jèt moong cháo","en":"7 in the morning","s":203},
+{"id":"831c566","sec":"int1","gr":8,"k":"w","g":"time","th":"เจ็ดโมงครึ่ง","ro":"jèt moong krêung","en":"half past 7 in the morning","s":203},
+{"id":"cb51a95","sec":"int1","gr":8,"k":"w","g":"time","th":"ห้าโมงเย็น","ro":"hâa moong yen","en":"5 in the evening","s":203},
+{"id":"65c659f","sec":"int1","gr":8,"k":"w","g":"time","th":"สี่ทุ่ม","ro":"sìi tûm","en":"10 at night","s":203},
+{"id":"d4447e0","sec":"int1","gr":8,"k":"w","g":"time","th":"บ่ายสามโมง","ro":"bàai sǎam moong","en":"3 in the afternoon","s":209},
+{"id":"1e410ae","sec":"int1","gr":8,"k":"w","g":"noun","th":"เวลา","ro":"wee-laa","en":"time","s":209},
+{"id":"2b4888a","sec":"int1","gr":8,"k":"w","g":"verb","th":"ชวน","ro":"chuuan","en":"to invite","s":210},
+{"id":"1aacfe3","sec":"int1","gr":8,"k":"w","g":"adj","th":"ใหม่","ro":"mài","en":"new","s":210},
+{"id":"b5c4ebf","sec":"int1","gr":8,"k":"w","g":"adj","th":"ใกล้","ro":"glâi","en":"near","s":210,"n":"Slide 210 prints klâi."},
+{"id":"ec939ee","sec":"int1","gr":8,"k":"w","g":"verb","th":"เปิด","ro":"bpùuht","en":"to open","s":210,"n":"Slide 210 prints pùuht."},
+{"id":"58c115a","sec":"int1","gr":8,"k":"w","g":"noun","th":"ที่ทำงาน","ro":"tîi tam-ngaan","en":"workplace, office","s":210},
+{"id":"9f803c1","sec":"int1","gr":8,"k":"p","g":"ph","th":"คุณมีนัดกี่โมง","ro":"kun mii nát gìi moong","en":"What time is your appointment?","s":204,"n":"Slide 204 prints kun mii nát kìi moong."},
+{"id":"25c32d3","sec":"int1","gr":8,"k":"p","g":"ph","th":"คุณกลับบ้านกี่โมง","ro":"kun glàp bâan gìi moong","en":"What time do you go home?","s":204,"n":"Slide 204 prints kun glàp bâan kìi moong."},
+{"id":"7faceff","sec":"int1","gr":8,"k":"p","g":"ph","th":"ฉันตื่นนอนตอนเจ็ดโมงเช้า","ro":"chǎn dtèeun naawn dtaawn jèt moong cháo","en":"I wake up at 7 in the morning.","s":203},
+{"id":"8a57df0","sec":"int1","gr":8,"k":"p","g":"ph","th":"ฉันนอนตอนสี่ทุ่ม","ro":"chǎn naawn dtaawn sìi tûm","en":"I go to bed at 10 at night.","s":203},
+{"id":"211fb11","sec":"int1","gr":8,"k":"p","g":"ph","th":"เช้าวันเสาร์มีเวลามั้ยครับ","ro":"cháo wan sǎo mii wee-laa mái kráp","en":"Do you have time on Saturday morning?","s":209},
+{"id":"c495b10","sec":"int1","gr":8,"k":"p","g":"ph","th":"ไม่ว่างเลยค่ะ","ro":"mâi wâang loei kâ","en":"I am not free at all.","s":209,"n":"Slide 209 prints mâi wâang loei kà."},
+{"id":"5e243c4","sec":"int1","gr":8,"k":"p","g":"ph","th":"ตอนเช้ายุ่งมาก","ro":"dtaawn cháo yûng mâak","en":"I am very busy in the morning.","s":209},
+{"id":"0185b70","sec":"int1","gr":8,"k":"p","g":"ph","th":"ตอนบ่ายสามว่างไหม","ro":"dtaawn bàai sǎam wâang mǎi","en":"Are you free at 3 in the afternoon?","s":209},
+{"id":"cca01c6","sec":"int1","gr":8,"k":"p","g":"ph","th":"ผมขอนัดเรียนภาษาไทยหน่อยครับ","ro":"pǒm kǎaw nát riian paa-sǎa tai nòi kráp","en":"I would like to book a Thai lesson, please.","s":209,"n":"Slide 209 prints pǒm kǎaw nát riian paa-sǎa tai nàawi kráp."},
+{"id":"1227079","sec":"int1","gr":8,"k":"p","g":"ph","th":"ตอนบ่ายสามโมงได้ค่ะ","ro":"dtaawn bàai sǎam moong dâai kâ","en":"3 in the afternoon works.","s":209,"n":"Slide 209 prints dtaawn bàai sǎam moong dâi kâ."},
+{"id":"58f8f24","sec":"int1","gr":8,"k":"p","g":"ph","th":"เจอกันวันเสาร์ตอนบ่ายสามนะครับ","ro":"juuh gan wan-sǎo dtaawn bàai sǎam ná kráp","en":"See you on Saturday at 3 in the afternoon.","s":209},
+{"id":"cdd8c65","sec":"int1","gr":8,"k":"p","g":"ph","th":"เย็นวันนี้ว่างไหมครับ","ro":"yen wan níi wâang mǎi kráp","en":"Are you free this evening?","s":210},
+{"id":"3196576","sec":"int1","gr":8,"k":"p","g":"ph","th":"วันนี้ฉันเลิกงานตอนห้าโมงเย็นค่ะ","ro":"wan níi chǎn lûuhk ngaan dtaawn hâa moong yen kâ","en":"Today I finish work at 5 in the evening.","s":210,"n":"Slide 210 prints wan níi chǎn lûuhk ngaan dtaawn hâa moong yen kà."},
+{"id":"41c5426","sec":"int1","gr":8,"k":"p","g":"ph","th":"เจอกันกี่โมงคะ","ro":"juuh gan gìi moong ká","en":"What time shall we meet?","s":211,"n":"Slide 211 prints juuh gan kìi moong ká."},
+{"id":"855f456","sec":"int1","gr":8,"k":"p","g":"ph","th":"ตอนห้าโมงครึ่งได้ไหมครับ","ro":"dtaawn hâa moong krêung dâai mǎi kráp","en":"Is half past 5 OK?","s":211,"n":"Slide 211 prints dtaawn hâa moong krêung dâi mǎi kráp."},
+{"id":"efd1c10","sec":"int1","gr":8,"k":"p","g":"ph","th":"เจอกันตอนห้าโมงครึ่งนะคะ","ro":"juuh gan dtaawn hâa moong krêung ná ká","en":"See you at half past 5.","s":211},
+{"id":"e44bad7","sec":"int1","gr":8,"k":"p","g":"ph","th":"มะลิเลิกงานกี่โมง","ro":"má-lí lûuhk ngaan gìi moong","en":"What time does Mali finish work?","s":212,"n":"Slide 212 prints má-lí lûuhk ngaan kìi moong."},
+{"id":"a43f24b","sec":"int1","gr":8,"k":"p","g":"ph","th":"มาร์คชวนมะลิไปไหน","ro":"máak chuuan má-lí bpai nǎi","en":"Where does Marc invite Mali to go?","s":212},
+{"id":"nd10b03","sec":"notes","gr":1,"k":"w","g":"nw","th":"ก็","ro":"kâw","en":"then; also; (softener)"},
+{"id":"n74ccb4","sec":"notes","gr":1,"k":"w","g":"nw","th":"ก็ได้","ro":"kâw dâi","en":"okay, sure, that works"},
+{"id":"nbf97e6","sec":"notes","gr":1,"k":"w","g":"nw","th":"แล้วก็","ro":"láew kâw","en":"and then"},
+{"id":"nf82494","sec":"notes","gr":1,"k":"w","g":"nw","th":"เรา","ro":"rao","en":"I; we (casual)"},
+{"id":"n03767a","sec":"notes","gr":1,"k":"w","g":"nw","th":"เราก็จะ","ro":"rao kâw jà","en":"then I (usually) will"},
+{"id":"n54434e","sec":"notes","gr":1,"k":"w","g":"nw","th":"พอ","ro":"phaw","en":"once, as soon as; enough"},
+{"id":"n9312b3","sec":"notes","gr":1,"k":"w","g":"nw","th":"พอแล้ว","ro":"phaw láew","en":"that's enough"},
+{"id":"n283800","sec":"notes","gr":1,"k":"w","g":"nw","th":"พอดี","ro":"phaw-dii","en":"just right; just then"},
+{"id":"n7723ac","sec":"notes","gr":1,"k":"w","g":"nw","th":"เก็บที่นอน","ro":"kèp thîi-nawn","en":"make the bed"},
+{"id":"n8a50fc","sec":"notes","gr":1,"k":"w","g":"nw","th":"ให้","ro":"hâi","en":"give; so that (result)"},
+{"id":"n9af302","sec":"notes","gr":1,"k":"w","g":"nw","th":"เรียบร้อยแล้ว","ro":"rîap-ráwy láew","en":"all done, all set"},
+{"id":"n89d1b5","sec":"notes","gr":1,"k":"w","g":"nw","th":"โดยที่","ro":"dooi thîi","en":"by, using; while"},
+{"id":"n71454d","sec":"notes","gr":1,"k":"w","g":"nw","th":"ใช้","ro":"chái","en":"to use"},
+{"id":"nb16e97","sec":"notes","gr":1,"k":"w","g":"nw","th":"เครื่อง","ro":"khrûeang","en":"machine, device"},
+{"id":"n628c8d","sec":"notes","gr":1,"k":"w","g":"nw","th":"ชง","ro":"chong","en":"to make (a drink by steeping or mixing)"},
+{"id":"n8ee141","sec":"notes","gr":1,"k":"w","g":"nw","th":"ชงกาแฟ","ro":"chong kaa-fae","en":"make coffee"},
+{"id":"n60726f","sec":"notes","gr":1,"k":"w","g":"nw","th":"กาแฟ","ro":"kaa-fae","en":"coffee"},
+{"id":"nb8d93f","sec":"notes","gr":1,"k":"w","g":"nw","th":"ดื่ม","ro":"dùem","en":"to drink"},
+{"id":"n089c5e","sec":"notes","gr":1,"k":"w","g":"nw","th":"ในระหว่างที่","ro":"nai rá-wàang thîi","en":"while"},
+{"id":"n08eae5","sec":"notes","gr":1,"k":"w","g":"nw","th":"อ่าน","ro":"àan","en":"to read"},
+{"id":"nc400fe","sec":"notes","gr":1,"k":"w","g":"nw","th":"หนังสือ","ro":"nǎng-sǔe","en":"book"},
+{"id":"n4be4fe","sec":"notes","gr":1,"k":"w","g":"nw","th":"อ่านหนังสือ","ro":"àan nǎng-sǔe","en":"read; study"},
+{"id":"nf94494","sec":"notes","gr":1,"k":"w","g":"nw","th":"ประมาณ","ro":"prà-maan","en":"about, approximately"},
+{"id":"na3361c","sec":"notes","gr":1,"k":"w","g":"nw","th":"ประมาณนี้","ro":"prà-maan níi","en":"roughly like this"},
+{"id":"na2f942","sec":"notes","gr":1,"k":"w","g":"nw","th":"บางวัน","ro":"baang wan","en":"some days"},
+{"id":"n5bde77","sec":"notes","gr":1,"k":"w","g":"nw","th":"แต่ในบางวัน","ro":"tàe nai baang wan","en":"but on some days"},
+{"id":"n7870eb","sec":"notes","gr":1,"k":"w","g":"nw","th":"ไม่ได้","ro":"mâi dâi","en":"didn't; don't get to"},
+{"id":"n4b82a1","sec":"notes","gr":1,"k":"w","g":"nw","th":"ถ้า","ro":"thâa","en":"if"},
+{"id":"nd4a847","sec":"notes","gr":1,"k":"w","g":"nw","th":"ค่อย","ro":"khôi","en":"then, only then; gently"},
+{"id":"n603ab1","sec":"notes","gr":1,"k":"w","g":"nw","th":"หนู","ro":"nǔu","en":"I (girls, young women); mouse"},
+{"id":"nf72e38","sec":"notes","gr":1,"k":"p","g":"ph","th":"พอเก็บที่นอนเรียบร้อยแล้ว เราก็จะไปอาบน้ำ","ro":"phaw kèp thîi-nawn rîap-ráwy láew, rao kâw jà pai àap-nám","en":"Once the bed is made, I go take a shower."},
+{"id":"na28e0d","sec":"notes","gr":1,"k":"p","g":"ph","th":"แล้วก็เก็บที่นอนให้เรียบร้อย","ro":"láew kâw kèp thîi-nawn hâi rîap-ráwy","en":"And then I make the bed neatly."},
+{"id":"n789266","sec":"notes","gr":1,"k":"p","g":"ph","th":"เราก็จะชงกาแฟ โดยที่เราใช้เครื่อง AeroPress","ro":"rao kâw jà chong kaa-fae, dooi thîi rao chái khrûeang AeroPress","en":"Then I make coffee, using an AeroPress."},
+{"id":"ncbe4aa","sec":"notes","gr":1,"k":"p","g":"ph","th":"ในระหว่างที่ดื่มกาแฟ เราก็จะอ่านหนังสือ","ro":"nai rá-wàang thîi dùem kaa-fae, rao kâw jà àan nǎng-sǔe","en":"While I drink my coffee, I read a book."},
+{"id":"ndb8f39","sec":"notes","gr":1,"k":"p","g":"ph","th":"ในทุกๆ วัน เราจะวิ่งประมาณห้ากิโล","ro":"nai thúk-thúk wan, rao jà wîng prà-maan hâa kì-loo","en":"Every single day, I run about 5 km."},
+{"id":"n702526","sec":"notes","gr":1,"k":"p","g":"ph","th":"แต่ในบางวันที่ฝนตก เราก็จะไม่ได้ไปวิ่ง","ro":"tàe nai baang wan thîi fǒn tòk, rao kâw jà mâi dâi pai wîng","en":"But on some days when it rains, I don't get to go running."},
+{"id":"n8e2956","sec":"notes","gr":1,"k":"p","g":"ph","th":"วิ่งเสร็จแล้ว เราก็จะกลับบ้าน","ro":"wîng sèt láew, rao kâw jà klàp bâan","en":"After running, I go back home."},
+{"id":"n012f77","sec":"notes","gr":1,"k":"p","g":"ph","th":"อาบน้ำแล้วก็แต่งตัว","ro":"àap-nám láew kâw tàeng-tua","en":"Shower, and then get dressed."},
+{"id":"nd2159e","sec":"notes","gr":1,"k":"p","g":"ph","th":"ถ้าฝนตก ผมก็ไม่ไป","ro":"thâa fǒn tòk, phǒm kâw mâi pai","en":"If it rains, I won't go."},
+{"id":"n61fb94","sec":"notes","gr":1,"k":"p","g":"ph","th":"ผมต้องอ่านหนังสือ","ro":"phǒm tâwng àan nǎng-sǔe","en":"I have to study."},
+{"id":"n2e2632","sec":"notes","gr":2,"k":"w","g":"nw","th":"ตั้งใจ","ro":"tâng-jai","en":"to intend; to focus, put effort in"},
+{"id":"n3c0e64","sec":"notes","gr":2,"k":"w","g":"nw","th":"ไม่ได้ตั้งใจ","ro":"mâi dâi tâng-jai","en":"I didn't mean to"},
+{"id":"n29fd6c","sec":"notes","gr":2,"k":"w","g":"nw","th":"ตั้งใจฟัง","ro":"tâng-jai fang","en":"listen carefully"},
+{"id":"nba13dd","sec":"notes","gr":2,"k":"w","g":"nw","th":"ตั้งใจไว้ว่า","ro":"tâng-jai wái wâa","en":"have resolved that, made up my mind that"},
+{"id":"n59f2ed","sec":"notes","gr":2,"k":"w","g":"nw","th":"ไว้","ro":"wái","en":"keep; do ahead of time"},
+{"id":"n4fa5ea","sec":"notes","gr":2,"k":"w","g":"nw","th":"ว่า","ro":"wâa","en":"that (after think, say)"},
+{"id":"n4cd17a","sec":"notes","gr":2,"k":"w","g":"nw","th":"คิดว่า","ro":"khít wâa","en":"think that"},
+{"id":"nc6cfc4","sec":"notes","gr":2,"k":"w","g":"nw","th":"บอกว่า","ro":"bàwk wâa","en":"say that, tell that"},
+{"id":"n493ffe","sec":"notes","gr":2,"k":"w","g":"nw","th":"ไหว้","ro":"wâi","en":"the wai (greeting gesture)"},
+{"id":"n80dc6d","sec":"notes","gr":2,"k":"w","g":"nw","th":"ไว้วางใจ","ro":"wái waang-jai","en":"to trust"},
+{"id":"n474d9a","sec":"notes","gr":2,"k":"w","g":"nw","th":"เข้าใจ","ro":"khâo-jai","en":"to understand"},
+{"id":"n82bf56","sec":"notes","gr":2,"k":"w","g":"nw","th":"ใจดี","ro":"jai-dii","en":"kind"},
+{"id":"n917f7a","sec":"notes","gr":2,"k":"w","g":"nw","th":"ตกใจ","ro":"tòk-jai","en":"startled, shocked"},
+{"id":"n5de4e6","sec":"notes","gr":2,"k":"w","g":"nw","th":"ปีหน้า","ro":"pii nâa","en":"next year"},
+{"id":"nb90b7c","sec":"notes","gr":2,"k":"w","g":"nw","th":"ปีนี้","ro":"pii níi","en":"this year"},
+{"id":"n1b6de8","sec":"notes","gr":2,"k":"w","g":"nw","th":"ปีที่แล้ว","ro":"pii thîi láew","en":"last year"},
+{"id":"nb08e28","sec":"notes","gr":2,"k":"w","g":"nw","th":"เดือนหน้า","ro":"duean nâa","en":"next month"},
+{"id":"n4c2247","sec":"notes","gr":2,"k":"w","g":"nw","th":"อาทิตย์หน้า","ro":"aa-thít nâa","en":"next week"},
+{"id":"n046859","sec":"notes","gr":2,"k":"w","g":"nw","th":"เมืองไทย","ro":"mueang thai","en":"Thailand (everyday)"},
+{"id":"n4397d6","sec":"notes","gr":2,"k":"w","g":"nw","th":"แต่ละ","ro":"tàe-lá","en":"each"},
+{"id":"naefdbe","sec":"notes","gr":2,"k":"w","g":"nw","th":"ในแต่ละวัน","ro":"nai tàe-lá wan","en":"each day, in a typical day"},
+{"id":"n5b0d62","sec":"notes","gr":2,"k":"w","g":"nw","th":"ทุกๆ","ro":"thúk-thúk","en":"every single"},
+{"id":"n6519bd","sec":"notes","gr":2,"k":"w","g":"nw","th":"ในทุกๆ วัน","ro":"nai thúk-thúk wan","en":"every single day"},
+{"id":"nd325d2","sec":"notes","gr":2,"k":"w","g":"nw","th":"อย่างน้อย","ro":"yàang-náwy","en":"at least"},
+{"id":"n232d05","sec":"notes","gr":2,"k":"w","g":"nw","th":"อย่างมาก","ro":"yàang mâak","en":"at most"},
+{"id":"n9309bc","sec":"notes","gr":2,"k":"w","g":"nw","th":"น้อย","ro":"náwy","en":"little, few"},
+{"id":"ncc0bf1","sec":"notes","gr":2,"k":"w","g":"nw","th":"วันละ","ro":"wan lá","en":"per day"},
+{"id":"n03e88a","sec":"notes","gr":2,"k":"w","g":"nw","th":"สร้าง","ro":"sâang","en":"to build, create"},
+{"id":"na4a7a1","sec":"notes","gr":2,"k":"w","g":"nw","th":"นิสัย","ro":"ní-sǎi","en":"habit; personality"},
+{"id":"n47a24e","sec":"notes","gr":2,"k":"w","g":"nw","th":"สร้างนิสัย","ro":"sâang ní-sǎi","en":"build a habit"},
+{"id":"n831afe","sec":"notes","gr":2,"k":"w","g":"nw","th":"นิสัยที่ดี","ro":"ní-sǎi thîi dii","en":"good habit(s)"},
+{"id":"n26c819","sec":"notes","gr":2,"k":"w","g":"nw","th":"นิสัยเสีย","ro":"ní-sǎi sǐa","en":"bad habit; spoiled"},
+{"id":"n9a1b58","sec":"notes","gr":2,"k":"w","g":"nw","th":"ห้องนอนสามห้อง","ro":"hâwng nawn sǎam hâwng","en":"three bedrooms"},
+{"id":"n68cb06","sec":"notes","gr":2,"k":"p","g":"ph","th":"บ้านผมมีห้องนอนสามห้อง ห้องน้ำสองห้อง ห้องนั่งเล่นหนึ่งห้อง และห้องครัวหนึ่งห้อง","ro":"bâan phǒm mii hâwng nawn sǎam hâwng, hâwng-nám sǎwng hâwng, hâwng nâng-lên nùeng hâwng, láe hâwng khrua nùeng hâwng","en":"My house has three bedrooms, two bathrooms, one living room, and one kitchen."},
+{"id":"nf99f4a","sec":"notes","gr":2,"k":"p","g":"ph","th":"ปีหน้าผมตั้งใจไว้ว่าจะสร้างนิสัยที่ดี","ro":"pii nâa phǒm tâng-jai wái wâa jà sâang ní-sǎi thîi dii","en":"Next year, I've resolved to build good habits."},
+{"id":"n0fbeac","sec":"notes","gr":2,"k":"p","g":"ph","th":"ในแต่ละวัน ผมเรียนภาษาไทยอย่างน้อยสามสิบนาที","ro":"nai tàe-lá wan, phǒm rian phaa-sǎa thai yàang-náwy sǎam-sìp naa-thii","en":"Each day, I study Thai for at least 30 minutes."},
+{"id":"n303ff1","sec":"notes","gr":2,"k":"p","g":"ph","th":"ในทุกๆ วัน ผมตั้งใจเรียนภาษาไทย","ro":"nai thúk-thúk wan, phǒm tâng-jai rian phaa-sǎa thai","en":"Every single day, I study Thai hard."},
+{"id":"n5ce3a6","sec":"notes","gr":2,"k":"p","g":"ph","th":"ปีหน้าผมตั้งใจไว้ว่าจะไปเมืองไทย","ro":"pii nâa phǒm tâng-jai wái wâa jà pai mueang thai","en":"Next year, I've made up my mind to go to Thailand."},
+{"id":"nf60a91","sec":"notes","gr":2,"k":"p","g":"ph","th":"ฝนตก แต่อย่างน้อยก็ไม่หนาว","ro":"fǒn tòk, tàe yàang-náwy kâw mâi nǎao","en":"It's raining, but at least it's not cold."},
+{"id":"ne12ff0","sec":"notes","gr":2,"k":"p","g":"ph","th":"ขอโทษครับ ไม่ได้ตั้งใจ","ro":"khǎw-thôot khráp, mâi dâi tâng-jai","en":"Sorry, I didn't mean to."},
+{"id":"n01f4cc","sec":"notes","gr":2,"k":"p","g":"ph","th":"ผมคิดว่าพรุ่งนี้ฝนจะตก","ro":"phǒm khít wâa phrûng-níi fǒn jà tòk","en":"I think it'll rain tomorrow."},
+{"id":"n43f96c","sec":"notes","gr":2,"k":"p","g":"ph","th":"ผมไว้วางใจคุณ","ro":"phǒm wái waang-jai khun","en":"I trust you."},
+{"id":"n5866f9","sec":"notes","gr":2,"k":"p","g":"ph","th":"อ่านหนังสือทุกวันเป็นนิสัยที่ดี","ro":"àan nǎng-sǔe thúk wan pen ní-sǎi thîi dii","en":"Reading every day is a good habit."},
+{"id":"n11730b","sec":"notes","gr":2,"k":"p","g":"ph","th":"กิจวัตรประจำวันของผมง่ายๆ","ro":"kìt-jà-wát prà-jam wan khǎwng phǒm ngâai-ngâai","en":"My daily routine is simple."},
+{"id":"n09580e","sec":"notes","gr":3,"k":"w","g":"nw","th":"ทุกวัน","ro":"thúk wan","en":"every day"},
+{"id":"nd2b1d0","sec":"notes","gr":3,"k":"w","g":"nw","th":"เกือบทุกวัน","ro":"kùeap thúk wan","en":"almost every day"},
+{"id":"n6a20f6","sec":"notes","gr":3,"k":"w","g":"nw","th":"ทั้งวัน","ro":"tháng wan","en":"all day"},
+{"id":"nad4c8f","sec":"notes","gr":3,"k":"w","g":"nw","th":"บางครั้ง","ro":"baang khráng","en":"sometimes"},
+{"id":"ne06429","sec":"notes","gr":3,"k":"w","g":"nw","th":"ปกติ","ro":"pòk-gà-tì","en":"normally, usually"},
+{"id":"n70904c","sec":"notes","gr":3,"k":"w","g":"nw","th":"เพิ่ง","ro":"phôeng","en":"just, recently"},
+{"id":"n1a8249","sec":"notes","gr":3,"k":"w","g":"nw","th":"เมื่อวาน","ro":"mûea-waan","en":"yesterday"},
+{"id":"n443675","sec":"notes","gr":3,"k":"w","g":"nw","th":"พรุ่งนี้","ro":"phrûng-níi","en":"tomorrow"},
+{"id":"ncc634c","sec":"notes","gr":3,"k":"w","g":"nw","th":"จะ","ro":"jà","en":"will (future marker)"},
+{"id":"n3b0b2f","sec":"notes","gr":3,"k":"w","g":"nw","th":"น่าจะ","ro":"nâa-jà","en":"probably, should be"},
+{"id":"n8fb832","sec":"notes","gr":3,"k":"w","g":"nw","th":"อาจจะ","ro":"àat-jà","en":"maybe, might"},
+{"id":"n0e8d63","sec":"notes","gr":3,"k":"w","g":"nw","th":"หลังจาก","ro":"lǎng-jàak","en":"after"},
+{"id":"n4adc62","sec":"notes","gr":3,"k":"w","g":"nw","th":"หลังจากนั้น","ro":"lǎng-jàak-nán","en":"after that, then"},
+{"id":"ndd61d0","sec":"notes","gr":3,"k":"w","g":"nw","th":"เพราะว่า","ro":"phráw wâa","en":"because"},
+{"id":"n0044f8","sec":"notes","gr":3,"k":"w","g":"nw","th":"แต่","ro":"tàe","en":"but"},
+{"id":"nddafce","sec":"notes","gr":3,"k":"w","g":"nw","th":"และ","ro":"láe","en":"and"},
+{"id":"n9a1888","sec":"notes","gr":3,"k":"w","g":"nw","th":"กับ","ro":"kàp","en":"with; and (between nouns)"},
+{"id":"nbc606e","sec":"notes","gr":3,"k":"w","g":"nw","th":"ด้วยกัน","ro":"dûay-kan","en":"together"},
+{"id":"ndae1c3","sec":"notes","gr":3,"k":"w","g":"nw","th":"แค่","ro":"khâe","en":"only, just"},
+{"id":"ndbcff5","sec":"notes","gr":3,"k":"w","g":"nw","th":"บางอย่าง","ro":"baang yàang","en":"something; some things"},
+{"id":"nbc94a5","sec":"notes","gr":3,"k":"w","g":"nw","th":"เหมือนกัน","ro":"mǔean-kan","en":"the same, alike; me too"},
+{"id":"nd89491","sec":"notes","gr":3,"k":"w","g":"nw","th":"เหมือนเดิม","ro":"mǔean-doem","en":"same as before, as usual"},
+{"id":"nb63888","sec":"notes","gr":3,"k":"w","g":"nw","th":"อะไร","ro":"à-rai","en":"what"},
+{"id":"n57742d","sec":"notes","gr":3,"k":"w","g":"nw","th":"ทำไม","ro":"tham-mai","en":"why"},
+{"id":"n776356","sec":"notes","gr":3,"k":"w","g":"nw","th":"ใคร","ro":"khrai","en":"who"},
+{"id":"nb666bb","sec":"notes","gr":3,"k":"w","g":"nw","th":"ทำอะไร","ro":"tham à-rai","en":"do what"},
+{"id":"n9feec3","sec":"notes","gr":3,"k":"w","g":"nw","th":"ที่ไหน","ro":"thîi-nǎi","en":"where"},
+{"id":"nf9d4ed","sec":"notes","gr":3,"k":"w","g":"nw","th":"ยังไง","ro":"yang-ngai","en":"how"},
+{"id":"n4a80f2","sec":"notes","gr":3,"k":"w","g":"nw","th":"ไหม","ro":"mǎi","en":"yes/no question particle"},
+{"id":"ne660f1","sec":"notes","gr":4,"k":"w","g":"nw","th":"ช้า","ro":"cháa","en":"slow"},
+{"id":"n36f94b","sec":"notes","gr":4,"k":"w","g":"nw","th":"ขี้เกียจ","ro":"khîi-kìat","en":"lazy"},
+{"id":"neab91a","sec":"notes","gr":4,"k":"w","g":"nw","th":"เก่ง","ro":"kèng","en":"skilled, good at"},
+{"id":"n6c5839","sec":"notes","gr":4,"k":"w","g":"nw","th":"สวย","ro":"sǔay","en":"beautiful"},
+{"id":"n8d2b53","sec":"notes","gr":4,"k":"w","g":"nw","th":"มาก","ro":"mâak","en":"very; a lot"},
+{"id":"ndffc0a","sec":"notes","gr":4,"k":"w","g":"nw","th":"เยอะ","ro":"yóe","en":"many, a lot (casual)"},
+{"id":"n109eb0","sec":"notes","gr":5,"k":"w","g":"nw","th":"ชอบ","ro":"châwp","en":"to like"},
+{"id":"n5e79e3","sec":"notes","gr":5,"k":"w","g":"nw","th":"มี","ro":"mii","en":"to have"},
+{"id":"nf15d6f","sec":"notes","gr":5,"k":"w","g":"nw","th":"เป็น","ro":"pen","en":"to be (a role, a thing)"},
+{"id":"nabc301","sec":"notes","gr":5,"k":"w","g":"nw","th":"เดิน","ro":"doen","en":"to walk"},
+{"id":"nf68206","sec":"notes","gr":5,"k":"w","g":"nw","th":"วิ่ง","ro":"wîng","en":"to run"},
+{"id":"ned56a6","sec":"notes","gr":5,"k":"w","g":"nw","th":"ไป","ro":"pai","en":"to go"},
+{"id":"nfcb856","sec":"notes","gr":5,"k":"w","g":"nw","th":"กลับบ้าน","ro":"klàp bâan","en":"to go back home"},
+{"id":"nd0ea98","sec":"notes","gr":5,"k":"w","g":"nw","th":"ถึง","ro":"thǔeng","en":"to arrive; until"},
+{"id":"n64cfbf","sec":"notes","gr":5,"k":"w","g":"nw","th":"เจอ","ro":"joe","en":"to meet, run into"},
+{"id":"n0cabaa","sec":"notes","gr":5,"k":"w","g":"nw","th":"เยี่ยม","ro":"yîam","en":"to visit (someone)"},
+{"id":"n399101","sec":"notes","gr":5,"k":"w","g":"nw","th":"คิดถึง","ro":"khít-thǔeng","en":"to miss (someone)"},
+{"id":"nbd821d","sec":"notes","gr":5,"k":"w","g":"nw","th":"ซื้อ","ro":"súe","en":"to buy"},
+{"id":"n0bc7f3","sec":"notes","gr":5,"k":"w","g":"nw","th":"กินข้าว","ro":"kin khâao","en":"to eat (a meal)"},
+{"id":"na2a62e","sec":"notes","gr":5,"k":"w","g":"nw","th":"ทำงาน","ro":"tham-ngaan","en":"to work"},
+{"id":"n2cff52","sec":"notes","gr":5,"k":"w","g":"nw","th":"หยุด","ro":"yùt","en":"to stop; to take off (work)"},
+{"id":"n2e65b0","sec":"notes","gr":5,"k":"w","g":"nw","th":"สอน","ro":"sǎwn","en":"to teach"},
+{"id":"n68e211","sec":"notes","gr":5,"k":"w","g":"nw","th":"ออก","ro":"àwk","en":"to come out, go out"},
+{"id":"n03e801","sec":"notes","gr":5,"k":"w","g":"nw","th":"ตก","ro":"tòk","en":"to fall"},
+{"id":"n512fa5","sec":"notes","gr":5,"k":"w","g":"nw","th":"ขึ้น","ro":"khûen","en":"to rise, go up"},
+{"id":"n2d0e9a","sec":"notes","gr":6,"k":"w","g":"nw","th":"พ่อแม่","ro":"phâw mâe","en":"parents"},
+{"id":"n50f037","sec":"notes","gr":6,"k":"w","g":"nw","th":"เพื่อน","ro":"phûean","en":"friend"},
+{"id":"ndf028b","sec":"notes","gr":6,"k":"w","g":"nw","th":"ครู","ro":"khruu","en":"teacher"},
+{"id":"nd0c3a2","sec":"notes","gr":6,"k":"w","g":"nw","th":"นักเรียน","ro":"nák-rian","en":"student"},
+{"id":"n3011a1","sec":"notes","gr":6,"k":"w","g":"nw","th":"ลูกค้า","ro":"lûuk-kháa","en":"customer"},
+{"id":"ne36aa7","sec":"notes","gr":6,"k":"w","g":"nw","th":"บ้าน","ro":"bâan","en":"home, house"},
+{"id":"n0eb75f","sec":"notes","gr":6,"k":"w","g":"nw","th":"ประเทศไทย","ro":"prà-thêet thai","en":"Thailand"},
+{"id":"n42e724","sec":"notes","gr":6,"k":"w","g":"nw","th":"ภาษาไทย","ro":"phaa-sǎa thai","en":"Thai language"},
+{"id":"ndcc1fd","sec":"notes","gr":6,"k":"w","g":"nw","th":"สวนสาธารณะ","ro":"sǔan sǎa-thaa-rá-ná","en":"public park"},
+{"id":"n90c56f","sec":"notes","gr":6,"k":"w","g":"nw","th":"ตลาด","ro":"tà-làat","en":"market"},
+{"id":"nc4ce69","sec":"notes","gr":6,"k":"w","g":"nw","th":"ตลาดนัด","ro":"tà-làat nát","en":"open-air / weekend market"},
+{"id":"nf4c5c7","sec":"notes","gr":6,"k":"w","g":"nw","th":"ทะเล","ro":"thá-lee","en":"sea, beach"},
+{"id":"n35b4d3","sec":"notes","gr":6,"k":"w","g":"nw","th":"โทรศัพท์","ro":"thoo-rá-sàp","en":"phone"},
+{"id":"n1d7ced","sec":"notes","gr":6,"k":"w","g":"nw","th":"แมว","ro":"maew","en":"cat"},
+{"id":"n54d669","sec":"notes","gr":6,"k":"w","g":"nw","th":"อาหารไทย","ro":"aa-hǎan thai","en":"Thai food"},
+{"id":"nd14c9b","sec":"notes","gr":6,"k":"w","g":"nw","th":"มะม่วง","ro":"má-mûang","en":"mango"},
+{"id":"neea5e2","sec":"notes","gr":6,"k":"w","g":"nw","th":"สีเขียว","ro":"sǐi khǐao","en":"green"},
+{"id":"n115937","sec":"notes","gr":7,"k":"w","g":"nw","th":"แดด","ro":"dàet","en":"sunshine"},
+{"id":"n8edad2","sec":"notes","gr":7,"k":"w","g":"nw","th":"ฝน","ro":"fǒn","en":"rain"},
+{"id":"n6eb145","sec":"notes","gr":7,"k":"w","g":"nw","th":"ฝนตก","ro":"fǒn tòk","en":"it rains (rain falls)"},
+{"id":"n63e38a","sec":"notes","gr":7,"k":"w","g":"nw","th":"พระอาทิตย์","ro":"phrá-aa-thít","en":"the sun"},
+{"id":"n8b8cb6","sec":"notes","gr":7,"k":"w","g":"nw","th":"พระอาทิตย์ขึ้น","ro":"phrá-aa-thít khûen","en":"sunrise"},
+{"id":"n6218dc","sec":"notes","gr":7,"k":"w","g":"nw","th":"พระอาทิตย์ตก","ro":"phrá-aa-thít tòk","en":"sunset"},
+{"id":"n3d376a","sec":"notes","gr":8,"k":"w","g":"nw","th":"วันจันทร์","ro":"wan jan","en":"Monday"},
+{"id":"n08dd83","sec":"notes","gr":8,"k":"w","g":"nw","th":"วันศุกร์","ro":"wan sùk","en":"Friday"},
+{"id":"n0cda06","sec":"notes","gr":8,"k":"w","g":"nw","th":"วันเสาร์","ro":"wan sǎo","en":"Saturday"},
+{"id":"n09aba2","sec":"notes","gr":8,"k":"w","g":"nw","th":"วันอาทิตย์","ro":"wan aa-thít","en":"Sunday"},
+{"id":"nc39aff","sec":"notes","gr":8,"k":"w","g":"nw","th":"วันหยุด","ro":"wan yùt","en":"day off, holiday"},
+{"id":"nc04b19","sec":"notes","gr":8,"k":"w","g":"nw","th":"ห้าวัน","ro":"hâa wan","en":"five days"},
+{"id":"nf3048d","sec":"notes","gr":8,"k":"w","g":"nw","th":"สองวัน","ro":"sǎwng wan","en":"two days"},
+{"id":"n8bc92d","sec":"notes","gr":3,"k":"w","g":"nw","th":"ของผม","ro":"khǎwng phǒm","en":"mine (male speaker)"},
+{"id":"n0113d8","sec":"notes","gr":3,"k":"w","g":"nw","th":"ของฉัน","ro":"khǎwng chǎn","en":"mine"},
+{"id":"ne1089a","sec":"notes","gr":3,"k":"w","g":"nw","th":"ของคุณ","ro":"khǎwng khun","en":"yours"},
+{"id":"n56effd","sec":"notes","gr":3,"k":"w","g":"nw","th":"ทั้งหมด","ro":"tháng-mòt","en":"all, in total"},
+{"id":"ne8c762","sec":"notes","gr":3,"k":"w","g":"nw","th":"เท่าไหร่","ro":"thâo-rài","en":"how much"},
+{"id":"n76c190","sec":"notes","gr":9,"k":"w","g":"nw","th":"กิจวัตรประจำวัน","ro":"kìt-jà-wát prà-jam wan","en":"daily routine"},
+{"id":"n5e6c38","sec":"notes","gr":9,"k":"w","g":"nw","th":"ที่นอน","ro":"thîi-nawn","en":"mattress, bed"},
+{"id":"nf8caf2","sec":"notes","gr":9,"k":"w","g":"nw","th":"ห้องนั่งเล่น","ro":"hâwng nâng-lên","en":"living room"},
+{"id":"n58741d","sec":"notes","gr":9,"k":"w","g":"nw","th":"ห้องครัว","ro":"hâwng khrua","en":"kitchen"},
+{"id":"n6a876c","sec":"notes","gr":9,"k":"w","g":"nw","th":"เรียบร้อย","ro":"rîap-ráwy","en":"neat, tidy; all set"},
+{"id":"nc72b2e","sec":"notes","gr":9,"k":"w","g":"nw","th":"แปรงฟัน","ro":"praeng fan","en":"brush your teeth"},
+{"id":"n6dacc8","sec":"notes","gr":9,"k":"w","g":"nw","th":"ล้าง","ro":"láang","en":"to wash"},
+{"id":"nc6d432","sec":"notes","gr":9,"k":"w","g":"nw","th":"หน้า","ro":"nâa","en":"face"},
+{"id":"nbc8f2a","sec":"notes","gr":9,"k":"w","g":"nw","th":"ล้างหน้า","ro":"láang nâa","en":"wash your face"},
+{"id":"n88e0b3","sec":"notes","gr":9,"k":"w","g":"nw","th":"เท้า","ro":"tháao","en":"foot, feet"},
+{"id":"nd78fb3","sec":"notes","gr":9,"k":"w","g":"nw","th":"เสร็จ","ro":"sèt","en":"finished, done"},
+{"id":"na04b1a","sec":"notes","gr":9,"k":"w","g":"nw","th":"ในขณะที่","ro":"nai khà-nà thîi","en":"while"},
+{"id":"n4ad58b","sec":"notes","gr":9,"k":"w","g":"nw","th":"ระหว่าง","ro":"rá-wàang","en":"during; between"},
+{"id":"nd98e9b","sec":"notes","gr":9,"k":"w","g":"nw","th":"ตื่นนอน","ro":"tùen nawn","en":"to wake up"},
+{"id":"nbf03ed","sec":"notes","gr":9,"k":"w","g":"nw","th":"อาบน้ำ","ro":"àap-nám","en":"to shower, bathe"},
+{"id":"n8d9ee1","sec":"notes","gr":9,"k":"w","g":"nw","th":"แต่งตัว","ro":"tàeng-tua","en":"to get dressed"},
+{"id":"n8fc083","sec":"notes","gr":9,"k":"w","g":"nw","th":"ข้าวเช้า","ro":"khâao cháao","en":"breakfast"},
+{"id":"n415327","sec":"notes","gr":9,"k":"w","g":"nw","th":"เก็บ","ro":"kèp","en":"to put away, tidy up"},
+{"id":"n90e8bb","sec":"notes","gr":9,"k":"w","g":"nw","th":"ห้อง","ro":"hâwng","en":"room"},
+{"id":"n93ed94","sec":"notes","gr":9,"k":"w","g":"nw","th":"ห้องนอน","ro":"hâwng nawn","en":"bedroom"},
+{"id":"n089cf1","sec":"notes","gr":9,"k":"w","g":"nw","th":"ห้องน้ำ","ro":"hâwng-nám","en":"bathroom"},
+{"id":"n1f7968","sec":"notes","gr":9,"k":"w","g":"nw","th":"ก่อน","ro":"kàwn","en":"before"},
+{"id":"ne7f00e","sec":"notes","gr":9,"k":"w","g":"nw","th":"ตอนเย็น","ro":"tawn yen","en":"in the evening"},
+{"id":"n1fcb47","sec":"notes","gr":3,"k":"w","g":"nw","th":"เมื่อไหร่","ro":"mûea-rài","en":"when? (end of sentence)"},
+{"id":"n8fd9dd","sec":"notes","gr":3,"k":"w","g":"nw","th":"ตอน","ro":"tawn","en":"when, at the time (everyday)"},
+{"id":"n5440bb","sec":"notes","gr":3,"k":"w","g":"nw","th":"เมื่อ","ro":"mûea","en":"when (formal)"},
+{"id":"n7a2292","sec":"notes","gr":3,"k":"w","g":"nw","th":"เวลา","ro":"wee-laa","en":"time; whenever"},
+{"id":"n7f0301","sec":"notes","gr":3,"k":"w","g":"nw","th":"กี่โมง","ro":"kìi moong","en":"what time?"},
+{"id":"n2c2032","sec":"notes","gr":3,"k":"w","g":"nw","th":"เคย","ro":"khoei","en":"have ever (done)"},
+{"id":"n0ea7d7","sec":"notes","gr":3,"k":"w","g":"nw","th":"ไม่เคย","ro":"mâi khoei","en":"have never"},
+{"id":"n354ea3","sec":"notes","gr":3,"k":"w","g":"nw","th":"แล้ว","ro":"láew","en":"already"},
+{"id":"n567945","sec":"notes","gr":3,"k":"w","g":"nw","th":"ยัง","ro":"yang","en":"not yet"},
+{"id":"n98ac16","sec":"notes","gr":10,"k":"w","g":"nw","th":"คน","ro":"khon","en":"classifier for people; person"},
+{"id":"n9eb70c","sec":"notes","gr":10,"k":"w","g":"nw","th":"ตัว","ro":"tua","en":"classifier for animals, clothes, letters"},
+{"id":"n497940","sec":"notes","gr":10,"k":"w","g":"nw","th":"อัน","ro":"an","en":"general classifier for small things"},
+{"id":"n440349","sec":"notes","gr":10,"k":"w","g":"nw","th":"ขวด","ro":"khùat","en":"bottle; classifier for bottled drinks"},
+{"id":"n9b6218","sec":"notes","gr":10,"k":"w","g":"nw","th":"แก้ว","ro":"kâew","en":"glass, cup; classifier for drinks in one"},
+{"id":"n22191e","sec":"notes","gr":10,"k":"w","g":"nw","th":"จาน","ro":"jaan","en":"plate; classifier for plates of food"},
+{"id":"na88807","sec":"notes","gr":10,"k":"w","g":"nw","th":"ใบ","ro":"bai","en":"classifier for containers, bags, hats, tickets"},
+{"id":"n266096","sec":"notes","gr":10,"k":"w","g":"nw","th":"ลูก","ro":"lûuk","en":"classifier for fruit and balls"},
+{"id":"n65babb","sec":"notes","gr":10,"k":"w","g":"nw","th":"คัน","ro":"khan","en":"classifier for cars, bikes, spoons"},
+{"id":"nb25cf2","sec":"notes","gr":10,"k":"w","g":"nw","th":"ลำ","ro":"lam","en":"classifier for boats and planes"},
+{"id":"n1119fd","sec":"notes","gr":10,"k":"w","g":"nw","th":"คู่","ro":"khûu","en":"pair; classifier for things in pairs"},
+{"id":"n43e5b2","sec":"notes","gr":10,"k":"w","g":"nw","th":"เส้น","ro":"sên","en":"classifier for long thin things (belts, noodles)"},
+{"id":"n32d88f","sec":"notes","gr":10,"k":"w","g":"nw","th":"ชุด","ro":"chút","en":"outfit, set; classifier for outfits and sets"},
+{"id":"ne39c72","sec":"notes","gr":10,"k":"w","g":"nw","th":"ครั้ง","ro":"khráng","en":"time, occasion; classifier for how many times"},
+{"id":"zc09a43","sec":"notes","gr":10,"k":"p","g":"cz","th":"ผู้หญิงสองคน","ro":"phûu-yǐng sǎwng khon","en":"two women","cz":["ผู้หญิงสอง","phûu-yǐng sǎwng"],"cl":"n98ac16","no":["n497940"]},
+{"id":"z7df034","sec":"notes","gr":10,"k":"p","g":"cz","th":"แมวสามตัว","ro":"maew sǎam tua","en":"three cats","cz":["แมวสาม","maew sǎam"],"cl":"n9eb70c","no":["n497940"]},
+{"id":"ze7e35e","sec":"notes","gr":10,"k":"p","g":"cz","th":"เสื้อสองตัว","ro":"sûea sǎwng tua","en":"two shirts","cz":["เสื้อสอง","sûea sǎwng"],"cl":"n9eb70c","no":["n32d88f","n497940"]},
+{"id":"zf51611","sec":"notes","gr":10,"k":"p","g":"cz","th":"เบียร์สองขวด","ro":"bia sǎwng khùat","en":"two bottles of beer","cz":["เบียร์สอง","bia sǎwng"],"cl":"n440349","no":["n497940","n9b6218"]},
+{"id":"zc3e19e","sec":"notes","gr":10,"k":"p","g":"cz","th":"น้ำสองแก้ว","ro":"nám sǎwng kâew","en":"two glasses of water","cz":["น้ำสอง","nám sǎwng"],"cl":"n9b6218","no":["n440349","n497940"]},
+{"id":"z3371bb","sec":"notes","gr":10,"k":"p","g":"cz","th":"ผัดไทยสองจาน","ro":"phàt thai sǎwng jaan","en":"two plates of pad thai","cz":["ผัดไทยสอง","phàt thai sǎwng"],"cl":"n22191e","no":["n497940"]},
+{"id":"zbcf330","sec":"notes","gr":10,"k":"p","g":"cz","th":"จานสองใบ","ro":"jaan sǎwng bai","en":"two plates (the objects)","cz":["จานสอง","jaan sǎwng"],"cl":"na88807","no":["n497940"]},
+{"id":"z010608","sec":"notes","gr":10,"k":"p","g":"cz","th":"ตั๋วสองใบ","ro":"tǔa sǎwng bai","en":"two tickets","cz":["ตั๋วสอง","tǔa sǎwng"],"cl":"na88807","no":["n497940"]},
+{"id":"zeb4642","sec":"notes","gr":10,"k":"p","g":"cz","th":"มะม่วงสามลูก","ro":"má-mûang sǎam lûuk","en":"three mangoes","cz":["มะม่วงสาม","má-mûang sǎam"],"cl":"n266096","no":["n497940","na88807"]},
+{"id":"za9377f","sec":"notes","gr":10,"k":"p","g":"cz","th":"รถสองคัน","ro":"rót sǎwng khan","en":"two cars","cz":["รถสอง","rót sǎwng"],"cl":"n65babb","no":["n497940"]},
+{"id":"za23b19","sec":"notes","gr":10,"k":"p","g":"cz","th":"ช้อนสองคัน","ro":"cháwn sǎwng khan","en":"two spoons","cz":["ช้อนสอง","cháwn sǎwng"],"cl":"n65babb","no":["n1119fd","n497940"]},
+{"id":"z626869","sec":"notes","gr":10,"k":"p","g":"cz","th":"เรือหนึ่งลำ","ro":"ruea nùeng lam","en":"one boat","cz":["เรือหนึ่ง","ruea nùeng"],"cl":"nb25cf2","no":["n497940"]},
+{"id":"z915f82","sec":"notes","gr":10,"k":"p","g":"cz","th":"รองเท้าหนึ่งคู่","ro":"rawng-tháao nùeng khûu","en":"one pair of shoes","cz":["รองเท้าหนึ่ง","rawng-tháao nùeng"],"cl":"n1119fd","no":["n497940"]},
+{"id":"z8ca51e","sec":"notes","gr":10,"k":"p","g":"cz","th":"เข็มขัดสองเส้น","ro":"khěm-khàt sǎwng sên","en":"two belts","cz":["เข็มขัดสอง","khěm-khàt sǎwng"],"cl":"n43e5b2","no":["n497940"]},
+{"id":"z6539a9","sec":"notes","gr":10,"k":"p","g":"cz","th":"ชุดว่ายน้ำสองชุด","ro":"chút wâai-nám sǎwng chút","en":"two swimsuits","cz":["ชุดว่ายน้ำสอง","chút wâai-nám sǎwng"],"cl":"n32d88f","no":["n497940","n9eb70c"]},
+{"id":"z52782e","sec":"notes","gr":10,"k":"p","g":"cz","th":"ไปภูเก็ตสองครั้ง","ro":"pai phuu-kèt sǎwng khráng","en":"go to Phuket twice","cz":["ไปภูเก็ตสอง","pai phuu-kèt sǎwng"],"cl":"ne39c72","no":["n497940"]},
+{"id":"nf39e5c","sec":"notes","gr":11,"k":"w","g":"nw","th":"สี","ro":"sǐi","en":"color"},
+{"id":"n80114a","sec":"notes","gr":11,"k":"w","g":"nw","th":"สีน้ำเงิน","ro":"sǐi nám-ngoen","en":"dark / navy blue"},
+{"id":"n0ba4be","sec":"notes","gr":11,"k":"w","g":"nw","th":"สีฟ้า","ro":"sǐi fáa","en":"light / sky blue"},
+{"id":"nbf564a","sec":"notes","gr":11,"k":"w","g":"nw","th":"สีม่วง","ro":"sǐi mûang","en":"purple"},
+{"id":"neef694","sec":"notes","gr":11,"k":"w","g":"nw","th":"เข้ม","ro":"khêm","en":"dark (shade)"},
+{"id":"nf873e0","sec":"notes","gr":11,"k":"w","g":"nw","th":"อ่อน","ro":"àwn","en":"light (shade)"},
+{"id":"n878777","sec":"notes","gr":12,"k":"w","g":"nw","th":"ช้อน","ro":"cháwn","en":"spoon"},
+{"id":"n82fd0c","sec":"notes","gr":12,"k":"w","g":"nw","th":"ส้อม","ro":"sâwm","en":"fork"},
+{"id":"nbfc41c","sec":"notes","gr":12,"k":"w","g":"nw","th":"ตะเกียบ","ro":"tà-kìap","en":"chopsticks"},
+{"id":"n1bbc1c","sec":"notes","gr":12,"k":"w","g":"nw","th":"ชาม","ro":"chaam","en":"bowl"},
+{"id":"n682e7e","sec":"notes","gr":12,"k":"w","g":"nw","th":"เหยือก","ro":"yùeak","en":"jug, pitcher"},
+{"id":"n3a4bcf","sec":"notes","gr":12,"k":"w","g":"nw","th":"หม้อหุงข้าว","ro":"mâw hǔng khâao","en":"rice cooker"},
+{"id":"n673c1c","sec":"notes","gr":12,"k":"w","g":"nw","th":"หุง","ro":"hǔng","en":"to cook rice"},
+{"id":"nf05f2f","sec":"notes","gr":12,"k":"w","g":"nw","th":"ฝาชี","ro":"fǎa-chii","en":"food cover"},
+{"id":"n2f46ad","sec":"notes","gr":12,"k":"w","g":"nw","th":"ฝา","ro":"fǎa","en":"lid"},
+{"id":"n5703cf","sec":"notes","gr":12,"k":"w","g":"nw","th":"น้ำเปล่า","ro":"nám plào","en":"(bottled) water"},
+{"id":"n386efb","sec":"notes","gr":12,"k":"w","g":"nw","th":"น้ำแข็ง","ro":"nám khǎeng","en":"ice"},
+{"id":"n109b21","sec":"notes","gr":12,"k":"w","g":"nw","th":"น้ำส้ม","ro":"nám sôm","en":"orange juice"},
+{"id":"n2e2c73","sec":"notes","gr":12,"k":"w","g":"nw","th":"น้ำมะพร้าว","ro":"nám má-phráao","en":"coconut water"},
+{"id":"nfbcbb1","sec":"notes","gr":12,"k":"w","g":"nw","th":"น้ำอัดลม","ro":"nám àt-lom","en":"soda, soft drink"},
+{"id":"ne6512b","sec":"notes","gr":12,"k":"w","g":"nw","th":"โซดา","ro":"soo-daa","en":"soda water"},
+{"id":"nb77dc1","sec":"notes","gr":12,"k":"w","g":"nw","th":"เบียร์","ro":"bia","en":"beer"},
+{"id":"ncb8917","sec":"notes","gr":12,"k":"w","g":"nw","th":"เหล้า","ro":"lâo","en":"liquor"},
+{"id":"n80af91","sec":"notes","gr":12,"k":"w","g":"nw","th":"วิสกี้","ro":"wít-sà-kîi","en":"whiskey"},
+{"id":"n6ae525","sec":"notes","gr":12,"k":"w","g":"nw","th":"ปั่น","ro":"pàn","en":"blended (shake)"},
+{"id":"n6e7484","sec":"notes","gr":12,"k":"w","g":"nw","th":"ผลไม้","ro":"phǒn-lá-mái","en":"fruit"},
+{"id":"n15d8e5","sec":"notes","gr":12,"k":"w","g":"nw","th":"เงาะ","ro":"ngáw","en":"rambutan"},
+{"id":"n0fd0b4","sec":"notes","gr":12,"k":"w","g":"nw","th":"มะพร้าว","ro":"má-phráao","en":"coconut"},
+{"id":"naf5d60","sec":"notes","gr":12,"k":"w","g":"nw","th":"สับปะรด","ro":"sàp-pà-rót","en":"pineapple"},
+{"id":"nf371fb","sec":"notes","gr":12,"k":"w","g":"nw","th":"ทุเรียน","ro":"thú-rian","en":"durian"},
+{"id":"n582f7b","sec":"notes","gr":12,"k":"w","g":"nw","th":"มังคุด","ro":"mang-khút","en":"mangosteen"},
+{"id":"n303036","sec":"notes","gr":12,"k":"w","g":"nw","th":"แก้วมังกร","ro":"kâew mang-kawn","en":"dragon fruit"},
+{"id":"n076947","sec":"notes","gr":12,"k":"w","g":"nw","th":"แตงโม","ro":"taeng-moo","en":"watermelon"},
+{"id":"n389aa7","sec":"notes","gr":12,"k":"w","g":"nw","th":"มะละกอ","ro":"má-lá-kaw","en":"papaya"},
+{"id":"nd30f6e","sec":"notes","gr":12,"k":"w","g":"nw","th":"มะนาว","ro":"má-naao","en":"lime"},
+{"id":"n5f7654","sec":"notes","gr":13,"k":"w","g":"nw","th":"ควาย","ro":"khwaai","en":"water buffalo"},
+{"id":"na981ed","sec":"notes","gr":13,"k":"w","g":"nw","th":"ช้าง","ro":"cháang","en":"elephant"},
+{"id":"ndf4dad","sec":"notes","gr":13,"k":"w","g":"nw","th":"วัว","ro":"wua","en":"cow"},
+{"id":"n231b00","sec":"notes","gr":13,"k":"w","g":"nw","th":"นก","ro":"nók","en":"bird"},
+{"id":"ncdd181","sec":"notes","gr":13,"k":"w","g":"nw","th":"เป็ด","ro":"pèt","en":"duck"},
+{"id":"n259418","sec":"notes","gr":13,"k":"w","g":"nw","th":"ปู","ro":"puu","en":"crab"},
+{"id":"nacab24","sec":"notes","gr":6,"k":"w","g":"nw","th":"ผู้ชาย","ro":"phûu-chaai","en":"man"},
+{"id":"n9c2563","sec":"notes","gr":6,"k":"w","g":"nw","th":"ผู้หญิง","ro":"phûu-yǐng","en":"woman"},
+{"id":"n92c343","sec":"notes","gr":6,"k":"w","g":"nw","th":"เบบี๋ / ทารก","ro":"bee-bǐi / thaa-rók","en":"baby (casual / formal)"},
+{"id":"nff9a90","sec":"notes","gr":6,"k":"w","g":"nw","th":"เด็ก","ro":"dèk","en":"child, kid"},
+{"id":"na254a0","sec":"notes","gr":6,"k":"w","g":"nw","th":"วัยรุ่น","ro":"wai-rûn","en":"teenager"},
+{"id":"n009e93","sec":"notes","gr":6,"k":"w","g":"nw","th":"ผู้ใหญ่","ro":"phûu-yài","en":"adult"},
+{"id":"n24c8c2","sec":"notes","gr":6,"k":"w","g":"nw","th":"ผู้สูงอายุ","ro":"phûu sǔung aa-yú","en":"elderly person (polite)"},
+{"id":"neffa43","sec":"notes","gr":6,"k":"w","g":"nw","th":"คนแก่","ro":"khon kàe","en":"old person (casual)"},
+{"id":"nbf8502","sec":"notes","gr":6,"k":"w","g":"nw","th":"เพื่อนสนิท","ro":"phûean sà-nìt","en":"close friend"},
+{"id":"n8f08ea","sec":"notes","gr":6,"k":"w","g":"nw","th":"เพื่อนร่วมงาน","ro":"phûean rûam-ngaan","en":"coworker"},
+{"id":"n0297f6","sec":"notes","gr":6,"k":"w","g":"nw","th":"เพื่อนบ้าน","ro":"phûean bâan","en":"neighbor"},
+{"id":"n270292","sec":"notes","gr":6,"k":"w","g":"nw","th":"แฟน","ro":"faen","en":"boyfriend / girlfriend"},
+{"id":"n535211","sec":"notes","gr":14,"k":"w","g":"nw","th":"เสื้อ","ro":"sûea","en":"shirt, top"},
+{"id":"n415a99","sec":"notes","gr":14,"k":"w","g":"nw","th":"เสื้อเชิ้ต","ro":"sûea chóet","en":"button-up shirt"},
+{"id":"n11f935","sec":"notes","gr":14,"k":"w","g":"nw","th":"เสื้อยืด","ro":"sûea yûeat","en":"T-shirt"},
+{"id":"n01b411","sec":"notes","gr":14,"k":"w","g":"nw","th":"กางเกง","ro":"kaang-keeng","en":"pants"},
+{"id":"n17c50d","sec":"notes","gr":14,"k":"w","g":"nw","th":"กางเกงขาสั้น","ro":"kaang-keeng khǎa sân","en":"shorts"},
+{"id":"n584ddf","sec":"notes","gr":14,"k":"w","g":"nw","th":"กระโปรง","ro":"krà-proong","en":"skirt"},
+{"id":"neafd3a","sec":"notes","gr":14,"k":"w","g":"nw","th":"ชุดว่ายน้ำ","ro":"chút wâai-nám","en":"swimsuit"},
+{"id":"na01b5a","sec":"notes","gr":14,"k":"w","g":"nw","th":"หมวก","ro":"mùak","en":"hat"},
+{"id":"n5349a9","sec":"notes","gr":14,"k":"w","g":"nw","th":"เข็มขัด","ro":"khěm-khàt","en":"belt"},
+{"id":"nd180b2","sec":"notes","gr":14,"k":"w","g":"nw","th":"แว่นตา","ro":"wâen-taa","en":"glasses"},
+{"id":"n79e976","sec":"notes","gr":14,"k":"w","g":"nw","th":"แว่นกันแดด","ro":"wâen kan dàet","en":"sunglasses"},
+{"id":"n304a44","sec":"notes","gr":14,"k":"w","g":"nw","th":"รองเท้า","ro":"rawng-tháao","en":"shoes"},
+{"id":"nf0bcb8","sec":"notes","gr":14,"k":"w","g":"nw","th":"รองเท้าแตะ","ro":"rawng-tháao tàe","en":"sandals, flip-flops"},
+{"id":"n83bf0a","sec":"notes","gr":14,"k":"w","g":"nw","th":"ถุงเท้า","ro":"thǔng-tháao","en":"socks"},
+{"id":"nf3f766","sec":"notes","gr":14,"k":"w","g":"nw","th":"ใส่","ro":"sài","en":"to wear, put on"},
+{"id":"n2eacc4","sec":"notes","gr":14,"k":"w","g":"nw","th":"ถอด","ro":"thàwt","en":"to take off"},
+{"id":"n369419","sec":"notes","gr":15,"k":"w","g":"nw","th":"รถ","ro":"rót","en":"vehicle, car"},
+{"id":"nb47c55","sec":"notes","gr":15,"k":"w","g":"nw","th":"รถตู้","ro":"rót tûu","en":"van"},
+{"id":"nf26996","sec":"notes","gr":15,"k":"w","g":"nw","th":"รถเมล์","ro":"rót mee","en":"city bus"},
+{"id":"n44be45","sec":"notes","gr":15,"k":"w","g":"nw","th":"รถทัวร์","ro":"rót thua","en":"long-distance bus"},
+{"id":"ndaae0f","sec":"notes","gr":15,"k":"w","g":"nw","th":"รถไฟฟ้า","ro":"rót fai-fáa","en":"Skytrain / MRT"},
+{"id":"n12d54a","sec":"notes","gr":15,"k":"w","g":"nw","th":"รถไฟ","ro":"rót fai","en":"train"},
+{"id":"n8d10b4","sec":"notes","gr":15,"k":"w","g":"nw","th":"เครื่องบิน","ro":"khrûeang-bin","en":"airplane"},
+{"id":"nc20c62","sec":"notes","gr":15,"k":"w","g":"nw","th":"เรือ","ro":"ruea","en":"boat"},
+{"id":"n5222e7","sec":"notes","gr":15,"k":"w","g":"nw","th":"จักรยาน","ro":"jàk-krà-yaan","en":"bicycle"},
+{"id":"nfef9bd","sec":"notes","gr":15,"k":"w","g":"nw","th":"มอเตอร์ไซค์","ro":"maw-toe-sai","en":"motorbike"},
+{"id":"n271e21","sec":"notes","gr":15,"k":"w","g":"nw","th":"นั่ง","ro":"nâng","en":"to ride (sit in)"},
+{"id":"n74c42d","sec":"notes","gr":15,"k":"w","g":"nw","th":"ขี่","ro":"khìi","en":"to ride (astride)"},
+{"id":"n54dd6f","sec":"notes","gr":16,"k":"w","g":"nw","th":"ชายหาด","ro":"chaai-hàat","en":"beach"},
+{"id":"ndbbd38","sec":"notes","gr":16,"k":"w","g":"nw","th":"เรือหางยาว","ro":"ruea hǎang yaao","en":"long-tail boat"},
+{"id":"n95a050","sec":"notes","gr":16,"k":"w","g":"nw","th":"ร่มชายหาด","ro":"rôm chaai-hàat","en":"beach umbrella"},
+{"id":"n15773d","sec":"notes","gr":16,"k":"w","g":"nw","th":"ห่วงยาง","ro":"hùang-yaang","en":"swim ring"},
+{"id":"n6babbe","sec":"notes","gr":16,"k":"w","g":"nw","th":"ต้นมะพร้าว","ro":"tôn má-phráao","en":"coconut tree"},
+{"id":"n9ab334","sec":"notes","gr":16,"k":"w","g":"nw","th":"ว่ายน้ำ","ro":"wâai-nám","en":"to swim"},
+{"id":"nd8a193","sec":"notes","gr":16,"k":"w","g":"nw","th":"สระว่ายน้ำ","ro":"sà wâai-nám","en":"swimming pool"},
+{"id":"n7712d8","sec":"notes","gr":16,"k":"w","g":"nw","th":"เช่า","ro":"châo","en":"to rent"},
+{"id":"n906ad0","sec":"notes","gr":17,"k":"w","g":"nw","th":"อยู่","ro":"yùu","en":"to be located"},
+{"id":"n590270","sec":"notes","gr":17,"k":"w","g":"nw","th":"บน","ro":"bon","en":"on (touching)"},
+{"id":"n15a253","sec":"notes","gr":17,"k":"w","g":"nw","th":"เหนือ","ro":"nǔea","en":"above; north"},
+{"id":"nea8542","sec":"notes","gr":17,"k":"w","g":"nw","th":"ใต้","ro":"tâi","en":"under"},
+{"id":"n80e99a","sec":"notes","gr":17,"k":"w","g":"nw","th":"ใน","ro":"nai","en":"in"},
+{"id":"n847878","sec":"notes","gr":17,"k":"w","g":"nw","th":"ข้างหน้า","ro":"khâang nâa","en":"in front"},
+{"id":"nef890a","sec":"notes","gr":17,"k":"w","g":"nw","th":"ข้างหลัง","ro":"khâang lǎng","en":"behind"},
+{"id":"nf2c613","sec":"notes","gr":17,"k":"w","g":"nw","th":"ข้างบน","ro":"khâang bon","en":"above, upstairs"},
+{"id":"n5d44dd","sec":"notes","gr":17,"k":"w","g":"nw","th":"ข้างล่าง","ro":"khâang lâang","en":"below, downstairs"},
+{"id":"nc230e0","sec":"notes","gr":17,"k":"w","g":"nw","th":"ข้างใน","ro":"khâang nai","en":"inside"},
+{"id":"n3d8f00","sec":"notes","gr":17,"k":"w","g":"nw","th":"ข้างนอก","ro":"khâang nâwk","en":"outside"},
+{"id":"n67b216","sec":"notes","gr":17,"k":"w","g":"nw","th":"ข้างๆ","ro":"khâang-khâang","en":"next to"},
+{"id":"n33bd1f","sec":"notes","gr":4,"k":"w","g":"nw","th":"ใหญ่","ro":"yài","en":"big"},
+{"id":"n998bc0","sec":"notes","gr":4,"k":"w","g":"nw","th":"เล็ก","ro":"lék","en":"small"},
+{"id":"n394422","sec":"notes","gr":4,"k":"w","g":"nw","th":"ยาว","ro":"yaao","en":"long"},
+{"id":"n8afdfd","sec":"notes","gr":4,"k":"w","g":"nw","th":"สั้น","ro":"sân","en":"short (length)"},
+{"id":"n91e1ec","sec":"notes","gr":4,"k":"w","g":"nw","th":"สูง","ro":"sǔung","en":"tall, high"},
+{"id":"ndc0868","sec":"notes","gr":4,"k":"w","g":"nw","th":"เตี้ย","ro":"tîa","en":"short (height)"},
+{"id":"n63ca13","sec":"notes","gr":4,"k":"w","g":"nw","th":"ใหม่","ro":"mài","en":"new"},
+{"id":"n83a59e","sec":"notes","gr":4,"k":"w","g":"nw","th":"เก่า","ro":"kào","en":"old (things)"},
+{"id":"n31172d","sec":"notes","gr":4,"k":"w","g":"nw","th":"แก่","ro":"kàe","en":"old (people)"},
+{"id":"n3b6755","sec":"notes","gr":4,"k":"w","g":"nw","th":"ดูดี","ro":"duu dii","en":"looks good"},
+{"id":"n134e57","sec":"notes","gr":18,"k":"p","g":"ph","th":"ยินดีต้อนรับ","ro":"yin-dii tâwn-ráp","en":"welcome"},
+{"id":"ne0a814","sec":"notes","gr":18,"k":"p","g":"ph","th":"ไม่เป็นไร","ro":"mâi pen rai","en":"you're welcome; no problem"},
+{"id":"n763946","sec":"notes","gr":18,"k":"p","g":"ph","th":"แล้วเจอกัน","ro":"láew joe kan","en":"see you later"},
+{"id":"n6dcae2","sec":"notes","gr":18,"k":"p","g":"ph","th":"ไว้เจอกันใหม่","ro":"wái joe kan mài","en":"see you another time"},
+{"id":"na4bb07","sec":"notes","gr":18,"k":"p","g":"ph","th":"เจอกันพรุ่งนี้","ro":"joe kan phrûng-níi","en":"see you tomorrow"},
+{"id":"n057458","sec":"notes","gr":18,"k":"p","g":"ph","th":"กินข้าวหรือยัง","ro":"kin khâao rǔe yang","en":"have you eaten yet?"},
+{"id":"n17ec11","sec":"notes","gr":18,"k":"p","g":"ph","th":"โดยที่ไม่","ro":"dooi thîi mâi","en":"without (doing)"},
+{"id":"n7c646a","sec":"notes","gr":5,"k":"w","g":"nw","th":"มอง","ro":"mawng","en":"to look at, gaze"},
+{"id":"n8b5d1d","sec":"notes","gr":5,"k":"w","g":"nw","th":"เห็น","ro":"hěn","en":"to see"},
+{"id":"n27ef78","sec":"notes","gr":5,"k":"w","g":"nw","th":"ดู","ro":"duu","en":"to watch, look at"},
+{"id":"nf142cb","sec":"notes","gr":19,"k":"p","g":"ph","th":"ปกติที่ประเทศไทย แดดจะออกหลังจากฝนตก","ro":"pòk-gà-tì thîi prà-thêet thai, dàet jà àwk lǎng-jàak fǒn tòk","en":"Normally in Thailand, the sun comes out after it rains."},
+{"id":"ne0072c","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมชอบอาหารไทย แต่ผมชอบแค่บางอย่าง","ro":"phǒm châwp aa-hǎan thai, tàe phǒm châwp khâe baang yàang","en":"I like Thai food, but I only like some of it."},
+{"id":"nd2629f","sec":"notes","gr":19,"k":"p","g":"ph","th":"ฉันเพิ่งถึงบ้าน","ro":"chǎn phôeng thǔeng bâan","en":"I just got home."},
+{"id":"nce2b33","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมไม่ค่อยเจอพ่อแม่","ro":"phǒm mâi khôi joe phâw mâe","en":"I don't see my parents very often."},
+{"id":"n010bca","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมไม่ค่อยไปเยี่ยมพ่อแม่","ro":"phǒm mâi khôi pai yîam phâw mâe","en":"I don't visit my parents very often."},
+{"id":"nb4faeb","sec":"notes","gr":19,"k":"p","g":"ph","th":"เมื่อวานผมกลับบ้าน เพราะว่าผมคิดถึงพ่อแม่","ro":"mûea-waan phǒm klàp bâan, phráw wâa phǒm khít-thǔeng phâw mâe","en":"Yesterday I went home because I missed my parents."},
+{"id":"n04e504","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมเดินไปที่สวนสาธารณะ","ro":"phǒm doen pai thîi sǔan sǎa-thaa-rá-ná","en":"I walked to the park."},
+{"id":"n77740d","sec":"notes","gr":19,"k":"p","g":"ph","th":"ลินดาไปวิ่งที่สวนสาธารณะกับเพื่อน","ro":"lin-daa pai wîng thîi sǔan sǎa-thaa-rá-ná kàp phûean","en":"Linda went running in the park with a friend."},
+{"id":"n69ee74","sec":"notes","gr":19,"k":"p","g":"ph","th":"หลังจากนั้นพวกเราไปกินข้าวเย็นด้วยกัน","ro":"lǎng-jàak-nán phûak rao pai kin khâao yen dûay-kan","en":"After that, we went to have dinner together."},
+{"id":"nac7445","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมไปตลาดนัดซื้อมะม่วงสีเขียว","ro":"phǒm pai tà-làat nát súe má-mûang sǐi khǐao","en":"I went to the market to buy green mangoes."},
+{"id":"nce0fd6","sec":"notes","gr":19,"k":"p","g":"ph","th":"คริสเป็นนักเรียนภาษาไทยที่เก่ง","ro":"khrít pen nák-rian phaa-sǎa thai thîi kèng","en":"Chris is a good Thai student."},
+{"id":"nf57036","sec":"notes","gr":19,"k":"p","g":"ph","th":"คุณมีแมวเยอะ","ro":"khun mii maew yóe","en":"You have a lot of cats."},
+{"id":"ndfba28","sec":"notes","gr":19,"k":"p","g":"ph","th":"คุณสวย","ro":"khun sǔay","en":"You're beautiful."},
+{"id":"n944439","sec":"notes","gr":19,"k":"p","g":"ph","th":"ทะเลสวยมาก","ro":"thá-lee sǔay mâak","en":"The sea is very beautiful."},
+{"id":"nb983d0","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมทำงานวันจันทร์ถึงวันศุกร์ และหยุดวันเสาร์อาทิตย์","ro":"phǒm tham-ngaan wan jan thǔeng wan sùk, láe yùt wan sǎo aa-thít","en":"I work Monday to Friday and have Saturday and Sunday off."},
+{"id":"nc9ac10","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมทำงานห้าวัน หลังจากนั้นผมมีวันหยุดสองวัน","ro":"phǒm tham-ngaan hâa wan, lǎng-jàak-nán phǒm mii wan yùt sǎwng wan","en":"I work five days, then I have two days off."},
+{"id":"n774016","sec":"notes","gr":19,"k":"p","g":"ph","th":"ฉันทำงานทั้งวัน","ro":"chǎn tham-ngaan tháng wan","en":"I work all day."},
+{"id":"ncfc4dd","sec":"notes","gr":19,"k":"p","g":"ph","th":"พรุ่งนี้เป็นวันหยุดของผม","ro":"phrûng-níi pen wan yùt khǎwng phǒm","en":"Tomorrow is my day off."},
+{"id":"na973e9","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมมองคุณ","ro":"phǒm mawng khun","en":"I'm looking at you."},
+{"id":"n94f8b1","sec":"notes","gr":19,"k":"p","g":"ph","th":"เขามองโทรศัพท์ของเขา","ro":"khǎo mawng thoo-rá-sàp khǎwng khǎo","en":"He's looking at his phone."},
+{"id":"n1fb4a9","sec":"notes","gr":19,"k":"p","g":"ph","th":"อย่ามองฉัน","ro":"yàa mawng chǎn","en":"Don't look at me."},
+{"id":"nd04ff0","sec":"notes","gr":19,"k":"p","g":"ph","th":"คุณมองอะไรอยู่","ro":"khun mawng à-rai yùu","en":"What are you looking at?"},
+{"id":"n2f778f","sec":"notes","gr":19,"k":"p","g":"ph","th":"ฉันเห็นแมว","ro":"chǎn hěn maew","en":"I see a cat."},
+{"id":"nd8cc19","sec":"notes","gr":19,"k":"p","g":"ph","th":"คุณเห็นอะไรไหม","ro":"khun hěn à-rai mǎi","en":"Can you see anything?"},
+{"id":"n7d67b9","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมมองไม่เห็นเขา","ro":"phǒm mawng mâi hěn khǎo","en":"I can't see him."},
+{"id":"n4f595f","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมเห็นเพื่อนที่ตลาด","ro":"phǒm hěn phûean thîi tà-làat","en":"I saw my friend at the market."},
+{"id":"n1d1c2e","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมดูหนัง","ro":"phǒm duu nǎng","en":"I watch a movie."},
+{"id":"ndbd89b","sec":"notes","gr":19,"k":"p","g":"ph","th":"เขาดูทีวี","ro":"khǎo duu thii-wii","en":"He watches TV."},
+{"id":"n4a8b15","sec":"notes","gr":19,"k":"p","g":"ph","th":"ดูรูปนี้","ro":"duu rûup níi","en":"Look at this picture."},
+{"id":"nfda23a","sec":"notes","gr":19,"k":"p","g":"ph","th":"พวกเราดูฟุตบอลด้วยกัน","ro":"phûak rao duu fút-bawn dûay-kan","en":"We watch football together."},
+{"id":"nfabe33","sec":"notes","gr":19,"k":"p","g":"ph","th":"ลูกค้ารับอะไรบ้างคะ","ro":"lûuk-kháa ráp à-rai bâang khá","en":"What would you like? (lit. “What will the customer have?”)"},
+{"id":"n9b1e92","sec":"notes","gr":19,"k":"p","g":"ph","th":"ฉันเอาผัดไทยกุ้งกับเบียร์ช้างค่ะ","ro":"chǎn ao phàt thai kûng kàp bia cháang khâ","en":"I'll have shrimp pad thai and a Chang beer."},
+{"id":"n38fe49","sec":"notes","gr":19,"k":"p","g":"ph","th":"ของผมเป็นข้าวผัดกุ้งกับเบียร์สิงห์ครับ","ro":"khǎwng phǒm pen khâao phàt kûng kàp bia sǐng khráp","en":"Mine is shrimp fried rice and a Singha beer."},
+{"id":"n2bc348","sec":"notes","gr":19,"k":"p","g":"ph","th":"ทั้งหมดเท่าไหร่ครับ","ro":"tháng-mòt thâo-rài khráp","en":"How much is it all together?"},
+{"id":"nebd447","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมตื่นนอนตอนเจ็ดโมงเช้า","ro":"phǒm tùen nawn tawn jèt moong cháao","en":"I wake up at 7 a.m."},
+{"id":"na5d84a","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมเก็บที่นอนให้เรียบร้อย","ro":"phǒm kèp thîi-nawn hâi rîap-ráwy","en":"I make the bed neatly."},
+{"id":"n925b7c","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมแปรงฟันและล้างหน้า","ro":"phǒm praeng fan láe láang nâa","en":"I brush my teeth and wash my face."},
+{"id":"n3d9d24","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมอาบน้ำ แล้วแต่งตัว","ro":"phǒm àap-nám, láew tàeng-tua","en":"I shower, then get dressed."},
+{"id":"nb1dbb3","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมทำข้าวเช้าในห้องครัว","ro":"phǒm tham khâao cháao nai hâwng khrua","en":"I make breakfast in the kitchen."},
+{"id":"nb88aa9","sec":"notes","gr":19,"k":"p","g":"ph","th":"ในขณะที่กินข้าว ผมดูข่าว","ro":"nai khà-nà thîi kin khâao, phǒm duu khàao","en":"While I eat, I watch the news."},
+{"id":"n539b98","sec":"notes","gr":19,"k":"p","g":"ph","th":"ระหว่างวัน ผมดื่มน้ำเยอะ","ro":"rá-wàang wan, phǒm dùem nám yóe","en":"During the day, I drink a lot of water."},
+{"id":"n05ce5b","sec":"notes","gr":19,"k":"p","g":"ph","th":"ทำงานเสร็จแล้ว ผมกลับบ้าน","ro":"tham-ngaan sèt láew, phǒm klàp bâan","en":"When I finish work, I go home."},
+{"id":"nf7b598","sec":"notes","gr":19,"k":"p","g":"ph","th":"ตอนเย็นผมนั่งเล่นในห้องนั่งเล่น","ro":"tawn yen phǒm nâng-lên nai hâwng nâng-lên","en":"In the evening, I relax in the living room."},
+{"id":"nf208af","sec":"notes","gr":19,"k":"p","g":"ph","th":"ก่อนนอน ผมล้างเท้า","ro":"kàwn nawn, phǒm láang tháao","en":"Before bed, I wash my feet."},
+{"id":"n381414","sec":"notes","gr":19,"k":"p","g":"ph","th":"คุณจะไปเมื่อไหร่","ro":"khun jà pai mûea-rài","en":"When will you go?"},
+{"id":"nf4fbd0","sec":"notes","gr":19,"k":"p","g":"ph","th":"คุณมีแมวกี่ตัว","ro":"khun mii maew kìi tua","en":"How many cats do you have?"},
+{"id":"n5a9a5c","sec":"notes","gr":19,"k":"p","g":"ph","th":"ตอนนี้กี่โมง","ro":"tawn-níi kìi moong","en":"What time is it now?"},
+{"id":"nbbdabd","sec":"notes","gr":19,"k":"p","g":"ph","th":"เวลาฝนตก ผมไม่ไปวิ่ง","ro":"wee-laa fǒn tòk, phǒm mâi pai wîng","en":"Whenever it rains, I don't go running."},
+{"id":"n8c8be1","sec":"notes","gr":19,"k":"p","g":"ph","th":"คุณเคยไปภูเก็ตไหม","ro":"khun khoei pai phuu-kèt mǎi","en":"Have you ever been to Phuket?"},
+{"id":"n342667","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมเคยไปกรุงเทพสามครั้ง","ro":"phǒm khoei pai krung-thêep sǎam khráng","en":"I've been to Bangkok three times."},
+{"id":"n5d50f8","sec":"notes","gr":19,"k":"p","g":"ph","th":"ขอเบียร์ช้างสองขวดครับ","ro":"khǎw bia cháang sǎwng khùat khráp","en":"Two bottles of Chang, please."},
+{"id":"n1887b7","sec":"notes","gr":19,"k":"p","g":"ph","th":"ไม่ใส่น้ำแข็ง","ro":"mâi sài nám khǎeng","en":"No ice."},
+{"id":"n824882","sec":"notes","gr":19,"k":"p","g":"ph","th":"เช่าเตียงผ้าใบเท่าไหร่ครับ","ro":"châo tiang phâa-bai thâo-rài khráp","en":"How much to rent a beach lounger?"},
+{"id":"ncc0462","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมใส่เสื้อยืดสีน้ำเงิน","ro":"phǒm sài sûea yûeat sǐi nám-ngoen","en":"I'm wearing a dark blue T-shirt."},
+{"id":"nc46e09","sec":"notes","gr":19,"k":"p","g":"ph","th":"แมวอยู่ใต้โต๊ะ","ro":"maew yùu tâi tó","en":"The cat is under the table."},
+{"id":"nf85305","sec":"notes","gr":19,"k":"p","g":"ph","th":"บ้านใหญ่มาก","ro":"bâan yài mâak","en":"The house is very big."},
+{"id":"ne56d71","sec":"notes","gr":19,"k":"p","g":"ph","th":"เขาออกไปโดยที่ไม่บอกใคร","ro":"khǎo àwk pai dooi thîi mâi bàwk khrai","en":"He left without telling anyone."}
+];
+// Explanations live in explanations.json, one record per card: id, p = parts [Thai, romanization, meaning], n = note, e = example [Thai, romanization, English]
+let EX = {};
+// roman.json: for each section, the romanization of every Thai word or phrase used inside a note, in that section's spelling
+let RO = {};
+const byId = Object.fromEntries(BANK.map(c => [c.id, c]));
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+// the same Thai in another section (spelled its own way there)
+const byTh = {}; BANK.forEach(c => (byTh[c.th] = byTh[c.th] || []).push(c));
+const placeOf = c => c.sec === 'int1' ? `INT1 chapter ${c.gr}` : `${SEC[c.sec].short} (${SEC[c.sec].groups[c.gr]})`;
+function alsoIn(c){ const o = (byTh[c.th] || []).find(d => d.sec !== c.sec); return o ? `Also in ${placeOf(o)}` + (o.ro !== c.ro ? `, spelled ${o.ro}` : '') : ''; }
+
+/* ---------- saved settings and progress (this browser only; the key is the old INT1 one so INT1 progress carries over) ---------- */
+const KEY = 'int1-thai-quiz:v1';
+const DIRS = {t2e:'Thai → English', e2t:'English → Thai', mix:'both ways', pic:'pictures', listen:'listening'};
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+function persist(){ try { localStorage.setItem(KEY, JSON.stringify({settings: state.settings, stats: state.stats})); } catch(e){} }
+const saved = load();
+const state = {
+  view: 'play',
+  mode: 'pick',                    // pick = the start screen where topics are chosen, play = a round
+  settings: {v: 3, gr: Object.fromEntries(SECTIONS.map(S => [S.id, ALLGR(S.id)])), kinds:['w','p'], dir:'mix', show:'both', len:'20'},   // gr: chapters/topics switched on in each section; an empty list leaves the section out
+  stats: (saved.stats && typeof saved.stats === 'object') ? saved.stats : {},
+  round: null, filter: 'all', secFilter: 'all', query: ''
+};
+function applySettings(s){
+  if (!s) return;
+  const gr = Object.assign({}, s.gr || {});
+  if (s.ch && !gr.int1) gr.int1 = s.ch;                                                        // settings saved by the old INT1 page
+  const onlySrc = !s.v && Array.isArray(s.src) && s.src.some(id => SEC[id]) ? s.src : null;   // the first combined version switched sections on and off separately
+  for (const S of SECTIONS){
+    if (onlySrc && !onlySrc.includes(S.id)){ state.settings.gr[S.id] = []; continue; }
+    if (!Array.isArray(gr[S.id])) continue;
+    const g = [...new Set(gr[S.id].map(Number).filter(n => n >= 1 && n <= S.n))].sort((a, b) => a - b);
+    if (g.length || s.v) state.settings.gr[S.id] = g;
+  }
+  const kinds = (s.kinds || []).filter(k => k === 'w' || k === 'p');
+  if (kinds.length) state.settings.kinds = [...new Set(kinds)];
+  if (s.dir in DIRS) state.settings.dir = s.dir;
+  if (['both','thai','roman'].includes(s.show)) state.settings.show = s.show;
+  if (['10','20','40'].includes(String(s.len))) state.settings.len = String(s.len);
+}
+applySettings(saved.settings);
+
+/* ---------- speech (only if this device has a Thai voice) ---------- */
+let thVoice = null;
+function loadVoices(){
+  try {
+    thVoice = speechSynthesis.getVoices().find(v => /^th([-_]|$)/i.test(v.lang)) || null;
+    document.documentElement.classList.toggle('has-voice', !!thVoice);
+    const n = $('#voice-note'); if (n) n.textContent = thVoice ? '' : 'No Thai voice was found on this device, so the Hear it buttons are hidden and Listen cards show the Thai instead.';
+    const q = state.round && state.round.cur; if (state.mode === 'play' && q && q.dir === 'lis' && !q.picked) renderCard();
+  } catch(e){}
+}
+if ('speechSynthesis' in window){ loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch(e){} }
+else { const n = $('#voice-note'); if (n) n.textContent = 'This browser cannot read Thai aloud, so the Hear it buttons are hidden and Listen cards show the Thai instead.'; }
+function say(text){
+  try { const u = new SpeechSynthesisUtterance(text); u.lang = 'th-TH'; if (thVoice) u.voice = thVoice; u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e){}
+}
+
+/* ---------- round logic ---------- */
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function selection(){ const s = state.settings; return BANK.filter(c => s.gr[c.sec].includes(c.gr) && s.kinds.includes(c.k)); }
+function pool(){ const p = selection(); return state.settings.dir === 'pic' ? p.filter(c => c.img) : p; }
+/* spaced repetition, Anki style. Each card's stats hold iv = interval in days, ef = ease, due = day number it is next due,
+   l = 1 while it is being learned or relearned. A new day starts at 4 am local time. */
+function today(){ const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4 - 4 * 36e5) / 864e5); }
+function dueOf(id){ const s = state.stats[id]; return !s ? null : s.due != null ? s.due : s.r + s.w ? today() : null; }   // null = new; cards answered before ratings existed are due now
+function plan(id){                 // days until the card returns for each rating; 0 = again in this round
+  const s = state.stats[id] || {}, ef = s.ef || 2.5, iv = s.iv != null ? s.iv : [0, 1, 2, 4][Math.min(3, s.s || 0)];
+  if (!iv || s.l) return {again: 0, hard: 0, good: 1, easy: s.l && iv ? 2 : 4};
+  const early = (s.due != null ? s.due : today()) - today(), cap = n => Math.min(365, Math.round(n));
+  if (early > 0){ const x = Math.max(0, iv - early), good = Math.max(iv, cap(x * ef)); return {again: 0, hard: iv, good, easy: Math.max(good, cap(x * ef * 1.3))}; }   // practised ahead of time: the interval grows only for days really waited
+  const hard = Math.max(iv, cap(iv * 1.2)), good = Math.max(hard + 1, cap(iv * ef));
+  return {again: 0, hard, good, easy: Math.max(good + 1, cap(iv * ef * 1.3))};
+}
+const span = n => n === 1 ? '1 day' : n < 30 ? n + ' days' : n < 365 ? (n / 30.4).toFixed(1).replace('.0', '') + ' mo' : '1 year';
+function dueText(id){ const d = dueOf(id); if (d === null) return 'New'; const n = d - today(); return n <= 0 ? 'Due now' : 'Due in ' + span(n); }
+function tally(cards){ const t = today(), o = {due: 0, fresh: 0, later: 0}; for (const c of cards){ const d = dueOf(c.id); o[d === null ? 'fresh' : d <= t ? 'due' : 'later']++; } return o; }
+function draw(ids, n){             // due cards first, then new ones, then the ones due soonest
+  const t = today(), key = id => { const d = dueOf(id); return d === null ? 0.5 : d <= t ? 0 : d - t; };
+  return shuffle(shuffle(ids.slice()).sort((a, b) => key(a) - key(b)).slice(0, n));
+}
+function newRound(ids){
+  const list = ids ? shuffle(ids.slice()) : draw(pool().map(c => c.id), +state.settings.len);
+  state.round = {v: 2, again: {}, undo: null, total: list.length, queue: list, first: {}, learned: [], streak: 0, best: 0, cur: null};
+  nextCard();
+}
+function clash(a, b){ return a.th === b.th || a.en === b.en || (a.img && a.img === b.img) || (a.q && b.q && a.q.split(',').some(t => b.q.split(',').includes(t))); }
+function makeOptions(c, dir){
+  if (dir === 'cz'){                                               // the right classifier plus three other classifier cards from the same topic
+    const others = BANK.filter(d => d.sec === c.sec && d.gr === c.gr && d.k === 'w' && d.id !== c.cl && !(c.no || []).includes(d.id));
+    return shuffle([c.cl, ...shuffle(others).slice(0, 3).map(d => d.id)]);
+  }
+  const out = [];
+  const take = arr => { for (const d of shuffle(arr.slice())){ if (out.length >= 3) break; if (clash(d, c) || out.some(id => clash(byId[id], d))) continue; out.push(d.id); } };
+  const pics = dir === 'p2t' || dir === 't2p';
+  const same = BANK.filter(d => d.id !== c.id && (pics ? d.img : d.sec === c.sec && d.k === c.k));   // wrong answers come from the same section
+  if (c.k === 'w' || pics){ take(same.filter(d => d.g === c.g && d.gr === c.gr)); take(same.filter(d => d.g === c.g)); take(same.filter(d => d.gr === c.gr)); }
+  else { if (c.cz) take(same.filter(d => d.cz)); take(same.filter(d => d.gr === c.gr && Math.abs(d.th.length - c.th.length) <= 10)); take(same.filter(d => d.gr === c.gr)); }
+  take(same);
+  return shuffle([c.id, ...out]);
+}
+function pickDir(c){
+  const d = state.settings.dir;
+  if (d === 'listen') return 'lis';
+  if (d === 'pic') return Math.random() < 0.5 ? 'p2t' : 't2p';
+  if (c.cz) return 'cz';                                           // drill cards always ask for the classifier
+  if (d === 'mix') return Math.random() < 0.5 ? 't2e' : 'e2t';
+  return d;
+}
+function nextCard(){
+  const r = state.round;
+  if (!r.queue.length){ r.cur = null; render(); return; }
+  const c = byId[r.queue[0]];
+  const dir = pickDir(c);
+  r.cur = {id: c.id, dir, options: makeOptions(c, dir), picked: null, ok: null};
+  if (dir === 'cz') r.cur.ans = c.cl;                              // the option that counts as right, when it is not the card itself
+  render();
+  if (dir === 'lis' && thVoice) say(c.th);
+}
+function pick(id){
+  const r = state.round, q = r && r.cur;
+  if (!q || q.picked || !q.options.includes(id)) return;
+  q.picked = id; q.ok = id === (q.ans || q.id);
+  if (!(q.id in r.first)) r.first[q.id] = q.ok;
+  render();
+  const n = $('.rate .sug'); if (n) n.focus({preventScroll: true});
+  const m = $('.fb-main'), bar = $('.rate');                       // bring the answer above the rating bar
+  if (m && bar){ const over = m.getBoundingClientRect().bottom + 12 - (innerHeight - bar.offsetHeight); if (over > 0) window.scrollBy(0, over); }
+}
+// The rating, not the answer, decides when a card returns.
+function rate(g){
+  const r = state.round, q = r && r.cur;
+  if (!q || !q.picked) return;
+  const id = q.id, days = plan(id)[g]; if (days === undefined) return;
+  const old = state.stats[id];
+  r.undo = null; r.undo = {id, stat: old ? {...old} : null, round: JSON.stringify(r)};
+  const s = state.stats[id] = Object.assign({r: 0, w: 0, s: 0}, old), had = s.iv != null ? s.iv : [0, 1, 2, 4][Math.min(3, s.s)];
+  if (q.ok){ s.r++; r.streak++; r.best = Math.max(r.best, r.streak); } else { s.w++; r.streak = 0; }
+  if (!s.ef) s.ef = 2.5;
+  if (had && !s.l) s.ef = Math.max(1.3, +(s.ef + {again: -.2, hard: -.15, good: 0, easy: .15}[g]).toFixed(2));
+  if (g === 'again') s.s = 0; else if (g !== 'hard') s.s = Math.min(3, s.s + 1);
+  if (r.queue[0] === id) r.queue.shift();
+  if (days){ s.iv = days; s.l = 0; s.due = today() + days; r.learned.push(id); }
+  else {
+    s.iv = had ? 1 : 0; s.l = 1; s.due = today();
+    if (g === 'again'){ r.again[id] = 1; r.queue.splice(Math.min(3, r.queue.length), 0, id); } else r.queue.push(id);
+  }
+  persist(); nextCard(); showCard();
+}
+function undo(){
+  const u = state.round && state.round.undo; if (!u) return;
+  if (u.stat) state.stats[u.id] = u.stat; else delete state.stats[u.id];
+  state.round = JSON.parse(u.round); persist(); render(); showCard();
+}
+function showCard(){ const c = $('#card'); c.focus({preventScroll: true}); if (c.getBoundingClientRect().top < 0) $('#round').scrollIntoView(); }
+
+/* ---------- drawing ---------- */
+function word(c, mode){            // mode: both | thai | roman
+  const th = `<span class="th" lang="th">${esc(c.th)}</span>`, ro = `<span class="ro${mode === 'roman' ? ' solo' : ''}">${esc(c.ro)}</span>`;
+  return mode === 'thai' ? th : mode === 'roman' ? ro : th + ro;
+}
+const GAP = '<span class="gap" role="img" aria-label="blank"></span>';
+function clozeWord(c, mode){       // the counting phrase with its classifier left out
+  const th = `<span class="th" lang="th">${esc(c.cz[0])}${GAP}</span>`, ro = `<span class="ro${mode === 'roman' ? ' solo' : ''}">${esc(c.cz[1])} ${GAP}</span>`;
+  return mode === 'thai' ? th : mode === 'roman' ? ro : th + ro;
+}
+const img = (c, alt) => `<img src="img/${c.img}.webp" alt="${esc(alt)}">`;
+// Thai inside running text: set in the Thai face and followed by its romanization, unless the text already spells it out next
+function thaiSpans(s, sec){
+  const R = RO[sec] || {}, t = esc(s);
+  return t.replace(/[\u0E00-\u0E7F](?:[\u0E00-\u0E7F\s]*[\u0E00-\u0E7F])?/g, (m, at) => {
+    const ro = R[m], there = ro && t.slice(at + m.length).replace(/^[\s(]+/, '').startsWith(ro);
+    return `<span class="thi" lang="th">${m}</span>` + (ro && !there ? ` <span class="tro">${ro}</span>` : '');
+  });
+}
+function explain(c){
+  const e = EX[c.id]; if (!e) return '';
+  let h = '<div class="ex">';
+  if (e.p && e.p.length) h += `<p class="ex-h">${c.k === 'p' ? 'Word by word' : 'Parts of the word'}</p><div class="gl">` +
+    e.p.map(([th, ro, g]) => `<span class="g"><span class="th" lang="th">${esc(th)}</span><span class="ro">${esc(ro)}</span><span class="gm">${thaiSpans(g, c.sec)}</span></span>`).join('') + '</div>';
+  if (e.n) h += `<p class="ex-n">${thaiSpans(e.n, c.sec)}</p>`;
+  if (e.e) h += `<p class="ex-h">Example</p><p class="ex-e"><span class="th" lang="th">${esc(e.e[0])}</span><span class="ro">${esc(e.e[1])}</span><span class="en">${esc(e.e[2])}</span><button class="say" data-say="${esc(e.e[0])}">Hear it</button></p>`;
+  return h + '</div>';
+}
+function explainText(c){
+  const e = EX[c.id] || {};
+  return [e.p && e.p.length ? e.p.map(([th, ro, g]) => `${th} ${ro} = ${g}`).join('; ') : '', e.n || '', e.e ? `Example: ${e.e[0]} (${e.e[1]}) ${e.e[2]}` : ''].filter(Boolean).join(' | ');
+}
+function count(f){ return BANK.filter(f).length; }
+function buildControls(){
+  $('#groups').innerHTML = SECTIONS.map(S => `<div class="secbox" id="grp-${S.id}" role="group" aria-label="${esc(S.name)}: ${S.grpWord.toLowerCase()}s to practise">
+    <div class="secbox-h"><h3>${esc(S.name)}</h3><span class="secbox-n" id="grpn-${S.id}"></span>
+      <span class="acts"><button class="mini" data-grall="${S.id}:1" aria-label="All of ${esc(S.name)}">All</button><button class="mini" data-grall="${S.id}:0" aria-label="None of ${esc(S.name)}">None</button></span></div>
+    <div class="chips">${S.chips.slice(1).map((name, i) => `<button class="chip" data-gr="${S.id}:${i + 1}">${S.grpWord === 'Chapter' ? `<b>${i + 1}</b> ` : ''}${esc(name)} <small>${count(c => c.sec === S.id && c.gr === i + 1)}</small></button>`).join('')}</div>
+  </div>`).join('');
+  $('#f-sec').innerHTML = `<button class="chip" data-secf="all">All sections</button>` + SECTIONS.map(S => `<button class="chip" data-secf="${S.id}">${esc(S.short)}</button>`).join('');
+}
+function secSummary(S){
+  const g = state.settings.gr[S.id];
+  if (S.grpWord === 'Chapter') return g.length === S.n ? `${S.short} all chapters` : `${S.short} ch ${g.join(', ')}`;
+  return g.length === S.n ? `${S.short}, all topics` : g.length <= 2 ? `${S.short}: ${g.map(n => S.groups[n]).join(', ')}` : `${S.short}, ${g.length} topics`;
+}
+function renderControls(){
+  const s = state.settings;
+  document.querySelectorAll('[data-gr]').forEach(b => { const [id, n] = b.dataset.gr.split(':'); b.setAttribute('aria-pressed', s.gr[id].includes(+n)); });
+  for (const S of SECTIONS){
+    const g = s.gr[S.id], n = count(c => c.sec === S.id && g.includes(c.gr)), w = S.grpWord.toLowerCase();
+    $('#grpn-' + S.id).textContent = g.length ? `${g.length} of ${S.n} ${w}s · ${n} cards` : `no ${w}s selected`;
+    $('#grp-' + S.id).classList.toggle('off', !g.length);
+  }
+  document.querySelectorAll('[data-kind]').forEach(b => b.setAttribute('aria-pressed', s.kinds.includes(b.dataset.kind)));
+  document.querySelectorAll('[data-dir]').forEach(b => b.setAttribute('aria-pressed', b.dataset.dir === s.dir));
+  document.querySelectorAll('[data-show]').forEach(b => b.setAttribute('aria-pressed', b.dataset.show === s.show));
+  document.querySelectorAll('[data-len]').forEach(b => b.setAttribute('aria-pressed', b.dataset.len === s.len));
+  const on = SECTIONS.filter(S => s.gr[S.id].length);
+  $('#setup-now').textContent = [on.length ? on.map(secSummary).join(' + ') : 'Nothing selected',
+    s.kinds.length === 2 ? 'words and phrases' : s.kinds[0] === 'w' ? 'words only' : 'phrases only',
+    DIRS[s.dir], {both:'Thai + romanization', thai:'Thai only', roman:'romanization only'}[s.show], s.len + ' cards'].join(' · ');
+  // the bar under the start screen: how many cards the choice gives, and the way into a round
+  const sel = selection(), p = pool(), live = !!(state.round && state.round.cur);
+  let msg, sub;
+  if (!on.length){ msg = 'Nothing selected yet'; sub = 'Tap at least one chapter or topic.'; }
+  else if (!sel.length){ msg = 'No cards match'; sub = `These topics have no ${s.kinds[0] === 'w' ? 'single words' : 'phrases'}. Turn on ${s.kinds[0] === 'w' ? 'Phrases' : 'Words'} or add a topic.`; }
+  else if (!p.length){ msg = 'No picture cards here'; sub = 'Only INT1 words have pictures. Add an INT1 chapter or pick another style.'; }
+  else { msg = `${p.length} ${s.dir === 'pic' ? 'picture ' : ''}${p.length === 1 ? 'card' : 'cards'} selected`; const t = tally(p); sub = t.due + t.fresh ? `${t.due} due · ${t.fresh} new · ${t.later} scheduled for later` : 'All caught up. You can still practise ahead.'; }
+  $('#pick-count').innerHTML = `${esc(msg)}<small>${esc(sub)}</small>`;
+  $('#go').disabled = !p.length;
+  $('#go').textContent = live ? 'Start new round' : 'Start round';
+  $('#resume').hidden = !live;
+}
+function renderStatus(){
+  const r = state.round; const firsts = Object.values(r.first);
+  $('#status').innerHTML = `<span>Done <b>${r.learned.length}</b> of <b>${r.total}</b></span><span>First try <b>${firsts.filter(Boolean).length}</b>/<b>${firsts.length}</b></span><span>Streak <b>${r.streak}</b></span>${r.undo ? '<button class="undo" data-act="undo">Undo rating</button>' : ''}`;
+  $('#bar').style.width = (100 * r.learned.length / Math.max(1, r.total)) + '%';
+}
+const whereTag = c => `<span class="where">${c.sec === 'int1' ? `INT1 · Chapter ${c.gr}` : `${esc(SEC[c.sec].short)} · ${esc(SEC[c.sec].groups[c.gr])}`}</span>`;
+function renderCard(){
+  const r = state.round, q = r.cur, show = state.settings.show;
+  if (!q){ renderDone(); return; }
+  const c = byId[q.id], answered = !!q.picked, phrase = c.k === 'p', where = whereTag(c), ans = q.ans || q.id;
+  let h = '';
+  if (q.dir === 't2e'){
+    h += `<p class="ask">${phrase ? 'What does this phrase mean?' : 'What does this mean?'} ${where}</p>`;
+    h += `<div class="word-big${phrase ? ' phrase' : ''}">${word(c, answered ? 'both' : show)}</div>`;
+    h += `<div class="under"><button class="say" data-say="${esc(c.th)}">Hear it</button></div>`;
+  } else if (q.dir === 'e2t'){
+    h += `<p class="ask">${phrase ? 'How do you say this in Thai?' : 'What is this in Thai?'} ${where}</p>`;
+    if (c.img) h += `<div class="pic">${img(c, '')}</div>`;
+    h += `<div class="en-big">${esc(c.en)}</div><div class="under"></div>`;
+  } else if (q.dir === 'cz'){
+    h += `<p class="ask">Which classifier fills the gap? ${where}</p>`;
+    h += `<div class="word-big phrase">${answered ? word(c, 'both') : clozeWord(c, show)}</div><div class="en-big sm">${esc(c.en)}</div><div class="under"></div>`;
+  } else if (q.dir === 'p2t'){
+    h += `<p class="ask">What is this in Thai? ${where}</p><div class="pic big">${img(c, answered ? c.en : 'Picture to name in Thai')}</div>`;
+    h += answered ? `<div class="en-big">${esc(c.en)}</div>` : '';
+  } else if (q.dir === 't2p'){
+    h += `<p class="ask">Which picture is this? ${where}</p>`;
+    h += `<div class="word-big">${word(c, answered ? 'both' : show)}</div><div class="under"><button class="say" data-say="${esc(c.th)}">Hear it</button></div>`;
+  } else {                                                        // listen
+    h += `<p class="ask">${phrase ? 'What did you hear?' : 'What does the word you heard mean?'} ${where}</p>`;
+    if (answered) h += `<div class="word-big${phrase ? ' phrase' : ''}">${word(c, 'both')}</div>`;
+    else if (thVoice) h += `<div class="listen-big"><button class="play" data-say="${esc(c.th)}"><span aria-hidden="true">▶</span> Play it again</button></div>`;
+    else h += `<div class="word-big${phrase ? ' phrase' : ''}">${word(c, show)}</div><p class="fb-meta" style="text-align:center">No Thai voice on this device, so here is the Thai to read instead.</p>`;
+  }
+  const engOpts = q.dir === 't2e' || q.dir === 'lis';
+  if (q.dir === 't2p'){
+    h += `<div class="opts pics">` + q.options.map((id, i) => {
+      const o = byId[id]; let cls = 'popt';
+      if (answered) cls += id === ans ? ' right' : id === q.picked ? ' wrong' : ' dim';
+      return `<button class="${cls}" data-pick="${id}" ${answered ? 'disabled' : ''} aria-label="${answered ? esc(o.en) : 'Picture ' + (i + 1)}"><span class="im">${img(o, '')}</span>${answered ? `<span class="sub"><span class="th" lang="th">${esc(o.th)}</span> ${esc(o.en)}</span>` : `<kbd>${i + 1}</kbd>`}</button>`;
+    }).join('') + `</div>`;
+  } else {
+    const long = (phrase && q.dir !== 'cz') || q.options.some(id => (engOpts ? byId[id].en.length > 26 : byId[id].ro.length > 20));
+    h += `<div class="opts${long ? ' long' : ''}">` + q.options.map((id, i) => {
+      const o = byId[id]; let cls = 'opt tag';
+      if (answered) cls += id === ans ? ' right' : id === q.picked ? ' wrong' : ' dim';
+      let body;
+      if (engOpts) body = `<span class="en">${esc(o.en)}</span>` + (answered ? `<span class="sub"><span class="th" lang="th">${esc(o.th)}</span> ${esc(o.ro)}</span>` : '');
+      else body = word(o, answered ? 'both' : show) + (answered ? `<span class="sub">${esc(o.en)}</span>` : '');
+      return `<button class="${cls}" data-pick="${id}" ${answered ? 'disabled' : ''}>${body}${answered ? '' : `<kbd>${i + 1}</kbd>`}</button>`;
+    }).join('') + `</div>`;
+  }
+  if (answered){
+    const p = byId[q.picked];
+    const meta = [c.sec === 'int1' ? `INT1 chapter ${c.gr}, slide ${c.s}` : `${SEC[c.sec].name} · ${SEC[c.sec].groups[c.gr]}`,
+      c.x ? 'Thai added here, not printed on the slides' : '', c.n || '', alsoIn(c)].filter(Boolean).join(' · ');
+    h += `<div class="fb ${q.ok ? 'ok' : 'no'}" role="status">
+      <p class="fb-head">${q.ok ? 'Correct' : 'Not this one'}</p>
+      <div class="fb-main">${c.img ? img(c, '') : ''}<p class="fb-word">${word(c, 'both')}<span class="en">${esc(c.en)}</span></p></div>
+      ${q.ok ? '' : `<p class="fb-meta">You picked ${esc(p.th)} ${esc(p.ro)} (${esc(p.en)}).</p>`}
+      ${explain(c)}
+      <p class="fb-meta">${thaiSpans(meta, c.sec)}</p>
+      <div class="fb-actions"><button class="say" data-say="${esc(c.th)}">Hear it</button></div>
+    </div>`;
+    const pl = plan(q.id), sug = q.ok ? 'good' : 'again';
+    h += `<div class="rate" role="group" aria-label="Rate this card"><p>How well did you know it?</p><div class="rate-b">` + ['again','hard','good','easy'].map((g, i) =>
+      `<button class="r${i + 1}${g === sug ? ' sug' : ''}" data-rate="${g}">${g[0].toUpperCase() + g.slice(1)}<small>${pl[g] ? span(pl[g]) : g === 'again' ? 'soon' : 'this round'}</small></button>`).join('') + `</div></div>`;
+  }
+  $('#card').innerHTML = h;
+}
+function mastered(list){ return list.filter(c => (state.stats[c.id] || {}).s >= 3).length; }
+function renderDone(){
+  const r = state.round;
+  const wrong = Object.keys(r.first).filter(id => !r.first[id]).length, missed = Object.keys(r.first).filter(id => !r.first[id] || (r.again || {})[id]);
+  const p = pool(), t = tally(p), tom = p.filter(c => dueOf(c.id) === today() + 1).length;
+  let h = `<div class="done">
+    <h2>${!r.total ? 'No cards match these settings' : wrong ? 'Round finished' : 'Every card right first time'}</h2>
+    <div class="score"><div><b>${r.total - wrong}/${r.total}</b><span>right on the first try</span></div><div><b>${r.best}</b><span>longest streak</span></div><div><b>${mastered(p)}/${p.length}</b><span>of this selection mastered</span></div></div>`;
+  if (missed.length){
+    h += `<p>Missed, or rated Again:</p><ul class="missed">` + missed.map(id => { const c = byId[id];
+      return `<li><span class="th" lang="th">${esc(c.th)}</span><small>${esc(c.ro)} · ${esc(c.en)}</small></li>`; }).join('') + `</ul>`;
+  }
+  h += `<div class="actions">${missed.length ? `<button class="primary" data-act="missed">Practise those ${missed.length}</button>` : ''}${p.length ? `<button class="${missed.length ? 'ghost' : 'primary'}" data-act="again">Next round</button>` : ''}<button class="ghost" data-act="pick">Choose topics</button></div>
+    <p class="fb-meta">In this selection: ${t.due} still due today, ${tom} due tomorrow, ${t.fresh} new. A round takes due cards first, then new ones.</p></div>`;
+  $('#card').innerHTML = h;
+  state.lastMissed = missed;
+}
+const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function renderWords(){
+  const q = fold(state.query.trim()), f = state.filter, sf = state.secFilter;
+  let h = '', shown = 0;
+  for (const S of SECTIONS){
+    if (sf !== 'all' && sf !== S.id) continue;
+    let sh = '', secShown = 0;
+    for (let g = 1; g <= S.n; g++){
+      const all = BANK.filter(c => c.sec === S.id && c.gr === g);
+      const cs = all.filter(c => (f === 'all' || c.k === f) && (!q || fold(c.ro).includes(q) || fold(c.en).includes(q) || c.th.includes(state.query.trim())));
+      if (!cs.length) continue;
+      secShown += cs.length;
+      sh += `<h3 class="deck-h">${S.grpWord === 'Chapter' ? `Chapter ${g} · ` : ''}${esc(S.groups[g])} <small>${cs.length} ${cs.length === 1 ? 'card' : 'cards'}, ${mastered(all)} of ${all.length} mastered</small></h3><div class="rows">`;
+      for (const c of cs){
+        const st = state.stats[c.id] || {s:0}, also = alsoIn(c);
+        sh += `<div class="row">${c.img ? img(c, c.en) : `<span class="noimg">${c.cz ? 'drill' : c.k === 'p' ? 'phrase' : 'word'}</span>`}
+          <div class="mid"><span class="th" lang="th">${esc(c.th)}</span><span class="ro">${esc(c.ro)}</span></div>
+          <div class="encol"><span class="en">${esc(c.en)}</span> ${c.x ? '<span class="badge">added</span>' : ''}${c.s ? `<span class="meta">Slide ${c.s}</span>` : ''}${also ? `<span class="meta">${esc(also)}</span>` : ''}</div>
+          <div class="side"><span class="pips" aria-label="${st.s} of 3 rated Good or Easy in a row">${[0,1,2].map(i => `<i class="${i < st.s ? 'on' : ''}"></i>`).join('')}</span><span class="due">${dueText(c.id)}</span><button class="say" data-say="${esc(c.th)}">Hear it</button></div>
+          ${c.n ? `<p class="note">${thaiSpans(c.n, c.sec)}</p>` : ''}<details class="exd" data-ex="${c.id}"><summary>Explain</summary></details></div>`;
+      }
+      sh += `</div>`;
+    }
+    if (!secShown) continue;
+    const secAll = BANK.filter(c => c.sec === S.id);
+    h += `<h2 class="sec-h">${esc(S.name)} <small>${esc(S.note)} · ${secAll.length} cards, ${mastered(secAll)} mastered</small></h2>` + sh;
+    shown += secShown;
+  }
+  $('#wordlist').innerHTML = h || '<p class="lead">Nothing matches that search.</p>';
+  $('#count').textContent = shown + (shown === 1 ? ' card' : ' cards') + (shown < BANK.length ? ' shown of ' + BANK.length : '') + ' · ' + mastered(BANK) + ' mastered';
+  document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === f));
+  document.querySelectorAll('[data-secf]').forEach(b => b.setAttribute('aria-pressed', b.dataset.secf === sf));
+}
+function renderView(){
+  const words = state.view === 'words';
+  $('#view-play').hidden = words; $('#view-words').hidden = !words;
+  $('#tab-play').setAttribute('aria-selected', !words); $('#tab-words').setAttribute('aria-selected', words);
+  if (words) renderWords();
+}
+function render(){
+  renderControls();
+  const picking = state.mode === 'pick' || !state.round;
+  $('#pick').hidden = !picking; $('#round').hidden = picking;
+  if (!picking){ renderStatus(); renderCard(); }
+}
+function toTop(){ try { window.scrollTo(0, 0); } catch(_){} }
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const s = state.settings;
+  if (b.dataset.view){ state.view = b.dataset.view; try { history.replaceState(null, '', '#' + state.view); } catch(_){} renderView(); return; }
+  if (b.dataset.say){ say(b.dataset.say); return; }
+  if (b.dataset.rate){ rate(b.dataset.rate); return; }
+  if (b.dataset.pick){ pick(b.dataset.pick); return; }
+  if (b.dataset.filter){ state.filter = b.dataset.filter; renderWords(); return; }
+  if (b.dataset.secf){ state.secFilter = b.dataset.secf; renderWords(); return; }
+  // the start screen: every choice is saved straight away, and a round only begins on Start
+  if (b.dataset.pickall){ for (const S of SECTIONS) s.gr[S.id] = b.dataset.pickall === '1' ? ALLGR(S.id) : []; persist(); renderControls(); return; }
+  if (b.dataset.grall){ const [id, all] = b.dataset.grall.split(':'); s.gr[id] = all === '1' ? ALLGR(id) : []; persist(); renderControls(); return; }
+  if (b.dataset.gr){
+    const [id, n0] = b.dataset.gr.split(':'), n = +n0, g = s.gr[id];
+    s.gr[id] = g.includes(n) ? g.filter(x => x !== n) : [...g, n].sort((a, b) => a - b);
+    persist(); renderControls(); return;
+  }
+  if (b.dataset.kind){
+    const k = b.dataset.kind;
+    if (s.kinds.includes(k)){ if (s.kinds.length === 1) return; s.kinds = s.kinds.filter(x => x !== k); } else s.kinds = [...s.kinds, k];
+    persist(); renderControls(); return;
+  }
+  if (b.dataset.dir){ s.dir = b.dataset.dir; persist(); renderControls(); return; }
+  if (b.dataset.show){ s.show = b.dataset.show; persist(); renderControls(); return; }
+  if (b.dataset.len){ s.len = b.dataset.len; persist(); renderControls(); return; }
+  const act = b.dataset.act;
+  if (act === 'start'){ if (!pool().length) return; state.mode = 'play'; newRound(); toTop(); $('#card').focus({preventScroll:true}); }
+  else if (act === 'resume'){ if (!state.round) return; state.mode = 'play'; render(); toTop(); $('#card').focus({preventScroll:true}); }
+  else if (act === 'pick'){ state.mode = 'pick'; render(); toTop(); $('#pick-h').focus({preventScroll:true}); }
+  else if (act === 'undo') undo();
+  else if (act === 'again'){ newRound(); }
+  else if (act === 'missed'){ newRound(state.lastMissed); }
+  else if (b.id === 'reset'){
+    if (b.dataset.armed){ state.stats = {}; persist(); delete b.dataset.armed; b.textContent = 'Progress cleared'; renderWords(); }
+    else { b.dataset.armed = '1'; b.textContent = 'Tap again to clear dots and due dates'; }
+  }
+});
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!d.matches || !d.matches('details[data-ex]') || !d.open || d.dataset.filled) return;
+  d.insertAdjacentHTML('beforeend', explain(byId[d.dataset.ex])); d.dataset.filled = '1';
+}, true);
+document.addEventListener('input', e => { if (e.target.id === 'q'){ state.query = e.target.value; renderWords(); } });
+document.addEventListener('keydown', e => {
+  if (state.view !== 'play' || state.mode !== 'play' || e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.target.tagName === 'INPUT') return;
+  const q = state.round && state.round.cur; if (!q) return;
+  const n = '1234'.indexOf(e.key);
+  if (q.picked){ if (n >= 0){ e.preventDefault(); rate(['again','hard','good','easy'][n]); } return; }
+  if (n >= 0 && q.options[n]){ e.preventDefault(); pick(q.options[n]); }
+});
+addEventListener('hashchange', () => { state.view = location.hash === '#words' ? 'words' : 'play'; renderView(); });
+addEventListener('claude:export', e => { try { e.detail.setRows('#wordlist', BANK.map(c => ({Section: SEC[c.sec].name, 'Chapter or topic': c.sec === 'int1' ? String(c.gr) : SEC[c.sec].groups[c.gr], Kind: c.cz ? 'classifier drill' : c.k === 'p' ? 'phrase' : 'word', Thai: c.th, Romanization: c.ro, English: c.en, Slide: c.s ? String(c.s) : '', Note: [c.x ? 'Thai not printed on the slides' : '', c.n || '', alsoIn(c)].filter(Boolean).join(' '), Explanation: explainText(c)}))); } catch(_){} });
+
+/* ---------- start: the page opens on the start screen. If it is republished while open, a round in progress is kept. ---------- */
+buildControls();
+function start(d){
+  d = d || {};
+  applySettings(d.settings);
+  if (d.view === 'words' || location.hash === '#words') state.view = 'words';
+  const r = d.round;
+  const valid = r && typeof r.total === 'number' && r.first && typeof r.first === 'object' && Array.isArray(r.queue) && r.queue.every(id => byId[id]) && Array.isArray(r.learned) && r.learned.every(id => byId[id]) && (!r.cur || (byId[r.cur.id] && r.cur.options.every(id => byId[id])));
+  if (valid) state.round = r;
+  state.mode = valid && d.mode === 'play' ? 'play' : 'pick';
+  if (valid && r.v !== 2){ r.v = 2; r.again = {}; r.undo = null; if (r.cur && r.cur.picked) nextCard(); }   // a round left open from before ratings had already counted this answer
+  render(); renderView();
+}
+try { window.claude && window.claude.hot && window.claude.hot.snapshot(() => ({settings: state.settings, round: state.round, view: state.view, mode: state.mode})); } catch(e){}
+if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+Promise.all([fetch('explanations.json').then(r => r.json()), fetch('roman.json').then(r => r.json()).catch(() => ({}))]).then(([rows, ro]) => {
+  EX = Object.fromEntries(rows.map(r => [r.id, r])); RO = ro || {};
+  const q = state.round && state.round.cur; if (state.mode === 'play' && q && q.picked) renderCard();
+  if (state.view === 'words') renderWords();
+  document.querySelectorAll('details[data-ex][data-filled]').forEach(d => { d.querySelector('.ex')?.remove(); delete d.dataset.filled; if (d.open) d.dispatchEvent(new Event('toggle')); });
+}).catch(() => {});
+</script>
+</body>
+</html>
