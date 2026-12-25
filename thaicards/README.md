@@ -26,11 +26,12 @@ do not know it.
   the edits the wrap needs: the Google Fonts link becomes `fonts/fonts.css`, `viewport-fit=cover`
   and safe-area padding on the page wrapper, `touch-action: manipulation` on buttons, the name
   "Thai Cards" in the title and header, icon links. Re-import a newer upload with the same command;
-  the edits are asserted and idempotent.
-- What the repo adds to the page is in `store/thaicards/addons.py` (the drill card, the progress
-  line on the start screen, the shell's copy of the progress), and `import.py` puts it back on every
-  import. So a change to that code goes into `addons.py`, not only into `index.html`, or the next
-  upload loses it.
+  the edits are asserted.
+- **`index.html` is generated: do not edit it by hand.** The upload's page is kept as it came in
+  `store/thaicards/upload/index.html`, and `python3 store/thaicards/import.py` (no argument) rebuilds
+  `index.html` from it. What the repo adds to the page is in `store/thaicards/addons.py` (the drill
+  card, the progress line on the start screen, the shell's copy of the progress, Remove), applied by
+  the same command. Change `addons.py`, rebuild, run the smoke test.
 - `drills.js` is written by `store/thaicards/drills/build.py` from `drills/drills.py`. Never edit it
   by hand. The build checks each drill (one gap, the frame plus the first option gives the sentence,
   the parts spell it, every word spelled as the My notes section spells it, romanization available
@@ -65,6 +66,12 @@ keeps it in `Application Support/progress.json`, because iOS may clear a web vie
 launch, if the web view has no progress and the file has, the page takes it back; progress in the
 web view is never replaced by the file. Clear my progress clears both. It stays on the phone (and
 in the phone's own backups); there is no sync between the phone and the web copy.
+
+**Remove** (25 Dec 2026) is a small link at the end of the line above each question. Two taps take
+the card on screen out of the deck: it is no longer drawn or counted. Undo remove appears where
+Undo rating does; the Word list's Removed filter lists removed cards with Put back. The ids are
+saved as `gone` in the same JSON, the card's ratings are kept, and Clear my progress leaves removed
+cards removed.
 
 ## What does not apply here
 
