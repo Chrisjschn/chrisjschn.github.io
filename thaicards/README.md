@@ -27,11 +27,17 @@ do not know it.
   and safe-area padding on the page wrapper, `touch-action: manipulation` on buttons, the name
   "Thai Cards" in the title and header, icon links. Re-import a newer upload with the same command;
   the edits are asserted.
-- **`index.html` is generated: do not edit it by hand.** The upload's page is kept as it came in
-  `store/thaicards/upload/index.html`, and `python3 store/thaicards/import.py` (no argument) rebuilds
-  `index.html` from it. What the repo adds to the page is in `store/thaicards/addons.py` (the drill
-  card, the progress line on the start screen, the shell's copy of the progress, Remove), applied by
-  the same command. Change `addons.py`, rebuild, run the smoke test.
+- **`index.html`, `explanations.json` and `roman.json` are generated: do not edit them by hand.**
+  The upload's three files are kept as they came in `store/thaicards/upload/`, and
+  `python3 store/thaicards/import.py` (no argument) rebuilds the copies here from them. What the repo
+  adds to the page is in `store/thaicards/addons.py` (the drill card, the progress line on the start
+  screen, the shell's copy of the progress, Remove), applied by the same command. Change
+  `addons.py`, rebuild, run the smoke test.
+- Corrections to an explanation go in `store/thaicards/fixes.py`: the card's id, the text being
+  replaced (asserted) and the new text, plus a `roman.json` entry for any Thai the new note uses that
+  the section's list lacks (the script refuses a note with Thai it cannot romanize). First entries,
+  25 Dec 2026: กลางคืน is "nighttime", not "middle of the night"; ตอน is a period of time; the evening
+  and night cards name ตอนค่ำ, after dark.
 - `drills.js` is written by `store/thaicards/drills/build.py` from `drills/drills.py`. Never edit it
   by hand. The build checks each drill (one gap, the frame plus the first option gives the sentence,
   the parts spell it, every word spelled as the My notes section spells it, romanization available
