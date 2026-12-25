@@ -38,6 +38,11 @@ do not know it.
   the section's list lacks (the script refuses a note with Thai it cannot romanize). First entries,
   25 Dec 2026: กลางคืน is "nighttime", not "middle of the night"; ตอน is a period of time; the evening
   and night cards name ตอนค่ำ, after dark.
+- **A card the upload does not have** also goes in `fixes.py` (`ADDED`), never straight into the
+  page: the card, the id of the card it follows, and its explanation. Its id is `x` and three digits
+  and is kept for good; it has no slide number and its note says it is not from the slides. The
+  first, `x001` (owner, 25 Dec 2026), is ตอนค่ำ, "in the evening, after dark", in INT1 chapter 7 with
+  the other times of day, which makes 870 cards: the upload's 869 and this one.
 - `drills.js` is written by `store/thaicards/drills/build.py` from `drills/drills.py`. Never edit it
   by hand. The build checks each drill (one gap, the frame plus the first option gives the sentence,
   the parts spell it, every word spelled as the My notes section spells it, romanization available

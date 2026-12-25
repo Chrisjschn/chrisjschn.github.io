@@ -735,6 +735,7 @@ const BANK = [
 {"id":"1868c74","sec":"int1","gr":7,"k":"w","g":"time","th":"ตอนสาย","ro":"dtaawn sǎai","en":"in the late morning","s":170},
 {"id":"b85394f","sec":"int1","gr":7,"k":"w","g":"time","th":"ตอนบ่าย","ro":"dtaawn bàai","en":"in the afternoon","s":170},
 {"id":"5953764","sec":"int1","gr":7,"k":"w","g":"time","th":"ตอนเย็น","ro":"dtaawn yen","en":"in the evening","s":170},
+{"id":"x001","sec":"int1","gr":7,"k":"w","g":"time","th":"ตอนค่ำ","ro":"dtaawn kâm","en":"in the evening, after dark","n":"Not from the course slides: added as the step between evening and night."},
 {"id":"f7194e8","sec":"int1","gr":7,"k":"w","g":"time","th":"ตอนดึก ๆ","ro":"dtaawn dèuk dèuk","en":"late at night","s":170},
 {"id":"5c2bccf","sec":"int1","gr":7,"k":"w","g":"q","th":"ตอนไหน","ro":"dtaawn nǎi","en":"when (what part of the day)","s":177,"q":"when"},
 {"id":"1bc88d4","sec":"int1","gr":7,"k":"w","g":"q","th":"เมื่อไหร่","ro":"mêeua-rài","en":"when","s":176,"q":"when"},
@@ -1596,7 +1597,7 @@ function renderCard(){
   }
   if (answered){
     const p = byId[q.picked];
-    const meta = [c.sec === 'int1' ? `INT1 chapter ${c.gr}, slide ${c.s}` : `${SEC[c.sec].name} · ${SEC[c.sec].groups[c.gr]}`,
+    const meta = [c.sec === 'int1' ? `INT1 chapter ${c.gr}` + (c.s ? `, slide ${c.s}` : '') : `${SEC[c.sec].name} · ${SEC[c.sec].groups[c.gr]}`,
       c.x ? 'Thai added here, not printed on the slides' : '', c.n || '', alsoIn(c)].filter(Boolean).join(' · ');
     h += `<div class="fb ${q.ok ? 'ok' : 'no'}" role="status">
       <p class="fb-head">${q.ok ? 'Correct' : 'Not this one'}</p>
