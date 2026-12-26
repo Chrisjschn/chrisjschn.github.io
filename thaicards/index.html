@@ -342,6 +342,8 @@ html.has-voice .say{display:inline-block}
 /* start screen: what has been studied so far */
 .pick-head .pick-prog{margin-top:10px;color:var(--ink);font-variant-numeric:tabular-nums}
 .pick-prog b{font-family:var(--display);margin-right:6px}
+/* the link across to the other page (Thai Cards <-> Thai Journey) */
+.top p a{color:var(--teal);font-weight:600;text-underline-offset:3px;white-space:nowrap}
 /* romanization after Thai inside notes */
 .tro{font-style:italic;font-weight:500;letter-spacing:.01em}
 .fb-meta .tro,.note .tro{font-weight:400}
@@ -1253,8 +1255,9 @@ function alsoIn(c){ const o = (byTh[c.th] || []).find(d => d.sec !== c.sec); ret
 /* ---------- saved settings and progress (this browser only; the key is the old INT1 one so INT1 progress carries over) ---------- */
 const KEY = 'int1-thai-quiz:v1';
 const DIRS = {t2e:'Thai → English', e2t:'English → Thai', mix:'both ways', pic:'pictures', listen:'listening'};
-function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
-function persist(){ const j = JSON.stringify({settings: state.settings, stats: state.stats, log: state.log, gone: state.gone}); try { localStorage.setItem(KEY, j); } catch(e){} mirror(j); }
+let savedJ = null;                 // the saved progress as this page last read or wrote it
+function load(){ try { savedJ = localStorage.getItem(KEY); return JSON.parse(savedJ) || {}; } catch(e){ return {}; } }
+function persist(){ const j = JSON.stringify({settings: state.settings, stats: state.stats, log: state.log, gone: state.gone, game: state.game}); savedJ = j; try { localStorage.setItem(KEY, j); } catch(e){} mirror(j); }
 /* In the iPhone app the web view's storage is not a safe place on its own (iOS may clear it), so the shell keeps the same
    JSON in a file: the ProgressStore plugin in ios-app-thaicards. On the web there is no plugin and none of this runs. */
 const shellStore = () => { const C = window.Capacitor; return (C && C.Plugins && C.Plugins.ProgressStore) || null; };
@@ -1270,6 +1273,7 @@ const state = {
   stats: (saved.stats && typeof saved.stats === 'object') ? saved.stats : {},
   log: (saved.log && typeof saved.log === 'object' && !Array.isArray(saved.log)) ? saved.log : {},   // answers rated on each day (day number -> count)
   gone: (saved.gone && typeof saved.gone === 'object' && !Array.isArray(saved.gone)) ? saved.gone : {},   // cards taken out of the deck with Remove (id -> 1)
+  game: (saved.game && typeof saved.game === 'object' && !Array.isArray(saved.game)) ? saved.game : undefined,   // what Thai Journey (journey/) keeps: points, stamps, the review list. This page only carries it.
   round: null, filter: 'all', secFilter: 'all', query: ''
 };
 function applySettings(s){
@@ -1713,7 +1717,7 @@ document.addEventListener('click', e => {
   else if (act === 'again'){ newRound(); }
   else if (act === 'missed'){ newRound(state.lastMissed); }
   else if (b.id === 'reset'){
-    if (b.dataset.armed){ state.stats = {}; state.log = {}; persist(); mirrorNow(); renderControls(); delete b.dataset.armed; b.textContent = 'Progress cleared'; renderWords(); }
+    if (b.dataset.armed){ state.stats = {}; state.log = {}; if (state.game) state.game = {flag: state.game.flag || {}}; persist(); mirrorNow(); renderControls(); delete b.dataset.armed; b.textContent = 'Progress cleared'; renderWords(); }
     else { b.dataset.armed = '1'; b.textContent = 'Tap again to clear dots and due dates'; }
   }
 });
@@ -1734,7 +1738,7 @@ addEventListener('claude:export', e => { try { e.detail.setRows('#wordlist', BAN
 
 /* ---------- start: the page opens on the start screen. If it is republished while open, a round in progress is kept. ---------- */
 buildControls();
-{ const t = document.querySelector('.top p'); if (t && DRILLS.length) t.textContent = `${BANK.length - DRILLS.length} cards from BananaThai INT1 and My notes & videos, plus ${DRILLS.length} usage drills`; }
+{ const t = document.querySelector('.top p'); if (t && DRILLS.length) t.innerHTML = `${BANK.length - DRILLS.length} cards from BananaThai INT1 and My notes &amp; videos, plus ${DRILLS.length} usage drills · <a href="journey/index.html">Try the game version</a>`; }
 function start(d){
   d = d || {};
   applySettings(d.settings);
@@ -1754,12 +1758,26 @@ if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude
   Promise.resolve(P.get()).then(res => {
     let d = null; try { d = res && res.value ? JSON.parse(res.value) : null; } catch(e){}
     const lost = !Object.keys(state.stats).length && d && d.stats && typeof d.stats === 'object' && Object.keys(d.stats).length;
-    if (lost){ state.stats = d.stats; if (d.log && typeof d.log === 'object' && !Array.isArray(d.log)) state.log = d.log; if (d.gone && typeof d.gone === 'object' && !Array.isArray(d.gone)) state.gone = d.gone; if (!saved.settings) applySettings(d.settings); }
+    if (lost){ state.stats = d.stats; if (d.log && typeof d.log === 'object' && !Array.isArray(d.log)) state.log = d.log; if (d.gone && typeof d.gone === 'object' && !Array.isArray(d.gone)) state.gone = d.gone; state.game = (d.game && typeof d.game === 'object' && !Array.isArray(d.game)) ? d.game : undefined; if (!saved.settings) applySettings(d.settings); }
     mirrorOn = true; persist(); mirrorNow();
     if (lost){ render(); renderView(); }
   }).catch(() => {});
 })();
-document.addEventListener('visibilitychange', () => { if (document.hidden) mirrorNow(); });
+// Thai Cards and Thai Journey (journey/) are two pages over one saved progress. When this page comes back into view, or the
+// other one saves while both are open, take what was saved, so neither page writes over the other's ratings.
+function adopt(){
+  let j = null; try { j = localStorage.getItem(KEY); } catch(e){}
+  if (!j || j === savedJ) return;
+  let d = null; try { d = JSON.parse(j); } catch(e){}
+  if (!d || typeof d !== 'object') return;
+  savedJ = j;
+  const obj = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v : null;
+  state.stats = obj(d.stats) || {}; state.log = obj(d.log) || {}; state.gone = obj(d.gone) || {}; state.game = obj(d.game) || undefined;
+  render(); renderView();
+}
+addEventListener('storage', e => { if (e.key === KEY) adopt(); });
+addEventListener('pageshow', e => { if (e.persisted) adopt(); });   // Back from the other page: the browser may bring this one back as it was left
+document.addEventListener('visibilitychange', () => { if (document.hidden) mirrorNow(); else adopt(); });
 Promise.all([fetch('explanations.json').then(r => r.json()), fetch('roman.json').then(r => r.json()).catch(() => ({}))]).then(([rows, ro]) => {
   EX = Object.fromEntries(rows.map(r => [r.id, r])); RO = Object.assign({use: window.DRILL_RO || {}}, ro || {});
   const q = state.round && state.round.cur; if (state.mode === 'play' && q && q.picked) renderCard();
