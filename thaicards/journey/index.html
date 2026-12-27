@@ -450,7 +450,7 @@ body[data-j="round"] .j-bar,body[data-j="round"] .j-tabs,body[data-j="custom"] .
 .g-peek::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);flex:none}
 .g-peek b{font-weight:600;margin-right:auto}
 /* Sections */
-.g-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--teal-soft);border-radius:16px;margin-bottom:14px}
+.g-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;background:var(--teal-soft);border-radius:16px;margin-bottom:14px}
 .g-seg button{border:0;background:none;border-radius:12px;padding:8px 4px;font-weight:600;font-size:.9rem;color:var(--muted);display:grid;gap:0;justify-items:center}
 .g-seg button small{font-weight:500;font-size:.72rem;font-variant-numeric:tabular-nums}
 .g-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(19,26,51,.12)}
@@ -519,7 +519,7 @@ body[data-j="round"] .j-bar,body[data-j="round"] .j-tabs,body[data-j="custom"] .
 .g-stamp .n{font:700 .95rem/1.2 var(--display);text-wrap:balance}
 .g-stamp .d{font-size:.74rem;font-variant-numeric:tabular-nums}
 .g-stamp.on{border:3px double var(--stamp);color:var(--stamp);transform:rotate(var(--tilt));background:var(--surface)}
-.g-stamp.s-int1{--stamp:#22306b}.g-stamp.s-notes{--stamp:#a3271a}.g-stamp.s-use{--stamp:#0f6b52}.g-stamp.s-feat{--stamp:#8a5a00}
+.g-stamp.s-int1{--stamp:#22306b}.g-stamp.s-notes{--stamp:#a3271a}.g-stamp.s-use{--stamp:#0f6b52}.g-stamp.s-mango{--stamp:#6b2d8f}.g-stamp.s-feat{--stamp:#8a5a00}
 .g-more{margin-top:10px}
 .g-more summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:.88rem;width:max-content;border-radius:8px;padding:2px 4px}
 .g-none{margin:6px 0 0;color:var(--muted);font-size:.9rem}
@@ -527,8 +527,8 @@ body[data-j="round"] .j-bar,body[data-j="round"] .j-tabs,body[data-j="custom"] .
 .g-link{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;text-align:left;color:inherit;text-decoration:none;width:100%}
 .g-link::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);flex:none}
 .g-link small{display:block;font-weight:500;color:var(--muted);font-size:.82rem}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g-stamp.s-int1{--stamp:#aab6ff}:root:not([data-theme="light"]) .g-stamp.s-notes{--stamp:#ff9c8e}:root:not([data-theme="light"]) .g-stamp.s-use{--stamp:#6fd8b4}:root:not([data-theme="light"]) .g-stamp.s-feat{--stamp:#ffc533}}
-:root[data-theme="dark"] .g-stamp.s-int1{--stamp:#aab6ff}:root[data-theme="dark"] .g-stamp.s-notes{--stamp:#ff9c8e}:root[data-theme="dark"] .g-stamp.s-use{--stamp:#6fd8b4}:root[data-theme="dark"] .g-stamp.s-feat{--stamp:#ffc533}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g-stamp.s-int1{--stamp:#aab6ff}:root:not([data-theme="light"]) .g-stamp.s-notes{--stamp:#ff9c8e}:root:not([data-theme="light"]) .g-stamp.s-use{--stamp:#6fd8b4}:root:not([data-theme="light"]) .g-stamp.s-mango{--stamp:#d9b3ff}:root:not([data-theme="light"]) .g-stamp.s-feat{--stamp:#ffc533}}
+:root[data-theme="dark"] .g-stamp.s-int1{--stamp:#aab6ff}:root[data-theme="dark"] .g-stamp.s-notes{--stamp:#ff9c8e}:root[data-theme="dark"] .g-stamp.s-use{--stamp:#6fd8b4}:root[data-theme="dark"] .g-stamp.s-mango{--stamp:#d9b3ff}:root[data-theme="dark"] .g-stamp.s-feat{--stamp:#ffc533}
 .g-toast{position:fixed;z-index:30;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(92vw,440px);background:var(--ink);color:var(--bg);border:0;border-radius:18px;padding:10px 20px 11px;box-shadow:0 10px 30px rgba(10,14,30,.3);display:grid;gap:1px;text-align:center;animation:g-in .25s ease}
 .g-toast b{font:700 1rem var(--display)}
 .g-toast span{font-size:.9rem}
@@ -547,7 +547,8 @@ const SECTIONS = [
   {id:'int1', name:'BananaThai INT1', short:'INT1', note:'From your BananaThai slides', grpWord:'Chapter', groups:[null,
     'Your first Thai conversation', 'At a café', 'What is it? Who is that?', 'Buying fruits at a local market', 'At a restaurant', "What's your hobby?", 'Telling your daily routines', 'Making an appointment'],
     chips:[null, 'First conversation', 'At a café', 'What and who', 'At the market', 'At a restaurant', 'Hobbies', 'Daily routine', 'Appointments']},
-  {id:'notes', name:'My notes & videos', short:'My notes', note:'From your study notes and the videos you asked about', grpWord:'Topic', groups:[null, "Morning routine", "Goals & habits", "Time & questions", "Describing", "Verbs", "People & places", "Weather", "Days & work", "Daily routine", "Classifiers", "Colors", "Food & drink", "Animals", "Clothes", "Getting around", "Beach", "Where things are", "Phrases", "Sentences"]}
+  {id:'notes', name:'My notes & videos', short:'My notes', note:'From your study notes and the videos you asked about', grpWord:'Topic', groups:[null, "Morning routine", "Goals & habits", "Time & questions", "Describing", "Verbs", "People & places", "Weather", "Days & work", "Daily routine", "Classifiers", "Colors", "Food & drink", "Animals", "Clothes", "Getting around", "Beach", "Where things are", "Phrases", "Sentences"]},
+  {id:'mango', name:'Mango Thai', short:'Mango', note:'From your Mango lessons (Chapter 4)', grpWord:'Lesson', groups:[null, "Finding a place", "Getting across town", "Giving directions", "Landmarks", "Asking for help", "More directions"]}
 ];
 // Usage drills (drills.js, written by store/thaicards/drills/build.py) are a third section: gap sentences, each with its own set of look-alike answers
 const DRILLS = Array.isArray(window.DRILLS) ? window.DRILLS : [];
@@ -1428,7 +1429,105 @@ const BANK = [
 {"id":"ncc0462","sec":"notes","gr":19,"k":"p","g":"ph","th":"ผมใส่เสื้อยืดสีน้ำเงิน","ro":"phǒm sài sûea yûeat sǐi nám-ngoen","en":"I'm wearing a dark blue T-shirt."},
 {"id":"nc46e09","sec":"notes","gr":19,"k":"p","g":"ph","th":"แมวอยู่ใต้โต๊ะ","ro":"maew yùu tâi tó","en":"The cat is under the table."},
 {"id":"nf85305","sec":"notes","gr":19,"k":"p","g":"ph","th":"บ้านใหญ่มาก","ro":"bâan yài mâak","en":"The house is very big."},
-{"id":"ne56d71","sec":"notes","gr":19,"k":"p","g":"ph","th":"เขาออกไปโดยที่ไม่บอกใคร","ro":"khǎo àwk pai dooi thîi mâi bàwk khrai","en":"He left without telling anyone."}
+{"id":"ne56d71","sec":"notes","gr":19,"k":"p","g":"ph","th":"เขาออกไปโดยที่ไม่บอกใคร","ro":"khǎo àwk pai dooi thîi mâi bàwk khrai","en":"He left without telling anyone."},
+{"id":"mg001","sec":"mango","gr":1,"k":"w","g":"q","th":"ไหน","ro":"nǎi","en":"which; where"},
+{"id":"mg002","sec":"mango","gr":1,"k":"w","g":"n","th":"ทาง","ro":"thaang","en":"way, direction"},
+{"id":"mg003","sec":"mango","gr":1,"k":"w","g":"pl","th":"วัด","ro":"wát","en":"temple"},
+{"id":"mg004","sec":"mango","gr":1,"k":"w","g":"v","th":"ไป","ro":"bpai","en":"to go"},
+{"id":"mg005","sec":"mango","gr":1,"k":"w","g":"pl","th":"ห้อง","ro":"hâwng","en":"room"},
+{"id":"mg006","sec":"mango","gr":1,"k":"w","g":"pl","th":"โรงแรม","ro":"roong-raem","en":"hotel"},
+{"id":"mg007","sec":"mango","gr":1,"k":"w","g":"pl","th":"ถนน","ro":"thà-nǒn","en":"road"},
+{"id":"mg008","sec":"mango","gr":1,"k":"p","g":"ph","th":"วัดพระแก้วไปทางไหน","ro":"wát phrá kâew bpai thaang nǎi","en":"Where is the Temple of the Emerald Buddha?"},
+{"id":"mg009","sec":"mango","gr":1,"k":"p","g":"ph","th":"ทางไหน","ro":"thaang nǎi","en":"which way"},
+{"id":"mg010","sec":"mango","gr":1,"k":"p","g":"ph","th":"โรงแรมเอเชียไปทางไหน","ro":"roong-raem ee-chia bpai thaang nǎi","en":"Where is the Asia Hotel?"},
+{"id":"mg011","sec":"mango","gr":1,"k":"p","g":"ph","th":"ห้องน้ำไปทางไหน","ro":"hâwng-náam bpai thaang nǎi","en":"Where is the bathroom?"},
+{"id":"mg012","sec":"mango","gr":1,"k":"p","g":"ph","th":"ไปทางไหน","ro":"bpai thaang nǎi","en":"Which way do I go?"},
+{"id":"mg013","sec":"mango","gr":1,"k":"p","g":"ph","th":"วัดพระแก้ว","ro":"wát phrá kâew","en":"the Temple of the Emerald Buddha"},
+{"id":"mg014","sec":"mango","gr":1,"k":"p","g":"ph","th":"ถนนสีลม","ro":"thà-nǒn sǐi-lom","en":"Silom Road"},
+{"id":"mg015","sec":"mango","gr":1,"k":"p","g":"ph","th":"ถนนสีลมไปทางไหน","ro":"thà-nǒn sǐi-lom bpai thaang nǎi","en":"Where is Silom Road?"},
+{"id":"mg016","sec":"mango","gr":1,"k":"p","g":"ph","th":"โรงแรมเอเชีย","ro":"roong-raem ee-chia","en":"the Asia Hotel"},
+{"id":"mg017","sec":"mango","gr":2,"k":"w","g":"pl","th":"สถานี","ro":"sà-thǎa-nii","en":"station (train, police)"},
+{"id":"mg018","sec":"mango","gr":2,"k":"w","g":"veh","th":"รถไฟ","ro":"rót-fai","en":"train (railway)"},
+{"id":"mg019","sec":"mango","gr":2,"k":"w","g":"veh","th":"รถไฟฟ้า","ro":"rót-fai-fáa","en":"Skytrain"},
+{"id":"mg020","sec":"mango","gr":2,"k":"w","g":"pl","th":"สนามบิน","ro":"sà-nǎam-bin","en":"airport"},
+{"id":"mg021","sec":"mango","gr":2,"k":"p","g":"ph","th":"สถานีรถไฟฟ้า","ro":"sà-thǎa-nii rót-fai-fáa","en":"Skytrain station"},
+{"id":"mg022","sec":"mango","gr":2,"k":"p","g":"ph","th":"สถานีรถไฟฟ้าไปทางไหน","ro":"sà-thǎa-nii rót-fai-fáa bpai thaang nǎi","en":"Where is the Skytrain station?"},
+{"id":"mg023","sec":"mango","gr":2,"k":"p","g":"ph","th":"สถานีรถไฟ","ro":"sà-thǎa-nii rót-fai","en":"train station"},
+{"id":"mg024","sec":"mango","gr":2,"k":"p","g":"ph","th":"สถานีรถไฟไปทางไหน","ro":"sà-thǎa-nii rót-fai bpai thaang nǎi","en":"Where is the train station?"},
+{"id":"mg025","sec":"mango","gr":2,"k":"p","g":"ph","th":"สนามบินไปทางไหน","ro":"sà-nǎam-bin bpai thaang nǎi","en":"Where is the airport?"},
+{"id":"mg026","sec":"mango","gr":3,"k":"w","g":"v","th":"เดิน","ro":"dooen","en":"to walk"},
+{"id":"mg027","sec":"mango","gr":3,"k":"w","g":"dir","th":"ตรง","ro":"dtrong","en":"straight"},
+{"id":"mg028","sec":"mango","gr":3,"k":"w","g":"dir","th":"ขวา","ro":"khwǎa","en":"right (not left)"},
+{"id":"mg029","sec":"mango","gr":3,"k":"w","g":"v","th":"อยู่","ro":"yùu","en":"to be located; to live"},
+{"id":"mg030","sec":"mango","gr":3,"k":"w","g":"dir","th":"ซ้าย","ro":"sáai","en":"left (not right)"},
+{"id":"mg031","sec":"mango","gr":3,"k":"w","g":"pos","th":"หน้า","ro":"nâa","en":"in front of"},
+{"id":"mg032","sec":"mango","gr":3,"k":"w","g":"pl","th":"ธนาคาร","ro":"thá-naa-khaan","en":"bank"},
+{"id":"mg033","sec":"mango","gr":3,"k":"w","g":"pos","th":"หลัง","ro":"lǎng","en":"behind"},
+{"id":"mg034","sec":"mango","gr":3,"k":"w","g":"pl","th":"เอทีเอ็ม","ro":"ee-thii-em","en":"ATM"},
+{"id":"mg035","sec":"mango","gr":3,"k":"p","g":"ph","th":"เดินตรงไป อยู่ทางขวา","ro":"dooen dtrong bpai, yùu thaang khwǎa","en":"Straight ahead and to the right."},
+{"id":"mg036","sec":"mango","gr":3,"k":"p","g":"ph","th":"เดินตรงไป","ro":"dooen dtrong bpai","en":"Straight ahead."},
+{"id":"mg037","sec":"mango","gr":3,"k":"p","g":"ph","th":"ทางขวา","ro":"thaang khwǎa","en":"the right-hand side"},
+{"id":"mg038","sec":"mango","gr":3,"k":"p","g":"ph","th":"อยู่หน้า","ro":"yùu nâa","en":"is in front of"},
+{"id":"mg039","sec":"mango","gr":3,"k":"p","g":"ph","th":"อยู่ทางขวา","ro":"yùu thaang khwǎa","en":"It's on the right."},
+{"id":"mg040","sec":"mango","gr":3,"k":"p","g":"ph","th":"อยู่ทางซ้าย","ro":"yùu thaang sáai","en":"It's on the left."},
+{"id":"mg041","sec":"mango","gr":3,"k":"p","g":"ph","th":"อยู่หน้าธนาคาร","ro":"yùu nâa thá-naa-khaan","en":"It's in front of the bank."},
+{"id":"mg042","sec":"mango","gr":3,"k":"p","g":"ph","th":"เอทีเอ็มอยู่หน้าธนาคาร","ro":"ee-thii-em yùu nâa thá-naa-khaan","en":"The ATM is in front of the bank."},
+{"id":"mg043","sec":"mango","gr":3,"k":"p","g":"ph","th":"อยู่หลังธนาคาร","ro":"yùu lǎng thá-naa-khaan","en":"It's behind the bank."},
+{"id":"mg044","sec":"mango","gr":4,"k":"w","g":"n","th":"อาหาร","ro":"aa-hǎan","en":"food"},
+{"id":"mg045","sec":"mango","gr":4,"k":"w","g":"pl","th":"ร้าน","ro":"ráan","en":"shop"},
+{"id":"mg046","sec":"mango","gr":4,"k":"w","g":"pl","th":"ไปรษณีย์","ro":"bprai-sà-nii","en":"post office"},
+{"id":"mg047","sec":"mango","gr":4,"k":"w","g":"pos","th":"ติดกับ","ro":"dtìt kàp","en":"next to"},
+{"id":"mg048","sec":"mango","gr":4,"k":"w","g":"pos","th":"ตรงข้าม","ro":"dtrong khâam","en":"opposite (across from)"},
+{"id":"mg049","sec":"mango","gr":4,"k":"w","g":"pl","th":"ปั๊มน้ำมัน","ro":"bpám nám-man","en":"gas station"},
+{"id":"mg050","sec":"mango","gr":4,"k":"w","g":"n","th":"น้ำมัน","ro":"nám-man","en":"gas (fuel); oil"},
+{"id":"mg051","sec":"mango","gr":4,"k":"w","g":"n","th":"ปั๊ม","ro":"bpám","en":"pump"},
+{"id":"mg052","sec":"mango","gr":4,"k":"w","g":"pl","th":"ร้านอาหาร","ro":"ráan aa-hǎan","en":"restaurant"},
+{"id":"mg053","sec":"mango","gr":4,"k":"p","g":"ph","th":"ไปรษณีย์อยู่ติดกับธนาคาร","ro":"bprai-sà-nii yùu dtìt kàp thá-naa-khaan","en":"The post office is next to the bank."},
+{"id":"mg054","sec":"mango","gr":4,"k":"p","g":"ph","th":"อยู่ตรงข้ามธนาคาร","ro":"yùu dtrong khâam thá-naa-khaan","en":"It's opposite the bank."},
+{"id":"mg055","sec":"mango","gr":4,"k":"p","g":"ph","th":"ปั๊มน้ำมันอยู่หลังธนาคาร","ro":"bpám nám-man yùu lǎng thá-naa-khaan","en":"The gas station is behind the bank."},
+{"id":"mg056","sec":"mango","gr":4,"k":"p","g":"ph","th":"อยู่ติดกับธนาคาร","ro":"yùu dtìt kàp thá-naa-khaan","en":"It's next to the bank."},
+{"id":"mg057","sec":"mango","gr":4,"k":"p","g":"ph","th":"ร้านอาหารอยู่ตรงข้ามธนาคาร","ro":"ráan aa-hǎan yùu dtrong khâam thá-naa-khaan","en":"The restaurant is opposite the bank."},
+{"id":"mg058","sec":"mango","gr":4,"k":"p","g":"ph","th":"โรงแรมเอเชียอยู่ตรงข้ามร้านอาหาร","ro":"roong-raem ee-chia yùu dtrong khâam ráan aa-hǎan","en":"The Asia Hotel is opposite the restaurant."},
+{"id":"mg059","sec":"mango","gr":5,"k":"w","g":"n","th":"แถว","ro":"thǎew","en":"area (part of town)"},
+{"id":"mg060","sec":"mango","gr":5,"k":"w","g":"veh","th":"รถเมล์","ro":"rót-mee","en":"bus"},
+{"id":"mg061","sec":"mango","gr":5,"k":"w","g":"n","th":"ตำรวจ","ro":"dtam-rùat","en":"police"},
+{"id":"mg062","sec":"mango","gr":5,"k":"w","g":"v","th":"มี","ro":"mii","en":"to have; there is"},
+{"id":"mg063","sec":"mango","gr":5,"k":"w","g":"pl","th":"โรงพยาบาล","ro":"roong-phá-yaa-baan","en":"hospital"},
+{"id":"mg064","sec":"mango","gr":5,"k":"w","g":"v","th":"หลง","ro":"lǒng","en":"to lose one's way"},
+{"id":"mg065","sec":"mango","gr":5,"k":"w","g":"pron","th":"เรา","ro":"rao","en":"we"},
+{"id":"mg066","sec":"mango","gr":5,"k":"w","g":"pl","th":"ป้ายรถเมล์","ro":"bpâai rót-mee","en":"bus stop"},
+{"id":"mg067","sec":"mango","gr":5,"k":"p","g":"ph","th":"แถวนี้","ro":"thǎew níi","en":"around here"},
+{"id":"mg068","sec":"mango","gr":5,"k":"p","g":"ph","th":"แถวนี้มีป้ายรถเมล์ไหม","ro":"thǎew níi mii bpâai rót-mee mǎi","en":"Is there a bus stop around here?"},
+{"id":"mg069","sec":"mango","gr":5,"k":"p","g":"ph","th":"แถวนี้มีห้องน้ำไหม","ro":"thǎew níi mii hâwng-náam mǎi","en":"Is there a bathroom around here?"},
+{"id":"mg070","sec":"mango","gr":5,"k":"p","g":"ph","th":"แถวนี้มีสถานีรถไฟไหม","ro":"thǎew níi mii sà-thǎa-nii rót-fai mǎi","en":"Is there a train station around here?"},
+{"id":"mg071","sec":"mango","gr":5,"k":"p","g":"ph","th":"แถวนี้มีโรงพยาบาลไหม","ro":"thǎew níi mii roong-phá-yaa-baan mǎi","en":"Is there a hospital around here?"},
+{"id":"mg072","sec":"mango","gr":5,"k":"p","g":"ph","th":"แถวนี้มีสถานีตำรวจไหม","ro":"thǎew níi mii sà-thǎa-nii dtam-rùat mǎi","en":"Is there a police station around here?"},
+{"id":"mg073","sec":"mango","gr":5,"k":"p","g":"ph","th":"สถานีตำรวจ","ro":"sà-thǎa-nii dtam-rùat","en":"police station"},
+{"id":"mg074","sec":"mango","gr":5,"k":"p","g":"ph","th":"ผมหลงทาง","ro":"phǒm lǒng thaang","en":"I'm lost. (a man speaking)"},
+{"id":"mg075","sec":"mango","gr":5,"k":"p","g":"ph","th":"เราหลงทาง แถวนี้มีสถานีตำรวจไหม","ro":"rao lǒng thaang, thǎew níi mii sà-thǎa-nii dtam-rùat mǎi","en":"We're lost. Is there a police station around here?"},
+{"id":"mg076","sec":"mango","gr":5,"k":"p","g":"ph","th":"เราหลงทาง สถานีตำรวจไปทางไหน","ro":"rao lǒng thaang, sà-thǎa-nii dtam-rùat bpai thaang nǎi","en":"We're lost. Where is the police station?"},
+{"id":"mg077","sec":"mango","gr":5,"k":"p","g":"ph","th":"หลงทาง","ro":"lǒng thaang","en":"to be lost"},
+{"id":"mg078","sec":"mango","gr":5,"k":"p","g":"ph","th":"อยู่ตรงนั้น","ro":"yùu dtrong nán","en":"It's over there."},
+{"id":"mg079","sec":"mango","gr":5,"k":"p","g":"ph","th":"ตรงนั้น","ro":"dtrong nán","en":"over there"},
+{"id":"mg080","sec":"mango","gr":5,"k":"p","g":"ph","th":"ห้องน้ำอยู่ตรงนั้น","ro":"hâwng-náam yùu dtrong nán","en":"The bathroom is over there."},
+{"id":"mg081","sec":"mango","gr":5,"k":"p","g":"ph","th":"เอทีเอ็มอยู่ตรงนั้น","ro":"ee-thii-em yùu dtrong nán","en":"The ATM is over there."},
+{"id":"mg082","sec":"mango","gr":5,"k":"w","g":"adj","th":"ไกล","ro":"klai","en":"far"},
+{"id":"mg083","sec":"mango","gr":5,"k":"p","g":"ph","th":"อยู่ไกล","ro":"yùu klai","en":"It's far."},
+{"id":"mg084","sec":"mango","gr":5,"k":"p","g":"ph","th":"โรงพยาบาลอยู่ไกล","ro":"roong-phá-yaa-baan yùu klai","en":"The hospital is far."},
+{"id":"mg085","sec":"mango","gr":5,"k":"p","g":"ph","th":"สนามบินอยู่ไกล","ro":"sà-nǎam-bin yùu klai","en":"The airport is far."},
+{"id":"mg086","sec":"mango","gr":5,"k":"p","g":"ph","th":"อยู่ไม่ไกล","ro":"yùu mâi klai","en":"It's not far."},
+{"id":"mg087","sec":"mango","gr":5,"k":"p","g":"ph","th":"ร้านอาหารอยู่ไม่ไกล","ro":"ráan aa-hǎan yùu mâi klai","en":"The restaurant is not far."},
+{"id":"mg088","sec":"mango","gr":5,"k":"w","g":"adj","th":"ใกล้ ๆ","ro":"klâi klâi","en":"nearby"},
+{"id":"mg089","sec":"mango","gr":5,"k":"p","g":"ph","th":"ธนาคารอยู่ใกล้ ๆ","ro":"thá-naa-khaan yùu klâi klâi","en":"The bank is nearby."},
+{"id":"mg090","sec":"mango","gr":5,"k":"p","g":"ph","th":"สถานีรถไฟฟ้าอยู่ใกล้ ๆ","ro":"sà-thǎa-nii rót-fai-fáa yùu klâi klâi","en":"The Skytrain station is nearby."},
+{"id":"mg091","sec":"mango","gr":5,"k":"p","g":"ph","th":"มี อยู่ตรงนั้น","ro":"mii, yùu dtrong nán","en":"There is. It's over there."},
+{"id":"mg092","sec":"mango","gr":5,"k":"p","g":"ph","th":"มี อยู่ไม่ไกล","ro":"mii, yùu mâi klai","en":"There is. It's not far."},
+{"id":"mg093","sec":"mango","gr":5,"k":"p","g":"ph","th":"มี อยู่ไม่ไกล เดินตรงไป อยู่ทางซ้าย","ro":"mii, yùu mâi klai, dooen dtrong bpai, yùu thaang sáai","en":"There is. It's not far. Straight ahead and to the left."},
+{"id":"mg094","sec":"mango","gr":5,"k":"p","g":"ph","th":"ไม่มี","ro":"mâi mii","en":"There isn't."},
+{"id":"mg095","sec":"mango","gr":5,"k":"p","g":"ph","th":"ไม่มี อยู่ไกล","ro":"mâi mii, yùu klai","en":"There isn't. It's far."},
+{"id":"mg096","sec":"mango","gr":6,"k":"p","g":"ph","th":"เลี้ยวซ้าย","ro":"líao sáai","en":"to turn left"},
+{"id":"mg097","sec":"mango","gr":6,"k":"w","g":"v","th":"เลี้ยว","ro":"líao","en":"to turn"},
+{"id":"mg098","sec":"mango","gr":6,"k":"p","g":"ph","th":"เลี้ยวขวา","ro":"líao khwǎa","en":"to turn right"}
 ];
 BANK.push(...DRILLS);
 // Explanations live in explanations.json, one record per card: id, p = parts [Thai, romanization, meaning], n = note, e = example [Thai, romanization, English]

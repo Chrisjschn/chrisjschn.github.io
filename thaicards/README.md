@@ -43,6 +43,15 @@ do not know it.
   and is kept for good; it has no slide number and its note says it is not from the slides. The
   first, `x001` (owner, 25 Dec 2026), is ตอนค่ำ, "in the evening, after dark", in INT1 chapter 7 with
   the other times of day, which makes 870 cards: the upload's 869 and this one.
+- **Mango Thai** is a section this repo adds (owner, 27 Dec 2026: "i really want to be able to quiz
+  the words and phrases i am getting from mango"): the words and phrases he types up from the Mango
+  Languages Thai course, one group a lesson, so far Chapter 4 (directions), lessons 1 to 6. Its
+  source is `store/thaicards/mango.py` (rules at the top; his own text is kept beside it in
+  `mango/source/`), which `import.py` applies after `fixes.py`: the section, the cards (ids `mg001`
+  and up, kept for good), a record for each in `explanations.json` and a `mango` map in
+  `roman.json`. Every card is a list of words from one table, so a word is spelled one way
+  everywhere. When he sends more lessons, add them there, run the two audits (`mango/AUDITS.md`)
+  and rebuild.
 - `drills.js` is written by `store/thaicards/drills/build.py` from `drills/drills.py`. Never edit it
   by hand. The build checks each drill (one gap, the frame plus the first option gives the sentence,
   the parts spell it, every word spelled as the My notes section spells it, romanization available
@@ -58,7 +67,8 @@ do not know it.
   permanent in the same way: add new ones, never reuse one.
 - The learner cannot read Thai script yet. Always show romanization with any Thai.
 - The two sections use different romanization systems on purpose. Do not merge them. The drills
-  use the My notes one (kâw, láew, khoei), never INT1's (gâaw, láaew, koei).
+  use the My notes one (kâw, láew, khoei), never INT1's (gâaw, láaew, koei). Mango Thai uses the key
+  in the owner's own Mango notes: the My notes spelling except dt for ต and bp for ป.
 - A drill has exactly one defensible answer. A wrong option either breaks the grammar or changes
   the meaning, and its note says which; two expressions that both work in a frame cannot both be
   options. New drills go through the two audits (Thai accuracy, then craft: is there a second
@@ -117,7 +127,7 @@ One thing to a screen, four tabs across the bottom:
   goal, and the run of days. It fits a phone screen without scrolling. **Quick 5** (owner, 27 Dec 2026: "a
   quick blitz like 5 question button on the Home Screen") sits beside Pick a section: five of today's
   cards, due ones first, and Next round on its results gives five more.
-- **Sections** shows one group at a time (INT1, My notes, Drills): a row for each of the 34 sections
+- **Sections** shows one group at a time (INT1, My notes, Mango, Drills): a row for each of the 40 sections
   with its progress bar, what is due and up to three stars (every card met, half mastered, four fifths
   mastered). A row plays a round of that section. Custom round and the Word list are reached from here.
 - **Review** is the owner's own list. **Review again** under any answered card puts the card on it
