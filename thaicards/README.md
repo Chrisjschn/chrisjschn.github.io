@@ -84,47 +84,63 @@ Undo rating does; the Word list's Removed filter lists removed cards with Put ba
 saved as `gone` in the same JSON, the card's ratings are kept, and Clear my progress leaves removed
 cards removed.
 
-## Thai Journey: the game version (`journey/`)
+## Thai Journey: the game version (`journey/`), and its own iPhone app
 
 The owner, 26 Dec 2026: "can we gamify the thai quiz more, and make it easier to track progress, maybe
 set up sections like in the blitz games? ... maybe we create a second app so i can see which i prefer?
-like i wouldnt mind a button like tackle again, that put it on a separate list for me to review."
+like i wouldnt mind a button like tackle again, that put it on a separate list for me to review." On
+27 Dec 2026, after seeing the first version: a **standalone app**, a **less crowded** interface, "a
+different font, but i like the passport concept, maybe something with a more modern look", and an easy
+way to "pick a section like in the blitz apps, to attack it".
 
-`journey/index.html` is that second app: a second page over the same cards, on the web at
-`/thaicards/journey/`, and in the iPhone app behind the link under the title. It is **generated** by
-the same `import.py` (the finished Thai Cards page plus `store/thaicards/journey.py`) and holds no
-copy of anything: explanations, romanization, pictures, fonts and drills are the files in this
-directory, reached as `../`. Do not edit it by hand.
+Thai Journey is one page, **generated** by `import.py` from the finished Thai Cards page plus
+`store/thaicards/journey.py`, and written twice. Do not edit either copy by hand.
 
-- **Home** is the screen it opens on. The train line north from Bangkok to Chiang Mai is the level
-  ladder: 11 stops, each named in Thai with romanization, reached at 0, 150, 450, 900, 1,600, 2,600,
-  4,000, 6,000, 9,000, 13,000 and 18,000 XP. Under it: today's XP against a daily goal, the run of
-  days, cards studied and mastered, one button for today's due and new cards, the review list, and
-  a tile for each of the 34 sections (8 chapters, 19 topics, 7 drill sets) with a progress bar,
-  what is due, and up to three stars. A tile plays a round of that section.
-- **Review again** under any answered card puts it on the owner's own list (the Blitz games' "Tackle
-  again"). The list is on Home with Play list and Take off; the results screen offers it for each
-  missed card.
-- **XP** is given when an answer is picked, never by the rating: 10 for a right answer (15 on a
-  usage drill) plus 1 to 5 more in a run of right answers, 4 when the card has already come round
-  in the same round, 2 for a miss; 20 for finishing a round and 30 more for a round of ten or more
-  with none missed. Undoing the last rating does not pay a round twice.
-- **Passport** is a third tab: the totals, the daily goal (50, 100 or 200 XP), a stamp for each
-  section once four fifths of its cards are mastered (also its third star; one star is every card
-  met, two is half mastered), and twelve milestone stamps. A stamp once earned is kept.
-- **One progress.** Both pages read and write the same JSON under `int1-thai-quiz:v1`; the game's
-  own data is its `game` field (`xp`, `flag`, `stamps`, `days`, `goal`, `combo`, `rounds`,
-  `perfect`), which Thai Cards carries untouched. Each page takes what the other saved when it
-  comes back into view, on the browser's Back, and while both are open, so neither writes over the
-  other's ratings. The first time the game runs it credits the answers already in the progress
-  (10 a right one, 2 a miss). Clear my progress takes the points and stamps back to the start and
-  keeps the review list.
-- The stop names are the only Thai written for the game. They use the My notes romanization and
-  were checked by a second pass on 26 Dec 2026 (spelling, tones, order on the Northern Line: no
-  corrections); not by a native speaker.
+- `journey/index.html` is the web copy, at `/thaicards/journey/`. It uses the explanations,
+  romanization, pictures and drills in this directory (`../`) and, being on the same origin, the same
+  saved progress as Thai Cards.
+- `ios-app-thaijourney/page/index.html` is the app's copy. That shell's `copy-web` lays this
+  directory out as `www/` and puts the page in as `index.html`. The app stands alone: its own
+  progress, no link to Thai Cards.
 
-When the owner has said which of the two he prefers, the other comes out in one place: the
-`journey.apply` lines in `import.py` (and the link under the title in `addons.py`).
+Its own things live in `journey/`: `fonts/` (Onest for every Latin letter, IBM Plex Sans Thai Looped
+for Thai, bundled by `store/thaicards/fetch-journey-fonts.py`, which proves Onest has every
+tone-marked vowel the romanization uses; the Thai face is looped on purpose, since a learner reads the
+letters by their loops) and `icons/` (`store/thaicards/art/make-journey-art.py`: the marigold line on
+navy with the white train at a stop). Colours are ink navy and marigold in place of green and banana.
+
+One thing to a screen, four tabs across the bottom:
+
+- **Today** opens first: the stop you are at on the line from Bangkok to Chiang Mai (the level ladder:
+  11 stops named in Thai with romanization, reached at 0, 150, 450, 900, 1,600, 2,600, 4,000, 6,000,
+  9,000, 13,000 and 18,000 XP), **Start today's round**, **Pick a section**, today's XP against the
+  goal, and the run of days. It fits a phone screen without scrolling.
+- **Sections** shows one group at a time (INT1, My notes, Drills): a row for each of the 34 sections
+  with its progress bar, what is due and up to three stars (every card met, half mastered, four fifths
+  mastered). A row plays a round of that section. Custom round and the Word list are reached from here.
+- **Review** is the owner's own list. **Review again** under any answered card puts the card on it
+  (the Blitz games' "Tackle again"); the results screen offers it for each missed card.
+- **Passport** is an identity page with the totals, the daily goal (50, 100 or 200 XP), and the
+  stamps: one for a section at four fifths mastered, and twelve milestones. Earned stamps show; the
+  rest are folded away. A stamp once earned is kept.
+- **A round** takes the whole screen: a close button, the section's name, a progress bar, the round's XP.
+
+**XP** is given when an answer is picked, never by the rating: 10 for a right answer (15 on a usage
+drill) plus 1 to 5 more in a run of right answers, 4 when the card has already come round in the same
+round, 2 for a miss; 20 for finishing a round and 30 more for a round of ten or more with none missed.
+Undoing the last rating does not pay a round twice.
+
+**Progress.** The game's own data is the `game` field of the same JSON under `int1-thai-quiz:v1`
+(`xp`, `flag`, `stamps`, `days`, `goal`, `combo`, `rounds`, `perfect`). On the web, Thai Cards carries
+it untouched, and each page takes what the other saved when it comes back into view, on the browser's
+Back, and while both are open, so neither writes over the other's ratings. The first time the game
+runs it credits the answers already in the progress (10 a right one, 2 a miss). Clear my progress takes
+the points and stamps back to the start and keeps the review list. The two iPhone apps are separate
+and do not share progress.
+
+The Thai written for the game is the stop names and หนังสือเดินทาง (nǎng-sǔe doen-thaang, passport), in
+the My notes romanization. The stop names were checked by a second pass on 26 Dec 2026 (spelling, tones,
+order on the Northern Line: no corrections); none of it by a native speaker.
 
 ## What does not apply here
 
@@ -137,6 +153,6 @@ voice through `speechSynthesis`; nothing leaves the phone.
 ```bash
 python3 -m http.server 8080 --directory thai-cards    # then open http://localhost:8080/
 node store/thaicards/test/smoke.js                    # plays a round and a drill in Chromium; exits 1 on a failure
-node store/thaicards/test/journey.js                  # plays the game page: Home, points, the review list, stamps, the shared progress
+node store/thaicards/test/journey.js                  # plays Thai Journey, the web copy and the app's: tabs, points, the review list, stamps, progress
 python3 store/thaicards/drills/build.py               # after editing drills/drills.py
 ```

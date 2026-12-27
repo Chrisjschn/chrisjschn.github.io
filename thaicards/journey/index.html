@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thai Journey</title>
 <meta name="claude:search" content="One Thai vocabulary and phrase quiz in sections: a beginner course in eight chapters (BananaThai INT1) and a second set of study notes and video vocabulary in nineteen topics. After each answer you rate the card Again, Hard, Good or Easy, as in Anki, and that sets the day it comes back. It opens on a start screen where you choose the chapters and topics to practise. Question styles: Thai to English, English to Thai, both, picture cards, listening, and pick-the-classifier drills. Missed cards come back later in the round, and every answer is explained word by word with a usage note and an example. Flashcard game with paper price tags for answers, plus a searchable word list grouped by section. Also known as a vocab trainer, flashcard drill or picture quiz.">
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="icon" href="../icons/icon-192.png">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 /* Plan: the market flashcard table from the picture quiz, widened to the whole course. One card in the middle,
    answers hang below it as paper price tags. Colours echo the course slides (teal frame, banana yellow). */
@@ -40,6 +40,7 @@ img{max-width:100%}
 .tabs button{border:0;background:none;padding:7px 16px;border-radius:999px;font-weight:600;color:var(--muted)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 </style>
+<div class="j-bar"><span class="j-mark">Thai Journey</span></div>
 <header class="top">
   <div>
     <h1><span>Thai Journey</span></h1>
@@ -48,7 +49,6 @@ img{max-width:100%}
   <div class="tabs" role="tablist" aria-label="Views">
     <button id="tab-play" role="tab" aria-selected="true" data-view="play">Play</button>
     <button id="tab-words" role="tab" aria-selected="false" data-view="words">Word list</button>
-    <button id="tab-pass" role="tab" aria-selected="false" data-view="pass">Passport</button>
   </div>
 </header>
 
@@ -262,8 +262,14 @@ html.has-voice .say{display:inline-block}
 <div id="wordlist"></div>
 <div class="listfoot"><button class="ghost" id="reset">Clear my progress</button><span id="voice-note"></span></div>
 </section>
-<section id="view-pass" aria-labelledby="tab-pass" hidden><div id="pass"></div></section>
+<section id="view-pass" aria-label="Passport" hidden><div id="pass"></div></section>
 </main>
+<nav class="j-tabs" id="j-tabs" aria-label="Screens">
+  <button data-g="tab:today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3.5"/><path d="M5 10.5h14M8.5 21l1.6-4M15.5 21l-1.6-4"/><circle cx="9" cy="13.6" r=".6"/><circle cx="15" cy="13.6" r=".6"/></svg>Today</button>
+  <button data-g="tab:secs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Sections</button>
+  <button data-g="tab:rev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15.5L12 16.5l-6.5 4V5A1.5 1.5 0 0 1 7 3.5z"/></svg>Review<span class="n" hidden></span></button>
+  <button data-g="tab:pass"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M9 16.5h6"/></svg>Passport</button>
+</nav>
 <button class="g-toast" id="g-toast" role="status" aria-live="polite" hidden></button>
 </div>
 
@@ -348,104 +354,183 @@ html.has-voice .say{display:inline-block}
 .pick-prog b{font-family:var(--display);margin-right:6px}
 /* the link across to the other page (Thai Cards <-> Thai Journey) */
 .top p a{color:var(--teal);font-weight:600;text-underline-offset:3px;white-space:nowrap}
-/* ---------- Thai Journey (store/thaicards/journey.py): home, the line, sections, review list, passport ---------- */
-.g-route{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px 18px 12px;display:grid;gap:4px}
-.g-eyebrow{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.g-stop{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
-.g-stop .th{font-size:1.9rem;line-height:1.35}
-.g-stop .ro{font-size:1.02rem;color:var(--muted)}
-.g-stop .en{font:700 1.2rem var(--display);margin-left:auto}
-.g-line{position:relative;height:28px;margin:4px 12px 0}
+/* ---------- Thai Journey (store/thaicards/journey.py) ---------- */
+/* its own colours and type, over the page's tokens: ink navy and marigold, Onest and IBM Plex Sans Thai Looped */
+:root{--bg:#f3f4f8;--surface:#ffffff;--ink:#131a33;--muted:#5a6382;--line:#e1e4ee;--teal:#22306b;--teal-soft:#e4e8f6;--banana:#ffb800;--good:#12784a;--good-soft:#def3e6;--bad:#b5301f;--bad-soft:#fbe5e1;--on-teal:#ffffff;
+  --navy:#1c2b5a;--navy-2:#27397a;--on-navy:#ffffff;--on-navy-soft:#bcc5ea;--star:#c98a00;
+  --display:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;--body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;--thai:"IBM Plex Sans Thai Looped","Onest","Thonburi","Leelawadee UI",Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1222;--surface:#171e35;--ink:#eef0f8;--muted:#9aa3c0;--line:#2a3352;--teal:#ffc533;--teal-soft:#2a3152;--banana:#ffc533;--good:#5fd39b;--good-soft:#143a2a;--bad:#ff8b7a;--bad-soft:#44211c;--on-teal:#131a33;--navy:#202f66;--navy-2:#2c3f86;--star:#ffc533}}
+:root[data-theme="dark"]{--bg:#0d1222;--surface:#171e35;--ink:#eef0f8;--muted:#9aa3c0;--line:#2a3352;--teal:#ffc533;--teal-soft:#2a3152;--banana:#ffc533;--good:#5fd39b;--good-soft:#143a2a;--bad:#ff8b7a;--bad-soft:#44211c;--on-teal:#131a33;--navy:#202f66;--navy-2:#2c3f86;--star:#ffc533}
+body{letter-spacing:-.005em}
+.th{font-weight:500;letter-spacing:0}
+.top{display:none}
+.wrap{max-width:640px;padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(96px + env(safe-area-inset-bottom,0px))}
+body[data-j="round"] .wrap,body[data-j="custom"] .wrap,body[data-j="words"] .wrap{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+/* the page's own parts, in the new look */
+.card{border-radius:24px;padding:20px 18px;border-color:var(--line);box-shadow:0 1px 2px rgba(19,26,51,.04)}
+.tag{clip-path:none;border-radius:16px;padding:12px 44px 12px 16px;border:1.5px solid var(--line);background:var(--surface)}
+.tag::before{display:none}
+.tag kbd{display:none}
+.tag:not(:disabled):hover{transform:none}
+.tag.right{border-color:var(--good)}.tag.wrong{border-color:var(--bad)}
+.opt.dim{opacity:.6;min-height:0;padding-top:9px;padding-bottom:9px}
+.opt.dim .sub{display:none}
+.fb{border-left:0;border-radius:18px;padding:14px 16px}
+.fb.no{border-left:0}
+.primary{border-radius:16px;padding:12px 22px;font-weight:700}
+.primary.big{border-radius:18px}
+.ghost{border-radius:16px}
+.word-big .th{font-weight:500}
+.rate{border-radius:0 0 24px 24px}
+.rate button{border-radius:14px}
+.nowbar{border:0;background:none;padding:0;margin-bottom:10px;gap:10px;justify-content:flex-start}
+.nowbar .setup-go{order:-1;flex:none;width:40px;height:40px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:0;text-decoration:none}
+.nowbar .setup-go::before{content:"";width:14px;height:14px;background:linear-gradient(45deg,transparent 43%,var(--ink) 43%,var(--ink) 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,var(--ink) 43%,var(--ink) 57%,transparent 57%)}
+.nowbar .setup-now{font-weight:600;font-size:.95rem;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.status{justify-content:space-between;gap:6px 14px;margin-bottom:6px}
+.status .g-xp{margin-left:auto}
+.status .undo{order:3}
+.bar{height:6px;background:var(--teal-soft)}
+.bar i{background:var(--banana)}
+/* the bar across the top and the tabs across the bottom */
+.j-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;min-height:28px}
+.j-mark{font:800 1.05rem var(--display);letter-spacing:-.02em}
+.j-mark i{font-style:normal;color:var(--muted);font-weight:600}
+body[data-j="round"] .j-bar,body[data-j="round"] .j-tabs,body[data-j="custom"] .j-tabs,body[data-j="words"] .j-tabs{display:none}
+.j-tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-right,0px))}
+.j-tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 2px 4px;border-radius:14px;color:var(--muted);font-size:.72rem;font-weight:600;position:relative}
+.j-tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.j-tabs button[aria-current="page"]{color:var(--ink)}
+.j-tabs button[aria-current="page"] svg{stroke-width:2.2}
+.j-tabs .n{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--banana);color:#131a33;font-size:.68rem;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.j-back{border:0;background:none;padding:6px 0;margin:0 0 8px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.j-back::before{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.g-h{font:800 1.7rem/1.15 var(--display);letter-spacing:-.03em;margin:0 0 14px}
+.g-h small{font:500 .95rem var(--body);letter-spacing:0;color:var(--muted);margin-left:8px;font-variant-numeric:tabular-nums}
+.g-h2{font:700 1.05rem var(--display);letter-spacing:-.01em;margin:26px 0 4px}
+.g-h2 small{font:500 .85rem var(--body);letter-spacing:0;color:var(--muted);margin-left:6px;font-variant-numeric:tabular-nums}
+.g-sub{margin:0 0 10px;color:var(--muted);font-size:.9rem;max-width:60ch}
+/* Today: the stop, one button, today's numbers */
+.g-route{background:var(--navy);color:var(--on-navy);border-radius:28px;padding:22px 22px 20px;display:grid;gap:2px;position:relative;overflow:hidden}
+.g-route::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:var(--navy-2);opacity:.55}
+.g-route > *{position:relative;z-index:1}
+.g-eyebrow{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--on-navy-soft)}
+.g-stop{margin:6px 0 0;display:grid;gap:0}
+.g-stop .th{font-size:clamp(2.3rem,10vw,3rem);line-height:1.3;font-weight:600}
+.g-stop .ro{font-size:1.05rem;color:var(--on-navy-soft)}
+.g-stop .en{font:700 1.15rem var(--display);letter-spacing:-.01em;margin-top:2px}
+.g-line{position:relative;height:28px;margin:14px 12px 4px}
 .g-line::before,.g-line .f{content:"";position:absolute;left:0;top:12px;height:4px;border-radius:2px}
-.g-line::before{right:0;background:var(--line)}
-.g-line .f{width:calc(var(--p)*1%);background:var(--teal)}
-.g-line i{position:absolute;top:7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 2.5px var(--line)}
-.g-line i.on{background:var(--teal);box-shadow:0 0 0 2px var(--surface)}
-.g-line .tr{position:absolute;top:3px;left:calc(var(--p)*1%);width:26px;height:22px;margin-left:-13px;border-radius:7px 9px 5px 5px;background:var(--banana);box-shadow:0 0 0 2.5px var(--surface),0 0 0 4px #14241d;transition:left .5s ease}
-.g-line .tr::before{content:"";position:absolute;left:5px;right:5px;top:5px;height:6px;border-radius:2px;background:#14241d}
-.g-next{margin:2px 0 0;font-size:.9rem;color:var(--muted)}
-.g-next b{color:var(--ink);font-variant-numeric:tabular-nums}
-.g-next .thi{color:var(--ink)}
-.g-today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.g-today > div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 6px;display:grid;justify-items:center;align-content:center;gap:1px;text-align:center}
-.g-today b{font:700 1.45rem/1.15 var(--display);font-variant-numeric:tabular-nums}
-.g-today span{font-size:.8rem;line-height:1.3;color:var(--muted)}
-.g-today span b{font-size:.95rem;color:var(--ink)}
-.g-ring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--teal-soft) 0);margin-bottom:3px}
-.g-ring b{width:48px;height:48px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:1.15rem}
-.g-week{display:flex;gap:3px;margin-top:5px}
-.g-week i{width:9px;height:9px;border-radius:3px;background:var(--teal-soft)}
-.g-week i.on{background:var(--teal)}
-.g-week i.now{box-shadow:0 0 0 1.5px var(--surface),0 0 0 3px var(--muted)}
-.g-go{display:grid;gap:8px;margin:12px 0 0}
-.g-go button{display:grid;gap:0;justify-items:center;width:100%}
-.g-go small{font-weight:500;font-size:.84rem;opacity:.9}
-.g-ask{margin:8px 2px 0;font-size:.85rem;color:var(--muted)}
-.g-list{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 14px 12px;margin-top:12px;display:grid;gap:6px}
-.g-list-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
-.g-list-h h3{font:700 1.12rem var(--display);margin:0}
-.g-list-h span{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
-.g-list-h .primary{margin-left:auto;padding:7px 18px}
-.g-list p{margin:0;color:var(--muted);font-size:.9rem}
-.g-list summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:.88rem;width:max-content;text-decoration:underline;text-underline-offset:3px;border-radius:6px;padding:1px 2px}
-.g-list ul,.g-miss{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
-.g-list li,.g-miss li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;background:var(--bg);border-radius:10px;padding:6px 10px}
-.g-list li .th,.g-miss li .th{font-size:1.12rem}
+.g-line::before{right:0;background:rgba(255,255,255,.22)}
+.g-line .f{width:calc(var(--p)*1%);background:#ffc533}
+.g-line i{position:absolute;top:9px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--navy);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.g-line i.on{background:#ffc533;box-shadow:none}
+.g-line .tr{position:absolute;top:3px;left:calc(var(--p)*1%);width:26px;height:22px;margin-left:-13px;border-radius:8px;background:#ffffff;box-shadow:0 0 0 3px var(--navy);transition:left .5s ease}
+.g-line .tr::before{content:"";position:absolute;left:5px;right:5px;top:5px;height:6px;border-radius:2px;background:var(--navy)}
+.g-next{margin:2px 0 0;font-size:.9rem;color:var(--on-navy-soft)}
+.g-next b{color:var(--on-navy);font-variant-numeric:tabular-nums}
+.g-next .thi{color:var(--on-navy)}
+.g-go{display:grid;gap:10px;margin:16px 0 0}
+.g-go button{display:grid;gap:1px;justify-items:center;width:100%;padding:15px 20px}
+.g-go .primary.big{font-size:1.12rem}
+.g-go small{font-weight:500;font-size:.84rem;opacity:.85}
+.g-today{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.g-today > div{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center}
+.g-today b{font:800 1.5rem/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.g-today span{font-size:.82rem;line-height:1.3;color:var(--muted)}
+.g-ring{grid-row:1/3;width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--banana) calc(var(--p)*1%),var(--teal-soft) 0);display:grid;place-items:center}
+.g-ring::before{content:"";width:36px;height:36px;border-radius:50%;background:var(--surface)}
+.g-week{grid-row:1/3;display:grid;grid-template-columns:repeat(4,8px);gap:4px;align-content:center}
+.g-week i{width:8px;height:8px;border-radius:50%;background:var(--teal-soft)}
+.g-week i.on{background:var(--banana)}
+.g-week i.now{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--muted)}
+.g-peek{margin-top:10px;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:22px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;text-align:left}
+.g-peek span{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.g-peek::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);flex:none}
+.g-peek b{font-weight:600;margin-right:auto}
+/* Sections */
+.g-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--teal-soft);border-radius:16px;margin-bottom:14px}
+.g-seg button{border:0;background:none;border-radius:12px;padding:8px 4px;font-weight:600;font-size:.9rem;color:var(--muted);display:grid;gap:0;justify-items:center}
+.g-seg button small{font-weight:500;font-size:.72rem;font-variant-numeric:tabular-nums}
+.g-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(19,26,51,.12)}
+.g-units{display:grid;gap:8px}
+.g-unit{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:14px 16px;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.g-num{grid-row:1/3;width:38px;height:38px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font:700 1rem var(--display);font-variant-numeric:tabular-nums}
+.g-unit.stamped .g-num{background:var(--navy);color:var(--on-navy)}
+.g-name{font-weight:600;line-height:1.25}
+.g-stars{font-size:.9rem;letter-spacing:1px;color:var(--line);white-space:nowrap}
+.g-stars b{font-weight:400;color:var(--star)}
+.g-prog{grid-column:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.g-bar{height:6px;border-radius:99px;background:var(--teal-soft);overflow:hidden;position:relative}
+.g-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--banana)}
+.g-bar i.seen{opacity:.35}
+.g-meta{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-due{grid-column:3;justify-self:end;font-size:.74rem;font-weight:700;color:var(--ink);background:var(--teal-soft);border-radius:99px;padding:2px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-foot{margin:18px 0 0;display:grid;gap:8px}
+/* Review */
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.g-list li,.g-miss li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.g-list li .th,.g-miss li .th{font-size:1.2rem}
 .g-list li small,.g-miss li small{color:var(--muted);grid-column:1}
 .g-list li button,.g-miss li button{grid-row:1/3;grid-column:2}
-.g-miss{margin:0;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.g-sec{font:700 1.28rem/1.2 var(--display);margin:26px 0 8px;padding-bottom:5px;border-bottom:3px solid var(--banana);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-.g-sec small{font:500 .85rem var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
-.g-units{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
-.g-unit{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:9px 12px 10px;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 10px;align-items:center;transition:transform .12s ease,border-color .15s ease}
-.g-unit:hover{transform:translateY(-1px);border-color:var(--teal)}
-.g-num{grid-row:1/3;align-self:start;width:34px;height:34px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font:700 1rem var(--display);font-variant-numeric:tabular-nums}
-.g-unit.stamped .g-num{background:var(--teal);color:var(--on-teal)}
-.g-name{font-weight:600;line-height:1.25}
-.g-stars{font-size:.98rem;letter-spacing:1px;color:var(--line);white-space:nowrap}
-.g-stars b{font-weight:400;color:#b98300}
-.g-bar{grid-column:2/4;height:8px;border-radius:99px;background:var(--teal-soft);overflow:hidden;position:relative}
-.g-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--teal)}
-.g-bar i.seen{opacity:.38}
-.g-meta{grid-column:2/4;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.g-meta b{color:var(--ink);font-weight:600}
-.g-foot{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;color:var(--muted);font-size:.9rem}
-.g-foot .mini{margin-left:0}
-.g-flag{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-weight:600;font-size:.9rem}
+.g-miss{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.g-miss li{background:var(--bg);border:0}
+.g-empty{background:var(--surface);border:1px dashed var(--line);border-radius:22px;padding:26px 22px;color:var(--muted);text-align:center}
+.g-empty b{color:var(--ink)}
+.g-flag{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.88rem}
 .fb-actions .g-flag{margin-right:auto}
-.g-flag[aria-pressed="true"]{background:var(--banana);border-color:var(--banana);color:#14241d}
+.g-flag[aria-pressed="true"]{background:var(--banana);border-color:var(--banana);color:#131a33}
 .g-xp.hit b{display:inline-block;animation:pop .28s ease}
-.g-won{background:var(--bg);border-radius:14px;padding:4px}
-.g-won .g-route{border:0;background:none;padding:8px 12px 8px}
-.g-new{background:var(--teal-soft);border-radius:12px;padding:9px 14px}
-.g-toast{position:fixed;z-index:30;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(92vw,440px);background:var(--ink);color:var(--bg);border:0;border-radius:14px;padding:9px 18px 10px;box-shadow:0 8px 24px rgba(0,0,0,.28);display:grid;gap:1px;text-align:center;animation:g-in .25s ease}
-.g-toast b{font:700 1.02rem var(--display)}
-.g-toast span{font-size:.9rem}
-.g-toast .th{font-size:1.05rem}
-@keyframes g-in{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
-.g-h{font:700 clamp(1.35rem,4.4vw,1.7rem)/1.2 var(--display);margin:0 0 10px}
-.g-h2{font:700 1.2rem var(--display);margin:24px 0 2px}
-.g-sub{margin:0 0 8px;color:var(--muted);font-size:.9rem;max-width:62ch}
-.score.g-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.score.g-tiles div{min-width:0;background:var(--surface);border:1px solid var(--line)}
+/* the end of a round */
 .score.g-score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.score.g-score div{min-width:0;padding:10px 10px}
+.score.g-score div{min-width:0;padding:12px 12px;border-radius:16px}
+.score.g-score b{font:800 1.5rem var(--display);letter-spacing:-.02em}
 .score.g-score span{display:block;line-height:1.25}
-.g-goal{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
-.g-stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px 10px}
-.g-stamp{--stamp:var(--teal);min-height:104px;border-radius:14px;display:grid;justify-items:center;align-content:center;gap:2px;text-align:center;padding:10px 8px;border:2px dashed var(--line);color:var(--muted)}
-.g-stamp .k{font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-.g-stamp .n{font:700 .98rem/1.2 var(--display);text-wrap:balance}
-.g-stamp .d{font-size:.76rem;font-variant-numeric:tabular-nums}
+.done h2{font:800 1.7rem/1.15 var(--display);letter-spacing:-.03em}
+.done .g-route{border-radius:22px;padding:18px 18px 16px}
+.done .g-stop .th{font-size:1.9rem}
+.g-new{background:var(--teal-soft);border-radius:16px;padding:11px 16px}
+.done .actions{display:grid;gap:8px}
+.done .actions button{width:100%;padding:13px 18px}
+/* Passport */
+.g-pass{background:var(--navy);color:var(--on-navy);border-radius:28px;padding:22px;display:grid;gap:18px;position:relative;overflow:hidden}
+.g-pass::after{content:"";position:absolute;right:-50px;bottom:-90px;width:230px;height:230px;border-radius:50%;border:26px solid var(--navy-2);opacity:.6}
+.g-pass > *{position:relative;z-index:1}
+.g-pass-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.g-pass-h p{margin:0;font:800 1.25rem var(--display);letter-spacing:.14em;text-transform:uppercase}
+.g-pass-h p > span{display:block;font:500 .9rem var(--body);letter-spacing:0;text-transform:none;color:var(--on-navy-soft);margin-top:2px}
+.g-pass-h p .th{color:var(--on-navy);font-size:1.02rem;margin-right:4px}
+.g-nb{white-space:nowrap}
+.g-seal{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid #ffc533;display:grid;place-items:center}
+.g-seal::before{content:"";width:22px;height:22px;border-radius:50%;background:#ffc533}
+.g-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin:0}
+.g-fields div{min-width:0}
+.g-fields dt{font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--on-navy-soft)}
+.g-fields dd{margin:1px 0 0;font:700 1.25rem var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.g-fields dd small{font:500 .82rem var(--body);color:var(--on-navy-soft);letter-spacing:0}
+.g-goal{display:flex;flex-wrap:wrap;gap:8px}
+.g-stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px 10px;margin-top:8px}
+.g-stamp{--stamp:var(--teal);min-height:100px;border-radius:16px;display:grid;justify-items:center;align-content:center;gap:2px;text-align:center;padding:10px 8px;border:1.5px dashed var(--line);color:var(--muted)}
+.g-stamp .k{font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.g-stamp .n{font:700 .95rem/1.2 var(--display);text-wrap:balance}
+.g-stamp .d{font-size:.74rem;font-variant-numeric:tabular-nums}
 .g-stamp.on{border:3px double var(--stamp);color:var(--stamp);transform:rotate(var(--tilt));background:var(--surface)}
-.g-stamp.s-notes{--stamp:var(--bad)}
-.g-stamp.s-use{--stamp:var(--ink)}
-.g-stamp.s-feat{--stamp:#8a6400}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g-stars b{color:#ffd43b}:root:not([data-theme="light"]) .g-stamp.s-feat{--stamp:#ffd43b}}
-:root[data-theme="dark"] .g-stars b{color:#ffd43b}
-:root[data-theme="dark"] .g-stamp.s-feat{--stamp:#ffd43b}
-@media (max-width:420px){.g-stop .en{font-size:1.05rem}.g-today b{font-size:1.3rem}}
-@media (prefers-reduced-motion:reduce){.g-toast,.g-xp.hit b{animation:none}.g-line .tr,.g-unit{transition:none}}
+.g-stamp.s-int1{--stamp:#22306b}.g-stamp.s-notes{--stamp:#a3271a}.g-stamp.s-use{--stamp:#0f6b52}.g-stamp.s-feat{--stamp:#8a5a00}
+.g-more{margin-top:10px}
+.g-more summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:.88rem;width:max-content;border-radius:8px;padding:2px 4px}
+.g-none{margin:6px 0 0;color:var(--muted);font-size:.9rem}
+.g-links{margin:28px 0 0;display:grid;gap:8px}
+.g-link{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;text-align:left;color:inherit;text-decoration:none;width:100%}
+.g-link::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);flex:none}
+.g-link small{display:block;font-weight:500;color:var(--muted);font-size:.82rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g-stamp.s-int1{--stamp:#aab6ff}:root:not([data-theme="light"]) .g-stamp.s-notes{--stamp:#ff9c8e}:root:not([data-theme="light"]) .g-stamp.s-use{--stamp:#6fd8b4}:root:not([data-theme="light"]) .g-stamp.s-feat{--stamp:#ffc533}}
+:root[data-theme="dark"] .g-stamp.s-int1{--stamp:#aab6ff}:root[data-theme="dark"] .g-stamp.s-notes{--stamp:#ff9c8e}:root[data-theme="dark"] .g-stamp.s-use{--stamp:#6fd8b4}:root[data-theme="dark"] .g-stamp.s-feat{--stamp:#ffc533}
+.g-toast{position:fixed;z-index:30;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(92vw,440px);background:var(--ink);color:var(--bg);border:0;border-radius:18px;padding:10px 20px 11px;box-shadow:0 10px 30px rgba(10,14,30,.3);display:grid;gap:1px;text-align:center;animation:g-in .25s ease}
+.g-toast b{font:700 1rem var(--display)}
+.g-toast span{font-size:.9rem}
+.g-toast .thi{font-family:var(--thai);font-size:1.02rem}
+@keyframes g-in{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.g-toast,.g-xp.hit b{animation:none}.g-line .tr{transition:none}}
 /* romanization after Thai inside notes */
 .tro{font-style:italic;font-weight:500;letter-spacing:.01em}
 .fb-meta .tro,.note .tro{font-weight:400}
@@ -1845,6 +1930,7 @@ buildControls();
    It sits on top of the page: the cards, the ratings and the due dates are the page's own, and its functions are wrapped,
    not rewritten. What the layer keeps is state.game, saved with the rest of the progress. */
 const STOPS = [{xp: 0, th: 'กรุงเทพ', ro: 'krung-thêep', en: 'Bangkok'}, {xp: 150, th: 'อยุธยา', ro: 'à-yút-thá-yaa', en: 'Ayutthaya'}, {xp: 450, th: 'ลพบุรี', ro: 'lóp-bù-rii', en: 'Lopburi'}, {xp: 900, th: 'นครสวรรค์', ro: 'ná-khawn sà-wǎn', en: 'Nakhon Sawan'}, {xp: 1600, th: 'พิจิตร', ro: 'phí-jìt', en: 'Phichit'}, {xp: 2600, th: 'พิษณุโลก', ro: 'phít-sà-nú-lôok', en: 'Phitsanulok'}, {xp: 4000, th: 'อุตรดิตถ์', ro: 'ùt-tà-rá-dìt', en: 'Uttaradit'}, {xp: 6000, th: 'เด่นชัย', ro: 'dèn-chai', en: 'Den Chai'}, {xp: 9000, th: 'ลำปาง', ro: 'lam-paang', en: 'Lampang'}, {xp: 13000, th: 'ลำพูน', ro: 'lam-phuun', en: 'Lamphun'}, {xp: 18000, th: 'เชียงใหม่', ro: 'chiang-mài', en: 'Chiang Mai'}];   // the line north from Bangkok to Chiang Mai: points move you along it, and each stop is a level
+const ALONE = false;   // true in the iPhone app's copy, which stands on its own; false on the web, beside Thai Cards
 const XP = {right: 10, drill: 15, run: 5, retry: 4, miss: 2, missRetry: 1, round: 20, clean: 30};
 const UNITS = SECTIONS.flatMap(S => ALLGR(S.id).map(n => ({key: S.id + ':' + n, sec: S.id, gr: n, S, name: S.groups[n], tag: `${S.short} · ${S.grpWord} ${n}`})));
 const UNIT = Object.fromEntries(UNITS.map(u => [u.key, u]));
@@ -1877,6 +1963,7 @@ function unitStat(u){              // stars: 1 every card met, 2 half mastered, 
   const cs = unitCards(u), t = tally(cs), m = mastered(cs), n = cs.length, seen = t.due + t.later, need = Math.ceil(n * .8);
   return {n, seen, m, due: t.due, need, stars: !n ? 0 : m >= need ? 3 : m >= Math.ceil(n * .5) ? 2 : seen === n ? 1 : 0};
 }
+const flagged = () => { const f = G().flag; return BANK.filter(c => f[c.id] && !state.gone[c.id]); };
 const thro = s => `<span class="thi" lang="th">${s.th}</span> <span class="tro">${s.ro}</span>`;
 const dayText = d => new Date(d * 864e5).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
 
@@ -1912,24 +1999,34 @@ function gain(n){                  // points: along the line, into today's count
 }
 
 /* where a round's cards come from: today's cards from the whole deck, one section, the review list, or the Custom round screen */
-let gsrc = {t: 'all'}, starting = false, listOpen = false;
+let gsrc = {t: 'all'}, starting = false;
 function srcCards(s){
   if (s.t === 'unit') return unitCards(UNIT[s.key]);
-  if (s.t === 'flag'){ const f = G().flag; return BANK.filter(c => f[c.id] && !state.gone[c.id]); }
+  if (s.t === 'flag') return flagged();
   return s.t === 'custom' ? pool() : deckNow();
 }
 const srcName = s => s.t === 'unit' ? `${UNIT[s.key].tag}: ${UNIT[s.key].name}` : s.t === 'flag' ? 'Review list' : s.t === 'custom' ? 'Custom round' : "Today's cards";
 function startFrom(s){
   let cs = srcCards(s); const pic = state.settings.dir === 'pic'; if (pic) cs = cs.filter(c => c.img);
   if (!cs.length){ toast(`<b>Nothing to play here</b><span>${pic ? 'No picture cards in this one. Change the question style under Custom round.' : 'No cards in this one.'}</span>`); return; }
-  gsrc = s; state.mode = 'play'; starting = true;
+  gsrc = s; state.view = 'play'; state.mode = 'play'; starting = true;
   try { newRound(draw(cs.map(c => c.id), s.t === 'flag' ? 40 : +state.settings.len)); } finally { starting = false; }
-  toTop(); $('#card').focus({preventScroll: true});
+  renderView(); toTop(); $('#card').focus({preventScroll: true});
 }
 const flagBtn = id => { const on = !!G().flag[id]; return `<button class="g-flag" data-g="flag:${id}" aria-pressed="${on}">${on ? 'On your review list' : 'Review again'}</button>`; };
 
+/* which screen is up: it decides what of the bar and the tabs shows */
+const where = () => state.view === 'pass' ? 'pass' : state.view === 'words' ? 'words' : state.mode === 'home' ? (state.tab || 'today') : state.mode === 'pick' ? 'custom' : 'round';
+function chrome(){
+  const w = where(), n = flagged().length; document.body.dataset.j = w;
+  document.querySelectorAll('#j-tabs button').forEach(b => { if (b.dataset.g === 'tab:' + w) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  const badge = $('#j-tabs .n'); badge.hidden = !n; badge.textContent = n;
+  $('#j-tabs [data-g="tab:rev"]').setAttribute('aria-label', n ? `Review, ${n} ${n === 1 ? 'card' : 'cards'}` : 'Review');
+}
+function go(tab){ if (tab === 'pass') state.view = 'pass'; else { state.view = 'play'; state.mode = 'home'; state.tab = tab; } render(); renderView(); toTop(); }
+
 /* ---------- the page's functions, wrapped ---------- */
-const newRound0 = newRound, pick0 = pick, rate0 = rate, undo0 = undo, renderStatus0 = renderStatus, renderCard0 = renderCard, render0 = render, renderView0 = renderView, start0 = start, adopt0 = adopt;
+const newRound0 = newRound, pick0 = pick, rate0 = rate, undo0 = undo, renderCard0 = renderCard, render0 = render, renderView0 = renderView, start0 = start, adopt0 = adopt;
 newRound = function(ids){ if (!starting && !ids) gsrc = {t: 'custom'}; newRound0(ids); };   // Start round on the Custom round screen
 pick = function(id){               // the points are given here, when the answer is picked, so the rating that follows cannot earn any
   const r = state.round, q = r && r.cur, fresh = !!q && !q.picked && q.options.includes(id), seen = fresh && (q.id in r.first);
@@ -1954,10 +2051,10 @@ undo = function(){                 // undoing the last rating reopens a finished
   undo0();
   if (paid && state.round) Object.assign(state.round, paid);
 };
-renderStatus = function(){
-  renderStatus0();
-  const r = state.round, el = $('#status'), u = el.querySelector('.undo'), h = `<span class="g-xp">XP <b>+${r.xp || 0}</b></span>`;
-  if (u) u.insertAdjacentHTML('beforebegin', h); else el.insertAdjacentHTML('beforeend', h);
+renderStatus = function(){         // over a round: how far, the round's points, Undo. Nothing else.
+  const r = state.round;
+  $('#status').innerHTML = `<span><b>${r.learned.length}</b> of <b>${r.total}</b></span><span class="g-xp"><b>+${r.xp || 0}</b> XP</span>${r.undo ? `<button class="undo" data-act="undo">${r.undo.gone ? 'Undo remove' : 'Undo rating'}</button>` : ''}`;
+  $('#bar').style.width = (100 * r.learned.length / Math.max(1, r.total)) + '%';
 };
 renderCard = function(){           // under an answered card: Review again
   renderCard0();
@@ -1978,37 +2075,38 @@ renderDone = function(){           // the end of a round: what it earned and whe
   let h = `<div class="done">
     <h2>${!r.total ? 'No cards here' : r.clean ? 'Clean run' : wrong ? 'Round finished' : 'Every card right first time'}</h2>
     <div class="score g-score"><div><b>${r.total - wrong}/${r.total}</b><span>right first try</span></div><div><b>+${r.xp || 0}</b><span>XP earned</span></div><div><b>${r.best}</b><span>longest streak</span></div></div>
-    ${r.bonus ? `<p class="fb-meta">The XP includes ${XP.round} for finishing the round${r.clean ? ` and ${XP.clean} for a round with none missed` : ''}.</p>` : ''}
-    <div class="g-won">${routeHTML()}</div>`;
+    ${routeHTML()}`;
   if ((r.stamps || []).length) h += `<p class="g-new"><b>New in your passport:</b> ${r.stamps.map(s => esc(s.k + ' · ' + s.n)).join(', ')}</p>`;
   if (missed.length){
     h += `<p>Missed, or rated Again:</p><ul class="g-miss">` + missed.map(id => { const c = byId[id];
       return `<li><span class="th" lang="th">${esc(c.th)}</span><small>${esc(c.ro)} · ${esc(c.en)}</small>${flagBtn(id)}</li>`; }).join('') + `</ul>`;
   }
-  h += `<div class="actions">${missed.length ? `<button class="primary" data-act="missed">Practise those ${missed.length}</button>` : ''}<button class="${missed.length ? 'ghost' : 'primary'}" data-g="next">Next round</button><button class="ghost" data-g="home">Home</button></div>
-    <p class="fb-meta">${esc(srcName(gsrc))}: ${left.due} still due today, ${left.fresh} new.</p></div>`;
+  h += `<div class="actions">${missed.length ? `<button class="primary" data-act="missed">Practise those ${missed.length}</button>` : ''}<button class="${missed.length ? 'ghost' : 'primary'}" data-g="next">Next round</button><button class="ghost" data-g="home">Done</button></div>
+    <p class="fb-meta">${r.bonus ? `The XP includes ${XP.round} for finishing${r.clean ? ` and ${XP.clean} for none missed` : ''}. ` : ''}${esc(srcName(gsrc))}: ${left.due} still due today, ${left.fresh} new.</p></div>`;
   $('#card').innerHTML = h;
   state.lastMissed = missed;
 };
-render = function(){               // a third screen in the Play view: Home, beside the page's own Custom round screen and the round
+render = function(){               // a third screen in the Play view: Today, Sections and Review, beside the page's Custom round screen and the round
   render0();
   const home = state.mode === 'home';
   $('#home').hidden = !home;
   if (home){ $('#pick').hidden = true; $('#round').hidden = true; renderHome(); }
   else if (state.round) $('#setup-now').textContent = srcName(gsrc);
+  chrome();
 };
-renderView = function(){           // a third tab: Passport
+renderView = function(){           // and a view of its own: Passport
   const pass = state.view === 'pass';
   renderView0();
-  $('#view-pass').hidden = !pass; $('#tab-pass').setAttribute('aria-selected', pass);
-  if (pass){ $('#view-play').hidden = true; $('#tab-play').setAttribute('aria-selected', false); renderPass(); }
+  $('#view-pass').hidden = !pass;
+  if (pass){ $('#view-play').hidden = true; renderPass(); }
   else if (state.view === 'play' && state.mode === 'home') renderHome();
+  chrome();
 };
 adopt = function(){                // progress saved by the other page: a section may have been finished there
   const was = savedJ; adopt0();
   if (savedJ !== was && checkStamps().length) persist();
 };
-start = function(d){               // the page opens on Home; stamps already earned by earlier study are given quietly
+start = function(d){               // the page opens on Today; stamps already earned by earlier study are given quietly
   start0(d);
   if (state.mode !== 'play') state.mode = 'home';
   if (location.hash === '#pass') state.view = 'pass';
@@ -2016,7 +2114,7 @@ start = function(d){               // the page opens on Home; stamps already ear
   render(); renderView();
 };
 
-/* ---------- Home ---------- */
+/* ---------- Today, Sections, Review ---------- */
 function routeHTML(){
   const g = G(), i = stopIdx(g.xp), cur = STOPS[i], nx = STOPS[i + 1], seg = nx ? (g.xp - cur.xp) / (nx.xp - cur.xp) : 0, p = 100 * (i + seg) / (STOPS.length - 1);
   return `<div class="g-route">
@@ -2024,57 +2122,77 @@ function routeHTML(){
     <p class="g-stop"><span class="th" lang="th">${cur.th}</span><span class="ro">${cur.ro}</span><span class="en">${cur.en}</span></p>
     <div class="g-line" style="--p:${p.toFixed(2)}" role="img" aria-label="${g.xp} XP. ${nx ? `${nx.xp - g.xp} more to ${nx.en}` : 'End of the line'}.">
       <span class="f"></span>${STOPS.map((s, k) => `<i class="${k <= i ? 'on' : ''}" style="left:${(100 * k / (STOPS.length - 1)).toFixed(2)}%"></i>`).join('')}<span class="tr"></span></div>
-    <p class="g-next">${nx ? `<b>${(nx.xp - g.xp).toLocaleString()} XP</b> to ${thro(nx)} (${nx.en})` : 'End of the line: you rode all the way to Chiang Mai.'} · <b>${g.xp.toLocaleString()}</b> in all</p>
+    <p class="g-next">${nx ? `<b>${(nx.xp - g.xp).toLocaleString()} XP</b> to ${thro(nx)} (${nx.en})` : 'End of the line: you rode all the way to Chiang Mai.'}</p>
   </div>`;
 }
-function unitTile(u){
+function todayHTML(){
+  const g = G(), all = tally(deckNow()), t = today(), td = g.days[t] || 0, st = streak(), r = state.round, live = !!(r && r.cur), n = flagged().length;
+  const sub = all.due || all.fresh ? `${all.due} due · ${all.fresh} new` : 'Nothing due: practise ahead';
+  return routeHTML() + `<div class="g-go">${live ? `<button class="primary big" data-g="resume">Resume round<small>${esc(srcName(gsrc))} · ${r.learned.length} of ${r.total} done</small></button>` : ''}
+    <button class="${live ? 'ghost' : 'primary big'}" data-g="all">${live ? "New round: today's cards" : "Start today's round"}<small>${sub}</small></button>
+    <button class="ghost" data-g="tab:secs">Pick a section<small>${UNITS.length} to choose from</small></button></div>
+    <div class="g-today">
+      <div><div class="g-ring" style="--p:${Math.min(100, 100 * td / g.goal).toFixed(1)}" role="img" aria-label="${td} of ${g.goal} XP today"></div><b>${td}</b><span>of ${g.goal} XP today</span></div>
+      <div><div class="g-week" role="img" aria-label="Studied on ${[0, 1, 2, 3, 4, 5, 6].filter(d => state.log[t - d]).length} of the last 7 days">${[6, 5, 4, 3, 2, 1, 0].map(d => `<i class="${state.log[t - d] ? 'on' : ''}${d ? '' : ' now'}"></i>`).join('')}</div><b>${st}</b><span>${st === 1 ? 'day' : 'days'} in a row</span></div>
+    </div>` + (n ? `<button class="g-peek" data-g="tab:rev"><b>Review list</b><span>${n} ${n === 1 ? 'card' : 'cards'}</span></button>` : '');
+}
+function unitRow(u){
   const s = unitStat(u), pc = n => s.n ? (100 * n / s.n).toFixed(1) : 0;
   return `<button class="g-unit${G().stamps[u.key] ? ' stamped' : ''}" data-g="unit:${u.key}" aria-label="${esc(u.tag + ': ' + u.name)}. ${s.m} of ${s.n} mastered, ${s.seen} studied, ${s.due} due. ${s.stars} of 3 stars. Play a round.">
     <span class="g-num">${u.gr}</span><span class="g-name">${esc(u.name)}</span>
     <span class="g-stars" aria-hidden="true">${[1, 2, 3].map(k => k <= s.stars ? '<b>★</b>' : '☆').join('')}</span>
-    <span class="g-bar"><i class="seen" style="width:${pc(s.seen)}%"></i><i style="width:${pc(s.m)}%"></i></span>
-    <span class="g-meta"><b>${s.m}</b> of ${s.n} mastered · ${s.seen} studied${s.due ? ` · <b>${s.due} due</b>` : ''}</span>
+    <span class="g-prog"><span class="g-bar"><i class="seen" style="width:${pc(s.seen)}%"></i><i style="width:${pc(s.m)}%"></i></span><span class="g-meta">${s.m} of ${s.n}</span></span>
+    ${s.due ? `<span class="g-due">${s.due} due</span>` : ''}
   </button>`;
 }
-function renderHome(){
-  const g = G(), deck = deckNow(), all = tally(deck), seen = all.due + all.later, t = today(), td = g.days[t] || 0, st = streak(), r = state.round, live = !!(r && r.cur), s = state.settings;
-  let h = routeHTML();
-  h += `<div class="g-today">
-    <div><div class="g-ring" style="--p:${Math.min(100, 100 * td / g.goal).toFixed(1)}" role="img" aria-label="${td} of ${g.goal} XP today"><b>${td}</b></div><span>of <b>${g.goal}</b> XP today</span></div>
-    <div><b>${st}</b><span>${st === 1 ? 'day' : 'days'} in a row</span><div class="g-week" role="img" aria-label="Studied on ${[0, 1, 2, 3, 4, 5, 6].filter(d => state.log[t - d]).length} of the last 7 days">${[6, 5, 4, 3, 2, 1, 0].map(d => `<i class="${state.log[t - d] ? 'on' : ''}${d ? '' : ' now'}"></i>`).join('')}</div></div>
-    <div><b>${seen}</b><span>of ${deck.length} studied</span><span><b>${mastered(deck)}</b> mastered</span></div>
-  </div>`;
-  h += `<div class="g-go">${live ? `<button class="primary big" data-g="resume">Resume round<small>${esc(srcName(gsrc))} · ${r.learned.length} of ${r.total} done</small></button>` : ''}
-    <button class="${live ? 'ghost' : 'primary big'}" data-g="all">${live ? "New round: today's cards" : "Play today's cards"}<small>${all.due} due · ${all.fresh} new</small></button></div>
-    <p class="g-ask">Asking ${DIRS[s.dir]} · ${{both: 'Thai + romanization', thai: 'Thai only', roman: 'romanization only'}[s.show]} · ${s.len} cards a round. <button class="mini" data-act="pick">Change</button></p>`;
-  const fl = srcCards({t: 'flag'});
-  h += `<section class="g-list" aria-label="Review list"><div class="g-list-h"><h3>Review list</h3><span>${fl.length} ${fl.length === 1 ? 'card' : 'cards'}</span>${fl.length ? '<button class="primary" data-g="list">Play list</button>' : ''}</div>` +
-    (fl.length ? `<details id="g-listd"${listOpen ? ' open' : ''}><summary>See the list</summary><ul>` + fl.map(c => `<li><span class="th" lang="th">${esc(c.th)}</span><small>${esc(c.ro)} · ${esc(c.en)}</small><button class="mini" data-g="flag:${c.id}">Take off</button></li>`).join('') + `</ul></details>`
-      : `<p>Cards you want to see again. Tap <b>Review again</b> under any answer and it lands here.</p>`) + `</section>`;
-  for (const S of SECTIONS){
-    const us = UNITS.filter(u => u.sec === S.id);
-    h += `<h3 class="g-sec">${esc(S.name)}<small>${us.filter(u => g.stamps[u.key]).length} of ${us.length} stamped</small></h3><div class="g-units">${us.map(unitTile).join('')}</div>`;
-  }
-  h += `<p class="g-foot"><button class="mini" data-act="pick">Custom round: mix sections, change the question style</button></p>`;
-  $('#home').innerHTML = h;
+function secsHTML(){
+  const g = G(), cur = SEC[state.grp] ? state.grp : (state.grp = SECTIONS[0].id), us = UNITS.filter(u => u.sec === cur);
+  return `<h2 class="g-h">Sections</h2>
+    <div class="g-seg" role="group" aria-label="Group">${SECTIONS.map(S => { const all = UNITS.filter(u => u.sec === S.id);
+      return `<button data-g="grp:${S.id}" aria-pressed="${S.id === cur}">${esc(S.short)}<small>${all.filter(u => g.stamps[u.key]).length} of ${all.length} stamped</small></button>`; }).join('')}</div>
+    <p class="g-sub">${esc(SEC[cur].name)}. Tap one to play a round of it. The bar fills as its cards are mastered.</p>
+    <div class="g-units">${us.map(unitRow).join('')}</div>
+    <div class="g-foot"><button class="g-link" data-act="pick"><span>Custom round<small>Mix sections, change how questions are asked</small></span></button>
+      <button class="g-link" data-g="words"><span>Word list<small>Every card, with search</small></span></button></div>`;
 }
+function revHTML(){
+  const fl = flagged();
+  return `<h2 class="g-h">Review list<small>${fl.length} ${fl.length === 1 ? 'card' : 'cards'}</small></h2>` + (fl.length
+    ? `<div class="g-go" style="margin:0 0 14px"><button class="primary big" data-g="list">Play the list</button></div>
+       <ul class="g-list">` + fl.map(c => `<li><span class="th" lang="th">${esc(c.th)}</span><small>${esc(c.ro)} · ${esc(c.en)}</small><button class="mini" data-g="flag:${c.id}">Take off</button></li>`).join('') + `</ul>`
+    : `<p class="g-empty">Cards you want to see again go here.<br>Tap <b>Review again</b> under any answer.</p>`);
+}
+function renderHome(){ const t = state.tab || 'today'; $('#home').innerHTML = t === 'secs' ? secsHTML() : t === 'rev' ? revHTML() : todayHTML(); }
 
 /* ---------- Passport ---------- */
 function renderPass(){
-  const g = G(), deck = deckNow(), all = tally(deck), i = stopIdx(g.xp);
+  const g = G(), deck = deckNow(), all = tally(deck), i = stopIdx(g.xp), cur = STOPS[i];
   const stamp = (cls, key, k, n, lock, at) => { const d = g.stamps[key];
     return `<div class="g-stamp ${cls}${d ? ' on' : ''}" style="--tilt:${d ? [-3, 2, -1.5, 3, -2.5, 1.5][at % 6] : 0}deg"><span class="k">${esc(k)}</span><span class="n">${esc(n)}</span><span class="d">${esc(d ? dayText(d) : lock)}</span></div>`; };
+  const page = (title, items) => {      // earned stamps shown, the rest folded away
+    const on = items.filter(x => g.stamps[x.key]), off = items.filter(x => !g.stamps[x.key]);
+    return `<h3 class="g-h2">${esc(title)} <small>${on.length} of ${items.length}</small></h3>` +
+      (on.length ? `<div class="g-stamps">${on.map((x, k) => stamp(x.cls, x.key, x.k, x.n, x.lock, k)).join('')}</div>` : `<p class="g-none">None yet.</p>`) +
+      (off.length ? `<details class="g-more"><summary>${off.length} still to earn</summary><div class="g-stamps">${off.map((x, k) => stamp(x.cls, x.key, x.k, x.n, x.lock, k)).join('')}</div></details>` : '');
+  };
   const got = Object.keys(g.stamps).length, of = UNITS.length + FEATS.length;
-  let h = `<h2 class="g-h">Passport</h2>
-    <div class="score g-tiles"><div><b>${g.xp.toLocaleString()}</b><span>XP in all</span></div><div><b>${STOPS[i].en}</b><span>stop ${i + 1} of ${STOPS.length}</span></div><div><b>${all.due + all.later}</b><span>of ${deck.length} cards studied</span></div><div><b>${mastered(deck)}</b><span>mastered</span></div><div><b>${g.rounds}</b><span>rounds finished</span></div><div><b>${g.combo}</b><span>most right in a row</span></div><div><b>${streak()}</b><span>days in a row</span></div><div><b>${got}</b><span>of ${of} stamps</span></div></div>
-    <h3 class="g-h2">Daily goal</h3><p class="g-sub">XP to aim for each day. A right answer is ${XP.right}, a usage drill ${XP.drill}, and a run of right answers adds up to ${XP.run} more each.</p>
+  let h = `<div class="g-pass">
+      <div class="g-pass-h"><p>Passport<span><span class="th" lang="th">หนังสือเดินทาง</span> <span class="g-nb">nǎng-sǔe doen-thaang</span></span></p><span class="g-seal" aria-hidden="true"></span></div>
+      <dl class="g-fields">
+        <div><dt>Current stop</dt><dd>${cur.en} <small>${i + 1} of ${STOPS.length}</small></dd></div>
+        <div><dt>XP</dt><dd>${g.xp.toLocaleString()}</dd></div>
+        <div><dt>Cards mastered</dt><dd>${mastered(deck)} <small>of ${deck.length}</small></dd></div>
+        <div><dt>Cards studied</dt><dd>${all.due + all.later}</dd></div>
+        <div><dt>Days in a row</dt><dd>${streak()}</dd></div>
+        <div><dt>Rounds</dt><dd>${g.rounds} <small>best run ${g.combo}</small></dd></div>
+        <div><dt>Stamps</dt><dd>${got} <small>of ${of}</small></dd></div>
+      </dl></div>
+    <h3 class="g-h2">Daily goal</h3>
     <div class="g-goal" role="group" aria-label="Daily goal">${[50, 100, 200].map(n => `<button class="chip" data-g="goal:${n}" aria-pressed="${g.goal === n}">${n} XP <small>${{50: 'light', 100: 'steady', 200: 'serious'}[n]}</small></button>`).join('')}</div>`;
-  for (const S of SECTIONS){
-    const us = UNITS.filter(u => u.sec === S.id);
-    h += `<h3 class="g-h2">${esc(S.name)}</h3><p class="g-sub">A stamp for each ${S.grpWord.toLowerCase()} once four fifths of its cards are mastered.</p><div class="g-stamps">` +
-      us.map((u, k) => { const s = unitStat(u); return stamp('s-' + S.id, u.key, `${S.short} · ${S.grpWord} ${u.gr}`, u.name, `${s.m} of ${s.need} mastered`, k); }).join('') + `</div>`;
-  }
-  h += `<h3 class="g-h2">Milestones</h3><div class="g-stamps">` + FEATS.map((f, k) => stamp('s-feat', f.key, 'Milestone', f.name, f.how, k)).join('') + `</div>`;
+  for (const S of SECTIONS) h += page(S.name, UNITS.filter(u => u.sec === S.id).map(u => { const s = unitStat(u); return {cls: 's-' + S.id, key: u.key, k: `${S.short} · ${S.grpWord} ${u.gr}`, n: u.name, lock: `${s.m} of ${s.need} mastered`}; }));
+  h += page('Milestones', FEATS.map(f => ({cls: 's-feat', key: f.key, k: 'Milestone', n: f.name, lock: f.how})));
+  h += `<p class="g-sub" style="margin-top:22px">A section's stamp comes when four fifths of its cards are mastered. A right answer is ${XP.right} XP, a usage drill ${XP.drill}, and a run of right answers adds up to ${XP.run} more each.</p>`;
+  h += `<div class="g-links"><a class="g-link" href="../index.html"><span>Thai Cards<small>The plain version, with the same cards and progress</small></span></a></div>`;
   $('#pass').innerHTML = h;
 }
 
@@ -2083,8 +2201,11 @@ document.addEventListener('click', e => {
   if (e.target.closest('#g-toast')){ nextToast(); return; }
   const b = e.target.closest('[data-g]'); if (!b) return;
   const [what, a, n] = b.dataset.g.split(':');
-  if (what === 'home'){ state.mode = 'home'; render(); toTop(); }
-  else if (what === 'resume'){ if (!state.round) return; state.mode = 'play'; render(); toTop(); $('#card').focus({preventScroll: true}); }
+  if (what === 'tab') go(a);
+  else if (what === 'home') go('today');
+  else if (what === 'grp'){ state.grp = a; renderHome(); }
+  else if (what === 'words'){ state.view = 'words'; renderView(); toTop(); }
+  else if (what === 'resume'){ if (!state.round) return; state.view = 'play'; state.mode = 'play'; render(); renderView(); toTop(); $('#card').focus({preventScroll: true}); }
   else if (what === 'all') startFrom({t: 'all'});
   else if (what === 'list') startFrom({t: 'flag'});
   else if (what === 'unit') startFrom({t: 'unit', key: a + ':' + n});
@@ -2092,17 +2213,17 @@ document.addEventListener('click', e => {
   else if (what === 'goal'){ G().goal = +a; persist(); renderPass(); }
   else if (what === 'flag'){
     const f = G().flag; if (f[a]) delete f[a]; else f[a] = 1; persist();
-    if (state.mode === 'home') renderHome();
+    if (state.mode === 'home' && state.view === 'play') renderHome();
     else document.querySelectorAll(`.g-flag[data-g="flag:${a}"]`).forEach(x => { x.outerHTML = flagBtn(a); });
+    chrome();
   }
 });
-document.addEventListener('toggle', e => { if (e.target.id === 'g-listd') listOpen = e.target.open; }, true);
-addEventListener('hashchange', () => { if (location.hash === '#pass'){ state.view = 'pass'; renderView(); } });
-{ // the page's own screens, renamed for where they now sit
-  const p = document.querySelector('.top p'); if (p) p.innerHTML = 'The same cards and progress as <a href="../index.html">Thai Cards</a>, played as a train trip north.';
-  const sg = document.querySelector('.nowbar .setup-go'); if (sg){ sg.textContent = 'Home'; sg.removeAttribute('data-act'); sg.dataset.g = 'home'; }
-  const pt = document.querySelector('.pick-tools'); if (pt) pt.insertAdjacentHTML('afterbegin', '<button class="mini" data-g="home">Back to home</button>');
-  const ph = document.querySelector('#pick-h'); if (ph){ ph.textContent = 'Custom round'; const d = ph.nextElementSibling; if (d) d.textContent = 'Tap chapters and topics to turn them on or off, then start. How to ask, further down, applies to every round, the ones from Home too.'; }
+addEventListener('hashchange', () => { if (location.hash === '#pass') go('pass'); });
+{ // the page's own screens, fitted to where they now sit
+  const sg = document.querySelector('.nowbar .setup-go'); if (sg){ sg.textContent = 'Close'; sg.setAttribute('aria-label', 'Close the round'); sg.removeAttribute('data-act'); sg.dataset.g = 'home'; }
+  const pk = document.querySelector('#pick'); if (pk) pk.insertAdjacentHTML('afterbegin', '<button class="j-back" data-g="tab:secs">Sections</button>');
+  const ph = document.querySelector('#pick-h'); if (ph){ ph.textContent = 'Custom round'; const d = ph.nextElementSibling; if (d) d.textContent = 'Tap chapters and topics to turn them on or off, then start. How to ask, further down, applies to every round.'; }
+  const vw = document.querySelector('#view-words'); if (vw) vw.insertAdjacentHTML('afterbegin', '<button class="j-back" data-g="tab:secs">Sections</button>');
 }
 function start(d){
   d = d || {};
