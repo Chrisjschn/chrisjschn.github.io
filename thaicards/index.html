@@ -1717,7 +1717,7 @@ document.addEventListener('click', e => {
   else if (act === 'again'){ newRound(); }
   else if (act === 'missed'){ newRound(state.lastMissed); }
   else if (b.id === 'reset'){
-    if (b.dataset.armed){ state.stats = {}; state.log = {}; if (state.game) state.game = {flag: state.game.flag || {}}; persist(); mirrorNow(); renderControls(); delete b.dataset.armed; b.textContent = 'Progress cleared'; renderWords(); }
+    if (b.dataset.armed){ state.stats = {}; state.log = {}; if (state.game) state.game = {flag: state.game.flag || {}, fix: state.game.fix || {}}; persist(); mirrorNow(); renderControls(); delete b.dataset.armed; b.textContent = 'Progress cleared'; renderWords(); }
     else { b.dataset.armed = '1'; b.textContent = 'Tap again to clear dots and due dates'; }
   }
 });

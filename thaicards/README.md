@@ -126,6 +126,15 @@ One thing to a screen, four tabs across the bottom:
   stamps: one for a section at four fifths mastered, and twelve milestones. Earned stamps show; the
   rest are folded away. A stamp once earned is kept.
 - **A round** takes the whole screen: a close button, the section's name, a progress bar, the round's XP.
+- **Don't understand?** (owner, 27 Dec 2026: a subtle button that is "essentially, I don't understand
+  this, remove or rework the question", and "it should also mean I want you to verify the accuracy of
+  your examples") is the page's Remove link under another name: a second tap takes the card out of the
+  deck (`gone`, with Undo remove) and puts it in `game.fix` (`id -> {d: day, q: how it was asked}`).
+  Review shows those cards under **Flagged questions**, each with Put back, and **Copy the list** puts
+  them on the clipboard as text, one line a card with its id first, headed by what is wanted. The app
+  has no network, so that paste is how the list reaches whoever maintains the deck: for each card,
+  verify the card, its explanation and its examples (the two audits), then correct it in
+  `store/thaicards/fixes.py`, rewrite the drill, or leave it out, and tell the owner which.
 
 **XP** is given when an answer is picked, never by the rating: 10 for a right answer (15 on a usage
 drill) plus 1 to 5 more in a run of right answers, 4 when the card has already come round in the same

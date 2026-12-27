@@ -248,7 +248,7 @@ html.has-voice .say{display:inline-block}
 .listfoot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;color:var(--muted);font-size:.9rem}
 @media (max-width:520px){.row{grid-template-columns:44px minmax(0,1fr) auto}.row img,.row .noimg{width:44px;height:44px;grid-row:1/3}.row .mid{grid-column:2}.row .encol{grid-column:2}.side{grid-row:1/3;grid-column:3}}
 </style>
-<p class="lead">Every card in the quiz, grouped by section. <b>BananaThai INT1</b> cards come from your slides and show their slide number; where a slide's romanization disagrees with the rest of the deck, the card uses the deck's usual spelling and its note shows what the slide prints. <b>My notes &amp; videos</b> cards come from your study notes and the videos you asked about, and keep the romanization they were written in, so a word that is in both sections can be spelled two ways; its row says where else it appears. Most English meanings are mine, and so are the explanations: open Explain on any row to see a card broken down word by word, a note on how it's used, and an example. A yellow <span class="badge">added</span> badge marks Thai that is not printed on the slides at all. Rows labelled <b>drill</b> in Classifiers are counting phrases I built from that topic's examples; in the quiz they ask you to pick the classifier. Rating a card Good or Easy three times in a row fills its dots, and the line under them shows when it is next due. <b>Usage drills</b> give an English sentence and the Thai sentence with a gap, and you pick the expression that fits; Explain on a drill row shows why each choice fits or does not. <b>Remove</b>, above each question in a round, takes that card out of the deck; the Removed filter here lists those cards, each with Put back.</p>
+<p class="lead">Every card in the quiz, grouped by section. <b>BananaThai INT1</b> cards come from your slides and show their slide number; where a slide's romanization disagrees with the rest of the deck, the card uses the deck's usual spelling and its note shows what the slide prints. <b>My notes &amp; videos</b> cards come from your study notes and the videos you asked about, and keep the romanization they were written in, so a word that is in both sections can be spelled two ways; its row says where else it appears. Most English meanings are mine, and so are the explanations: open Explain on any row to see a card broken down word by word, a note on how it's used, and an example. A yellow <span class="badge">added</span> badge marks Thai that is not printed on the slides at all. Rows labelled <b>drill</b> in Classifiers are counting phrases I built from that topic's examples; in the quiz they ask you to pick the classifier. Rating a card Good or Easy three times in a row fills its dots, and the line under them shows when it is next due. <b>Usage drills</b> give an English sentence and the Thai sentence with a gap, and you pick the expression that fits; Explain on a drill row shows why each choice fits or does not. <b>Don't understand?</b>, above each question in a round, takes that card out of the deck and flags it to be checked and reworked; the Removed filter here lists those cards, each with Put back.</p>
 <div class="find">
   <input id="q" type="search" placeholder="Search Thai, romanization or English" aria-label="Search the word list" autocomplete="off">
   <button class="chip" id="f-all" data-filter="all" aria-pressed="true">All</button>
@@ -470,6 +470,9 @@ body[data-j="round"] .j-bar,body[data-j="round"] .j-tabs,body[data-j="custom"] .
 .g-foot{margin:18px 0 0;display:grid;gap:8px}
 /* Review */
 .g-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.g-h-2{margin-top:30px}
+.g-fixtools{margin:0 0 12px}.g-fixtools button{padding:10px 18px}
+.g-copybox{display:block;width:100%;min-height:120px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:500 .82rem var(--body)}
 .g-list li,.g-miss li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
 .g-list li .th,.g-miss li .th{font-size:1.2rem}
 .g-list li small,.g-miss li small{color:var(--muted);grid-column:1}
@@ -1850,7 +1853,7 @@ function renderWords(){
     h += `<h2 class="sec-h">${esc(S.name)} <small>${esc(S.note)} · ${secAll.length} cards, ${mastered(secAll)} mastered</small></h2>` + sh;
     shown += secShown;
   }
-  $('#wordlist').innerHTML = h || `<p class="lead">${f === 'gone' && !q ? 'No cards have been removed. Remove is above each question during a round.' : 'Nothing matches that search.'}</p>`;
+  $('#wordlist').innerHTML = h || `<p class="lead">${f === 'gone' && !q ? 'No cards have been removed. Don\'t understand? is above each question during a round.' : 'Nothing matches that search.'}</p>`;
   $('#count').textContent = shown + (shown === 1 ? ' card' : ' cards') + (shown < BANK.length ? ' shown of ' + BANK.length : '') + ' · ' + mastered(BANK) + ' mastered';
   document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === f));
   document.querySelectorAll('[data-secf]').forEach(b => b.setAttribute('aria-pressed', b.dataset.secf === sf));
@@ -1905,7 +1908,7 @@ document.addEventListener('click', e => {
   else if (act === 'again'){ newRound(); }
   else if (act === 'missed'){ newRound(state.lastMissed); }
   else if (b.id === 'reset'){
-    if (b.dataset.armed){ state.stats = {}; state.log = {}; if (state.game) state.game = {flag: state.game.flag || {}}; persist(); mirrorNow(); renderControls(); delete b.dataset.armed; b.textContent = 'Progress cleared'; renderWords(); }
+    if (b.dataset.armed){ state.stats = {}; state.log = {}; if (state.game) state.game = {flag: state.game.flag || {}, fix: state.game.fix || {}}; persist(); mirrorNow(); renderControls(); delete b.dataset.armed; b.textContent = 'Progress cleared'; renderWords(); }
     else { b.dataset.armed = '1'; b.textContent = 'Tap again to clear dots and due dates'; }
   }
 });
@@ -1952,7 +1955,7 @@ const FEATS = [   // milestone stamps: ok(g, d) with g = state.game and d = {see
 ];
 function G(){                      // state.game, made whole: the other page only carries it, and Clear my progress empties all but the review list
   let g = state.game; if (!g || typeof g !== 'object' || Array.isArray(g)) g = state.game = {};
-  for (const k of ['flag', 'stamps', 'days']) if (!g[k] || typeof g[k] !== 'object' || Array.isArray(g[k])) g[k] = {};
+  for (const k of ['flag', 'stamps', 'days', 'fix']) if (!g[k] || typeof g[k] !== 'object' || Array.isArray(g[k])) g[k] = {};
   for (const k of ['xp', 'combo', 'rounds', 'perfect']) if (!(g[k] >= 0)) g[k] = 0;
   if (![50, 100, 200].includes(g.goal)) g.goal = 100;
   if (!g.v){ g.v = 1; for (const id in state.stats){ const s = state.stats[id]; if (byId[id]) g.xp += XP.right * (s.r || 0) + XP.miss * (s.w || 0); } }   // study done before the game existed counts
@@ -1966,6 +1969,20 @@ function unitStat(u){              // stars: 1 every card met, 2 half mastered, 
   return {n, seen, m, due: t.due, need, stars: !n ? 0 : m >= need ? 3 : m >= Math.ceil(n * .5) ? 2 : seen === n ? 1 : 0};
 }
 const flagged = () => { const f = G().flag; return BANK.filter(c => f[c.id] && !state.gone[c.id]); };
+const toFix = () => { const f = G().fix; return BANK.filter(c => f[c.id] && state.gone[c.id]); };   // flagged with Don't understand? and still out of the deck
+function fixText(){               // the list as text, to paste to whoever reworks the cards: one line a card, its id first
+  const f = G().fix, cs = toFix();
+  return `Thai Journey: ${cs.length} ${cs.length === 1 ? 'question' : 'questions'} I don't understand. For each one: verify the accuracy of the card, its explanation and its examples, then rework or remove it.\n` + cs.map(c => { const u = UNITS.find(x => x.sec === c.sec && x.gr === c.gr);
+    return [c.id, u ? u.tag : c.sec, (f[c.id] && f[c.id].q) || '', c.th, c.ro, c.en].join(' | '); }).join('\n');
+}
+function copyText(s){             // the clipboard where the web view has one, a selected box to copy from where it does not
+  const done = () => toast('<b>List copied</b><span>Paste it into the chat to have these checked.</span>'), box = () => {
+    const t = document.createElement('textarea'); t.value = s; t.readOnly = true; t.className = 'g-copybox'; t.setAttribute('aria-label', 'The list, to copy');
+    const at = $('#home .g-fixtools'); if (!at) return; const old = $('#home .g-copybox'); if (old) old.remove(); at.after(t); t.focus(); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+    if (ok){ t.remove(); done(); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done, box); else box();
+}
 const thro = s => `<span class="thi" lang="th">${s.th}</span> <span class="tro">${s.ro}</span>`;
 const dayText = d => new Date(d * 864e5).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
 
@@ -2028,7 +2045,7 @@ function chrome(){
 function go(tab){ if (tab === 'pass') state.view = 'pass'; else { state.view = 'play'; state.mode = 'home'; state.tab = tab; } render(); renderView(); toTop(); }
 
 /* ---------- the page's functions, wrapped ---------- */
-const newRound0 = newRound, pick0 = pick, rate0 = rate, undo0 = undo, renderCard0 = renderCard, render0 = render, renderView0 = renderView, start0 = start, adopt0 = adopt;
+const dropCard0 = dropCard, newRound0 = newRound, pick0 = pick, rate0 = rate, undo0 = undo, renderCard0 = renderCard, render0 = render, renderView0 = renderView, start0 = start, adopt0 = adopt;
 newRound = function(ids){ if (!starting && !ids) gsrc = {t: 'custom'}; newRound0(ids); };   // Start round on the Custom round screen
 pick = function(id){               // the points are given here, when the answer is picked, so the rating that follows cannot earn any
   const r = state.round, q = r && r.cur, fresh = !!q && !q.picked && q.options.includes(id), seen = fresh && (q.id in r.first);
@@ -2048,8 +2065,17 @@ rate = function(grade){            // a rating can finish a section, a streak or
   if (!live) return;
   const got = checkStamps(); if (got.length){ (r.stamps = r.stamps || []).push(...got); persist(); }
 };
+dropCard = function(b){           // Don't understand?: the page's Remove, and the card goes on the list of questions to rework
+  const q = state.round && state.round.cur; if (!q) return;
+  if (!b.dataset.armed){ b.dataset.armed = '1'; b.textContent = 'Tap again to flag it and take it out'; return; }
+  const ask = $('#card .ask'), how = ask && ask.firstChild ? ask.firstChild.textContent.trim() : '';
+  G().fix[q.id] = {d: today(), q: how};
+  dropCard0(b);
+  toast('<b>Flagged to check</b><span>Out of your rounds. The list is under Review.</span>', 'fix');
+};
 undo = function(){                 // undoing the last rating reopens a finished round: its finishing points were given once and stay given once
   const r = state.round, paid = r && (r.gdone || r.gpaid) ? {gpaid: 1, bonus: r.bonus || 0, fin: r.fin} : null;
+  if (r && r.undo && r.undo.gone) delete G().fix[r.undo.gone];   // Undo remove takes the flag back too
   undo0();
   if (paid && state.round) Object.assign(state.round, paid);
 };
@@ -2060,6 +2086,7 @@ renderStatus = function(){         // over a round: how far, the round's points,
 };
 renderCard = function(){           // under an answered card: Review again
   renderCard0();
+  const d = $('#card .ask .drop'); if (d) d.textContent = "Don't understand?";
   const q = state.round && state.round.cur, a = q && q.picked ? $('#card .fb-actions') : null;
   if (a) a.insertAdjacentHTML('afterbegin', flagBtn(q.id));
 };
@@ -2163,7 +2190,14 @@ function revHTML(){
   return `<h2 class="g-h">Review list<small>${fl.length} ${fl.length === 1 ? 'card' : 'cards'}</small></h2>` + (fl.length
     ? `<div class="g-go" style="margin:0 0 14px"><button class="primary big" data-g="list">Play the list</button></div>
        <ul class="g-list">` + fl.map(c => `<li><span class="th" lang="th">${esc(c.th)}</span><small>${esc(c.ro)} · ${esc(c.en)}</small><button class="mini" data-g="flag:${c.id}">Take off</button></li>`).join('') + `</ul>`
-    : `<p class="g-empty">Cards you want to see again go here.<br>Tap <b>Review again</b> under any answer.</p>`);
+    : `<p class="g-empty">Cards you want to see again go here.<br>Tap <b>Review again</b> under any answer.</p>`) + fixHTML();
+}
+function fixHTML(){                // under the review list: the questions flagged with Don't understand?
+  const cs = toFix(); if (!cs.length) return '';
+  return `<h2 class="g-h g-h-2">Flagged questions<small>${cs.length} ${cs.length === 1 ? 'question' : 'questions'}</small></h2>
+    <p class="g-sub">Out of your rounds for now. Copy the list and paste it into the chat: each one has its accuracy and examples checked, then is reworked or removed.</p>
+    <div class="g-fixtools"><button class="ghost" data-g="fixcopy">Copy the list</button></div>
+    <ul class="g-list">` + cs.map(c => `<li><span class="th" lang="th">${esc(c.th)}</span><small>${esc(c.ro)} · ${esc(c.en)}</small><button class="mini" data-g="fixback:${c.id}">Put back</button></li>`).join('') + `</ul>`;
 }
 function renderHome(){ const t = state.tab || 'today'; $('#home').innerHTML = t === 'secs' ? secsHTML() : t === 'rev' ? revHTML() : todayHTML(); }
 
@@ -2212,6 +2246,8 @@ document.addEventListener('click', e => {
   else if (what === 'all') startFrom({t: 'all'});
   else if (what === 'quick') startFrom({t: 'all', n: QUICK});
   else if (what === 'list') startFrom({t: 'flag'});
+  else if (what === 'fixcopy') copyText(fixText());
+  else if (what === 'fixback'){ delete G().fix[a]; delete state.gone[a]; persist(); renderHome(); chrome(); }
   else if (what === 'unit') startFrom({t: 'unit', key: a + ':' + n});
   else if (what === 'next'){ if (gsrc.t === 'custom'){ state.mode = 'play'; newRound(); toTop(); } else startFrom(gsrc); }
   else if (what === 'goal'){ G().goal = +a; persist(); renderPass(); }
