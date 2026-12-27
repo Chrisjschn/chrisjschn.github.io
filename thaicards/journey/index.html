@@ -430,8 +430,9 @@ body[data-j="round"] .j-bar,body[data-j="round"] .j-tabs,body[data-j="custom"] .
 .g-next{margin:2px 0 0;font-size:.9rem;color:var(--on-navy-soft)}
 .g-next b{color:var(--on-navy);font-variant-numeric:tabular-nums}
 .g-next .thi{color:var(--on-navy)}
-.g-go{display:grid;gap:10px;margin:16px 0 0}
-.g-go button{display:grid;gap:1px;justify-items:center;width:100%;padding:15px 20px}
+.g-go{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
+.g-go button{grid-column:span 2;display:grid;gap:1px;justify-items:center;width:100%;padding:15px 20px}
+.g-go button.half{grid-column:span 1;padding:15px 8px}
 .g-go .primary.big{font-size:1.12rem}
 .g-go small{font-weight:500;font-size:.84rem;opacity:.85}
 .g-today{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
@@ -1931,7 +1932,8 @@ buildControls();
    not rewritten. What the layer keeps is state.game, saved with the rest of the progress. */
 const STOPS = [{xp: 0, th: 'กรุงเทพ', ro: 'krung-thêep', en: 'Bangkok'}, {xp: 150, th: 'อยุธยา', ro: 'à-yút-thá-yaa', en: 'Ayutthaya'}, {xp: 450, th: 'ลพบุรี', ro: 'lóp-bù-rii', en: 'Lopburi'}, {xp: 900, th: 'นครสวรรค์', ro: 'ná-khawn sà-wǎn', en: 'Nakhon Sawan'}, {xp: 1600, th: 'พิจิตร', ro: 'phí-jìt', en: 'Phichit'}, {xp: 2600, th: 'พิษณุโลก', ro: 'phít-sà-nú-lôok', en: 'Phitsanulok'}, {xp: 4000, th: 'อุตรดิตถ์', ro: 'ùt-tà-rá-dìt', en: 'Uttaradit'}, {xp: 6000, th: 'เด่นชัย', ro: 'dèn-chai', en: 'Den Chai'}, {xp: 9000, th: 'ลำปาง', ro: 'lam-paang', en: 'Lampang'}, {xp: 13000, th: 'ลำพูน', ro: 'lam-phuun', en: 'Lamphun'}, {xp: 18000, th: 'เชียงใหม่', ro: 'chiang-mài', en: 'Chiang Mai'}];   // the line north from Bangkok to Chiang Mai: points move you along it, and each stop is a level
 const ALONE = false;   // true in the iPhone app's copy, which stands on its own; false on the web, beside Thai Cards
-const XP = {right: 10, drill: 15, run: 5, retry: 4, miss: 2, missRetry: 1, round: 20, clean: 30};
+const XP = {right: 10, drill: 15, run: 5, retry: 4, miss: 2, missRetry: 1, round: 20, short: 5, clean: 30};   // short: finishing a round of fewer than ten
+const QUICK = 5;                    // Quick 5 on Today: a round of five of today's cards
 const UNITS = SECTIONS.flatMap(S => ALLGR(S.id).map(n => ({key: S.id + ':' + n, sec: S.id, gr: n, S, name: S.groups[n], tag: `${S.short} · ${S.grpWord} ${n}`})));
 const UNIT = Object.fromEntries(UNITS.map(u => [u.key, u]));
 const FEATS = [   // milestone stamps: ok(g, d) with g = state.game and d = {seen, m, streak} for the whole deck
@@ -2005,12 +2007,12 @@ function srcCards(s){
   if (s.t === 'flag') return flagged();
   return s.t === 'custom' ? pool() : deckNow();
 }
-const srcName = s => s.t === 'unit' ? `${UNIT[s.key].tag}: ${UNIT[s.key].name}` : s.t === 'flag' ? 'Review list' : s.t === 'custom' ? 'Custom round' : "Today's cards";
+const srcName = s => s.n ? 'Quick ' + s.n : s.t === 'unit' ? `${UNIT[s.key].tag}: ${UNIT[s.key].name}` : s.t === 'flag' ? 'Review list' : s.t === 'custom' ? 'Custom round' : "Today's cards";
 function startFrom(s){
   let cs = srcCards(s); const pic = state.settings.dir === 'pic'; if (pic) cs = cs.filter(c => c.img);
   if (!cs.length){ toast(`<b>Nothing to play here</b><span>${pic ? 'No picture cards in this one. Change the question style under Custom round.' : 'No cards in this one.'}</span>`); return; }
   gsrc = s; state.view = 'play'; state.mode = 'play'; starting = true;
-  try { newRound(draw(cs.map(c => c.id), s.t === 'flag' ? 40 : +state.settings.len)); } finally { starting = false; }
+  try { newRound(draw(cs.map(c => c.id), s.n || (s.t === 'flag' ? 40 : +state.settings.len))); } finally { starting = false; }
   renderView(); toTop(); $('#card').focus({preventScroll: true});
 }
 const flagBtn = id => { const on = !!G().flag[id]; return `<button class="g-flag" data-g="flag:${id}" aria-pressed="${on}">${on ? 'On your review list' : 'Review again'}</button>`; };
@@ -2047,7 +2049,7 @@ rate = function(grade){            // a rating can finish a section, a streak or
   const got = checkStamps(); if (got.length){ (r.stamps = r.stamps || []).push(...got); persist(); }
 };
 undo = function(){                 // undoing the last rating reopens a finished round: its finishing points were given once and stay given once
-  const r = state.round, paid = r && (r.gdone || r.gpaid) ? {gpaid: 1, bonus: r.bonus || 0} : null;
+  const r = state.round, paid = r && (r.gdone || r.gpaid) ? {gpaid: 1, bonus: r.bonus || 0, fin: r.fin} : null;
   undo0();
   if (paid && state.round) Object.assign(state.round, paid);
 };
@@ -2067,7 +2069,7 @@ renderDone = function(){           // the end of a round: what it earned and whe
   if (r.total && !r.gdone){
     r.gdone = 1; r.clean = !wrong && r.total >= 10;
     if (r.gpaid) r.xp = (r.xp || 0) + r.bonus;               // finished before, then a rating was undone
-    else { g.rounds++; if (r.clean) g.perfect++; r.bonus = XP.round + (r.clean ? XP.clean : 0); gain(r.bonus); }
+    else { g.rounds++; if (r.clean) g.perfect++; r.fin = r.total >= 10 ? XP.round : XP.short; r.bonus = r.fin + (r.clean ? XP.clean : 0); gain(r.bonus); }
     (r.stamps = r.stamps || []).push(...checkStamps(true));  // quietly: this screen lists them
     persist(); renderStatus();
   }
@@ -2082,7 +2084,7 @@ renderDone = function(){           // the end of a round: what it earned and whe
       return `<li><span class="th" lang="th">${esc(c.th)}</span><small>${esc(c.ro)} · ${esc(c.en)}</small>${flagBtn(id)}</li>`; }).join('') + `</ul>`;
   }
   h += `<div class="actions">${missed.length ? `<button class="primary" data-act="missed">Practise those ${missed.length}</button>` : ''}<button class="${missed.length ? 'ghost' : 'primary'}" data-g="next">Next round</button><button class="ghost" data-g="home">Done</button></div>
-    <p class="fb-meta">${r.bonus ? `The XP includes ${XP.round} for finishing${r.clean ? ` and ${XP.clean} for none missed` : ''}. ` : ''}${esc(srcName(gsrc))}: ${left.due} still due today, ${left.fresh} new.</p></div>`;
+    <p class="fb-meta">${r.bonus ? `The XP includes ${r.fin || XP.round} for finishing${r.clean ? ` and ${XP.clean} for none missed` : ''}. ` : ''}${esc(srcName(gsrc))}: ${left.due} still due today, ${left.fresh} new.</p></div>`;
   $('#card').innerHTML = h;
   state.lastMissed = missed;
 };
@@ -2130,7 +2132,8 @@ function todayHTML(){
   const sub = all.due || all.fresh ? `${all.due} due · ${all.fresh} new` : 'Nothing due: practise ahead';
   return routeHTML() + `<div class="g-go">${live ? `<button class="primary big" data-g="resume">Resume round<small>${esc(srcName(gsrc))} · ${r.learned.length} of ${r.total} done</small></button>` : ''}
     <button class="${live ? 'ghost' : 'primary big'}" data-g="all">${live ? "New round: today's cards" : "Start today's round"}<small>${sub}</small></button>
-    <button class="ghost" data-g="tab:secs">Pick a section<small>${UNITS.length} to choose from</small></button></div>
+    <button class="ghost half" data-g="quick">Quick ${QUICK}<small>${QUICK} questions</small></button>
+    <button class="ghost half" data-g="tab:secs">Pick a section<small>${UNITS.length} to choose from</small></button></div>
     <div class="g-today">
       <div><div class="g-ring" style="--p:${Math.min(100, 100 * td / g.goal).toFixed(1)}" role="img" aria-label="${td} of ${g.goal} XP today"></div><b>${td}</b><span>of ${g.goal} XP today</span></div>
       <div><div class="g-week" role="img" aria-label="Studied on ${[0, 1, 2, 3, 4, 5, 6].filter(d => state.log[t - d]).length} of the last 7 days">${[6, 5, 4, 3, 2, 1, 0].map(d => `<i class="${state.log[t - d] ? 'on' : ''}${d ? '' : ' now'}"></i>`).join('')}</div><b>${st}</b><span>${st === 1 ? 'day' : 'days'} in a row</span></div>
@@ -2207,6 +2210,7 @@ document.addEventListener('click', e => {
   else if (what === 'words'){ state.view = 'words'; renderView(); toTop(); }
   else if (what === 'resume'){ if (!state.round) return; state.view = 'play'; state.mode = 'play'; render(); renderView(); toTop(); $('#card').focus({preventScroll: true}); }
   else if (what === 'all') startFrom({t: 'all'});
+  else if (what === 'quick') startFrom({t: 'all', n: QUICK});
   else if (what === 'list') startFrom({t: 'flag'});
   else if (what === 'unit') startFrom({t: 'unit', key: a + ':' + n});
   else if (what === 'next'){ if (gsrc.t === 'custom'){ state.mode = 'play'; newRound(); toTop(); } else startFrom(gsrc); }

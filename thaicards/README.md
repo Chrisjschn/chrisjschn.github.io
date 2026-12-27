@@ -114,7 +114,9 @@ One thing to a screen, four tabs across the bottom:
 - **Today** opens first: the stop you are at on the line from Bangkok to Chiang Mai (the level ladder:
   11 stops named in Thai with romanization, reached at 0, 150, 450, 900, 1,600, 2,600, 4,000, 6,000,
   9,000, 13,000 and 18,000 XP), **Start today's round**, **Pick a section**, today's XP against the
-  goal, and the run of days. It fits a phone screen without scrolling.
+  goal, and the run of days. It fits a phone screen without scrolling. **Quick 5** (owner, 27 Dec 2026: "a
+  quick blitz like 5 question button on the Home Screen") sits beside Pick a section: five of today's
+  cards, due ones first, and Next round on its results gives five more.
 - **Sections** shows one group at a time (INT1, My notes, Drills): a row for each of the 34 sections
   with its progress bar, what is due and up to three stars (every card met, half mastered, four fifths
   mastered). A row plays a round of that section. Custom round and the Word list are reached from here.
@@ -127,7 +129,8 @@ One thing to a screen, four tabs across the bottom:
 
 **XP** is given when an answer is picked, never by the rating: 10 for a right answer (15 on a usage
 drill) plus 1 to 5 more in a run of right answers, 4 when the card has already come round in the same
-round, 2 for a miss; 20 for finishing a round and 30 more for a round of ten or more with none missed.
+round, 2 for a miss; 20 for finishing a round of ten or more (5 for a shorter one, so short rounds cannot be
+farmed) and 30 more for a round of ten or more with none missed.
 Undoing the last rating does not pay a round twice.
 
 **Progress.** The game's own data is the `game` field of the same JSON under `int1-thai-quiz:v1`
