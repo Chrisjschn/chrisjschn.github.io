@@ -3,7 +3,9 @@
 The owner's Thai flashcard page: 869 cards in two sections (the BananaThai INT1 beginner course in
 eight chapters, and his own notes and video vocabulary in nineteen topics), with Anki-style
 scheduling: after each answer the card is rated Again, Hard, Good or Easy, and the rating sets the
-day it comes back. Pictures for 58 INT1 words, a Listen mode read by the device's Thai voice, and a
+day it comes back. The line under each button is that day ("in 4 days"), so it differs from card to
+card: a new card starts at a day or four and the gap grows each time the card is known; the bar is
+headed "It comes back:" so that reads as intended (`rateBar` in `store/thaicards/addons.py`). Pictures for 58 INT1 words, a Listen mode read by the device's Thai voice, and a
 Word list with search. Written in another chat as a single-file web page and brought here on
 24 Dec 2026 to ship as an iOS app through `ios-app-thaicards/` (TestFlight, the owner's own use).
 
