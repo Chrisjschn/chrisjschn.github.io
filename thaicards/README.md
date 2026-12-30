@@ -54,7 +54,7 @@ do not know it.
   and rebuild.
 - `drills.js` is written by `store/thaicards/drills/build.py` from `drills/drills.py`. Never edit it
   by hand. The build checks each drill (one gap, the frame plus the first option gives the sentence,
-  the parts spell it, every word spelled as the My notes section spells it, romanization available
+  the parts spell it, every word spelled as the My notes section of the built deck spells it, romanization available
   for every Thai word inside a note) and writes nothing if a check fails.
 - `fonts/` is written by `store/thaicards/fetch-fonts.py`: Mali, Noto Sans and Sarabun, Thai and
   Latin subsets, so the app loads nothing from the network (SIL Open Font License; `LICENSE.txt`).
@@ -66,9 +66,26 @@ do not know it.
   carries over between uploads and from the owner's earlier page. Drill ids (`u101` and up) are
   permanent in the same way: add new ones, never reuse one.
 - The learner cannot read Thai script yet. Always show romanization with any Thai.
-- The two sections use different romanization systems on purpose. Do not merge them. The drills
-  use the My notes one (kâw, láew, khoei), never INT1's (gâaw, láaew, koei). Mango Thai uses the key
-  in the owner's own Mango notes: the My notes spelling except dt for ต and bp for ป.
+- **One romanization throughout** (owner, 30 Dec 2026: "standardize the romanization? you have
+  different spelling for a lot of words"). The upload writes INT1 in BananaThai's spelling (gin,
+  kráp, pǒm, gâaw) and My notes in another (kin, khráp, pai, tàe), and the earlier rule here was to
+  leave both alone. Now every card, part, example and note is in the key from the owner's own Mango
+  notes: dt ต and bp ป without a puff of air; th, ph, kh with one; k for ก; a doubled vowel is long;
+  ooe long and oe short as in "fur"; aw, ae and ue spelled the same short or long; a word's
+  syllables joined by hyphens. `store/thaicards/romanize.py` holds the key, reads the two older
+  spellings, and is applied by `import.py` last, so the upload and `fixes.py` stay in the spelling
+  they came in and a newer upload is converted the same way. It also settles the words the sections
+  disagreed on (ได้ dâai, เช้า cháao, ไม้ máai; น้ำ is náam alone or at the end of a word and nám at
+  the start of a compound such as น้ำแข็ง) and gives each word one hyphen form (tham-ngaan, wan-níi;
+  jooe kan, thîi nǎi). **The build stops** if a syllable is not in the key, if one Thai word or phrase
+  has two spellings anywhere in the deck, or if a word is joined in one place and split in another;
+  the fix goes in that file's `WORDS` or `FORMS`. `python3 store/thaicards/romanize.py --check`
+  runs the same check on the built deck. Mango cards and the drills are written in the key at the
+  source (`mango.py`, `drills/drills.py`) and held to the same check. The spellings were compared
+  with a pronunciation library (tltk) on 30 Dec 2026: 2,050 of 2,228 distinct spellings matched,
+  and the rest are words written short and said long or loanwords said as people say them (เล่น
+  lên, เก่ง kèng, แอป áep), each read by hand; not checked by a native speaker. The slide notes on 42
+  INT1 cards ("Slide 4 prints ...") still quote the slide as printed.
 - A drill has exactly one defensible answer. A wrong option either breaks the grammar or changes
   the meaning, and its note says which; two expressions that both work in a frame cannot both be
   options. New drills go through the two audits (Thai accuracy, then craft: is there a second
@@ -160,8 +177,8 @@ runs it credits the answers already in the progress (10 a right one, 2 a miss). 
 the points and stamps back to the start and keeps the review list. The two iPhone apps are separate
 and do not share progress.
 
-The Thai written for the game is the stop names and หนังสือเดินทาง (nǎng-sǔe doen-thaang, passport), in
-the My notes romanization. The stop names were checked by a second pass on 26 Dec 2026 (spelling, tones,
+The Thai written for the game is the stop names and หนังสือเดินทาง (nǎng-sǔe dooen-thaang, passport), in
+the deck's one romanization (the build checks the stop names with the cards). The stop names were checked by a second pass on 26 Dec 2026 (spelling, tones,
 order on the Northern Line: no corrections); none of it by a native speaker.
 
 ## What does not apply here
