@@ -357,7 +357,7 @@ const SECTIONS = [
     'Your first Thai conversation', 'At a café', 'What is it? Who is that?', 'Buying fruits at a local market', 'At a restaurant', "What's your hobby?", 'Telling your daily routines', 'Making an appointment'],
     chips:[null, 'First conversation', 'At a café', 'What and who', 'At the market', 'At a restaurant', 'Hobbies', 'Daily routine', 'Appointments']},
   {id:'notes', name:'My notes & videos', short:'My notes', note:'From your study notes and the videos you asked about', grpWord:'Topic', groups:[null, "Morning routine", "Goals & habits", "Time & questions", "Describing", "Verbs", "People & places", "Weather", "Days & work", "Daily routine", "Classifiers", "Colors", "Food & drink", "Animals", "Clothes", "Getting around", "Beach", "Where things are", "Phrases", "Sentences"]},
-  {id:'mango', name:'Mango Thai', short:'Mango', note:'From your Mango lessons (Chapter 4)', grpWord:'Lesson', groups:[null, "Finding a place", "Getting across town", "Giving directions", "Landmarks", "Asking for help", "More directions"]}
+  {id:'mango', name:'Mango Thai', short:'Mango', note:'From your Mango lessons (Chapter 4)', grpWord:'Lesson', groups:[null, "Finding a place", "Getting across town", "Giving directions", "Landmarks", "Asking for help", "Short answers", "Step by step", "Getting your bearings", "A polite request", "Good manners"]}
 ];
 // Usage drills (drills.js, written by store/thaicards/drills/build.py) are a third section: gap sentences, each with its own set of look-alike answers
 const DRILLS = Array.isArray(window.DRILLS) ? window.DRILLS : [];
@@ -1316,27 +1316,62 @@ const BANK = [
 {"id":"mg075","sec":"mango","gr":5,"k":"p","g":"ph","th":"เราหลงทาง แถวนี้มีสถานีตำรวจไหม","ro":"rao lǒng thaang, thǎew níi mii sà-thǎa-nii dtam-rùat mǎi","en":"We're lost. Is there a police station around here?"},
 {"id":"mg076","sec":"mango","gr":5,"k":"p","g":"ph","th":"เราหลงทาง สถานีตำรวจไปทางไหน","ro":"rao lǒng thaang, sà-thǎa-nii dtam-rùat bpai thaang nǎi","en":"We're lost. Where is the police station?"},
 {"id":"mg077","sec":"mango","gr":5,"k":"p","g":"ph","th":"หลงทาง","ro":"lǒng thaang","en":"to be lost"},
-{"id":"mg078","sec":"mango","gr":5,"k":"p","g":"ph","th":"อยู่ตรงนั้น","ro":"yùu dtrong nán","en":"It's over there."},
-{"id":"mg079","sec":"mango","gr":5,"k":"p","g":"ph","th":"ตรงนั้น","ro":"dtrong nán","en":"over there"},
-{"id":"mg080","sec":"mango","gr":5,"k":"p","g":"ph","th":"ห้องน้ำอยู่ตรงนั้น","ro":"hâwng-náam yùu dtrong nán","en":"The bathroom is over there."},
-{"id":"mg081","sec":"mango","gr":5,"k":"p","g":"ph","th":"เอทีเอ็มอยู่ตรงนั้น","ro":"ee-thii-em yùu dtrong nán","en":"The ATM is over there."},
-{"id":"mg082","sec":"mango","gr":5,"k":"w","g":"adj","th":"ไกล","ro":"klai","en":"far"},
-{"id":"mg083","sec":"mango","gr":5,"k":"p","g":"ph","th":"อยู่ไกล","ro":"yùu klai","en":"It's far."},
-{"id":"mg084","sec":"mango","gr":5,"k":"p","g":"ph","th":"โรงพยาบาลอยู่ไกล","ro":"roong-phá-yaa-baan yùu klai","en":"The hospital is far."},
-{"id":"mg085","sec":"mango","gr":5,"k":"p","g":"ph","th":"สนามบินอยู่ไกล","ro":"sà-nǎam-bin yùu klai","en":"The airport is far."},
-{"id":"mg086","sec":"mango","gr":5,"k":"p","g":"ph","th":"อยู่ไม่ไกล","ro":"yùu mâi klai","en":"It's not far."},
-{"id":"mg087","sec":"mango","gr":5,"k":"p","g":"ph","th":"ร้านอาหารอยู่ไม่ไกล","ro":"ráan aa-hǎan yùu mâi klai","en":"The restaurant is not far."},
-{"id":"mg088","sec":"mango","gr":5,"k":"w","g":"adj","th":"ใกล้ ๆ","ro":"klâi-klâi","en":"nearby"},
-{"id":"mg089","sec":"mango","gr":5,"k":"p","g":"ph","th":"ธนาคารอยู่ใกล้ ๆ","ro":"thá-naa-khaan yùu klâi-klâi","en":"The bank is nearby."},
-{"id":"mg090","sec":"mango","gr":5,"k":"p","g":"ph","th":"สถานีรถไฟฟ้าอยู่ใกล้ ๆ","ro":"sà-thǎa-nii rót-fai-fáa yùu klâi-klâi","en":"The Skytrain station is nearby."},
-{"id":"mg091","sec":"mango","gr":5,"k":"p","g":"ph","th":"มี อยู่ตรงนั้น","ro":"mii, yùu dtrong nán","en":"There is. It's over there."},
-{"id":"mg092","sec":"mango","gr":5,"k":"p","g":"ph","th":"มี อยู่ไม่ไกล","ro":"mii, yùu mâi klai","en":"There is. It's not far."},
-{"id":"mg093","sec":"mango","gr":5,"k":"p","g":"ph","th":"มี อยู่ไม่ไกล เดินตรงไป อยู่ทางซ้าย","ro":"mii, yùu mâi klai, dooen dtrong bpai, yùu thaang sáai","en":"There is. It's not far. Straight ahead and to the left."},
-{"id":"mg094","sec":"mango","gr":5,"k":"p","g":"ph","th":"ไม่มี","ro":"mâi mii","en":"There isn't."},
-{"id":"mg095","sec":"mango","gr":5,"k":"p","g":"ph","th":"ไม่มี อยู่ไกล","ro":"mâi mii, yùu klai","en":"There isn't. It's far."},
-{"id":"mg096","sec":"mango","gr":6,"k":"p","g":"ph","th":"เลี้ยวซ้าย","ro":"líao sáai","en":"to turn left"},
-{"id":"mg097","sec":"mango","gr":6,"k":"w","g":"v","th":"เลี้ยว","ro":"líao","en":"to turn"},
-{"id":"mg098","sec":"mango","gr":6,"k":"p","g":"ph","th":"เลี้ยวขวา","ro":"líao khwǎa","en":"to turn right"}
+{"id":"mg078","sec":"mango","gr":6,"k":"p","g":"ph","th":"อยู่ตรงนั้น","ro":"yùu dtrong nán","en":"It's over there."},
+{"id":"mg079","sec":"mango","gr":6,"k":"p","g":"ph","th":"ตรงนั้น","ro":"dtrong nán","en":"over there"},
+{"id":"mg080","sec":"mango","gr":6,"k":"p","g":"ph","th":"ห้องน้ำอยู่ตรงนั้น","ro":"hâwng-náam yùu dtrong nán","en":"The bathroom is over there."},
+{"id":"mg081","sec":"mango","gr":6,"k":"p","g":"ph","th":"เอทีเอ็มอยู่ตรงนั้น","ro":"ee-thii-em yùu dtrong nán","en":"The ATM is over there."},
+{"id":"mg082","sec":"mango","gr":6,"k":"w","g":"adj","th":"ไกล","ro":"klai","en":"far"},
+{"id":"mg083","sec":"mango","gr":6,"k":"p","g":"ph","th":"อยู่ไกล","ro":"yùu klai","en":"It's far."},
+{"id":"mg084","sec":"mango","gr":6,"k":"p","g":"ph","th":"โรงพยาบาลอยู่ไกล","ro":"roong-phá-yaa-baan yùu klai","en":"The hospital is far."},
+{"id":"mg085","sec":"mango","gr":6,"k":"p","g":"ph","th":"สนามบินอยู่ไกล","ro":"sà-nǎam-bin yùu klai","en":"The airport is far."},
+{"id":"mg086","sec":"mango","gr":6,"k":"p","g":"ph","th":"อยู่ไม่ไกล","ro":"yùu mâi klai","en":"It's not far."},
+{"id":"mg087","sec":"mango","gr":6,"k":"p","g":"ph","th":"ร้านอาหารอยู่ไม่ไกล","ro":"ráan aa-hǎan yùu mâi klai","en":"The restaurant is not far."},
+{"id":"mg088","sec":"mango","gr":6,"k":"w","g":"adj","th":"ใกล้ ๆ","ro":"klâi-klâi","en":"nearby"},
+{"id":"mg089","sec":"mango","gr":6,"k":"p","g":"ph","th":"ธนาคารอยู่ใกล้ ๆ","ro":"thá-naa-khaan yùu klâi-klâi","en":"The bank is nearby."},
+{"id":"mg090","sec":"mango","gr":6,"k":"p","g":"ph","th":"สถานีรถไฟฟ้าอยู่ใกล้ ๆ","ro":"sà-thǎa-nii rót-fai-fáa yùu klâi-klâi","en":"The Skytrain station is nearby."},
+{"id":"mg091","sec":"mango","gr":6,"k":"p","g":"ph","th":"มี อยู่ตรงนั้น","ro":"mii, yùu dtrong nán","en":"There is. It's over there."},
+{"id":"mg092","sec":"mango","gr":6,"k":"p","g":"ph","th":"มี อยู่ไม่ไกล","ro":"mii, yùu mâi klai","en":"There is. It's not far."},
+{"id":"mg093","sec":"mango","gr":6,"k":"p","g":"ph","th":"มี อยู่ไม่ไกล เดินตรงไป อยู่ทางซ้าย","ro":"mii, yùu mâi klai, dooen dtrong bpai, yùu thaang sáai","en":"There is. It's not far. Straight ahead and to the left."},
+{"id":"mg094","sec":"mango","gr":6,"k":"p","g":"ph","th":"ไม่มี","ro":"mâi mii","en":"There isn't."},
+{"id":"mg095","sec":"mango","gr":6,"k":"p","g":"ph","th":"ไม่มี อยู่ไกล","ro":"mâi mii, yùu klai","en":"There isn't. It's far."},
+{"id":"mg096","sec":"mango","gr":7,"k":"p","g":"ph","th":"เลี้ยวซ้าย","ro":"líao sáai","en":"to turn left"},
+{"id":"mg097","sec":"mango","gr":7,"k":"w","g":"v","th":"เลี้ยว","ro":"líao","en":"to turn"},
+{"id":"mg098","sec":"mango","gr":7,"k":"p","g":"ph","th":"เลี้ยวขวา","ro":"líao khwǎa","en":"to turn right"},
+{"id":"mg099","sec":"mango","gr":7,"k":"w","g":"fn","th":"แล้ว","ro":"láew","en":"and (then)"},
+{"id":"mg100","sec":"mango","gr":7,"k":"p","g":"ph","th":"แล้วเลี้ยวซ้าย","ro":"láew líao sáai","en":"and turn left"},
+{"id":"mg101","sec":"mango","gr":7,"k":"p","g":"ph","th":"แล้วเลี้ยวขวา","ro":"láew líao khwǎa","en":"and turn right"},
+{"id":"mg102","sec":"mango","gr":7,"k":"p","g":"ph","th":"เดินตรงไป แล้วเลี้ยวซ้าย","ro":"dooen dtrong bpai, láew líao sáai","en":"Straight ahead and turn left."},
+{"id":"mg103","sec":"mango","gr":7,"k":"p","g":"ph","th":"เดินตรงไป แล้วเลี้ยวขวา","ro":"dooen dtrong bpai, láew líao khwǎa","en":"Straight ahead and turn right."},
+{"id":"mg104","sec":"mango","gr":8,"k":"w","g":"n","th":"แผนที่","ro":"phǎen-thîi","en":"map"},
+{"id":"mg105","sec":"mango","gr":8,"k":"w","g":"pos","th":"ใน","ro":"nai","en":"in"},
+{"id":"mg106","sec":"mango","gr":8,"k":"p","g":"ph","th":"ตรงไหน","ro":"dtrong nǎi","en":"where exactly"},
+{"id":"mg107","sec":"mango","gr":8,"k":"p","g":"ph","th":"อยู่ตรงไหน","ro":"yùu dtrong nǎi","en":"Where is it exactly?"},
+{"id":"mg108","sec":"mango","gr":8,"k":"p","g":"ph","th":"เราอยู่ตรงไหน","ro":"rao yùu dtrong nǎi","en":"Where are we?"},
+{"id":"mg109","sec":"mango","gr":8,"k":"p","g":"ph","th":"ในแผนที่","ro":"nai phǎen-thîi","en":"on the map"},
+{"id":"mg110","sec":"mango","gr":8,"k":"p","g":"ph","th":"เราอยู่ตรงไหนในแผนที่","ro":"rao yùu dtrong nǎi nai phǎen-thîi","en":"Where are we on the map?"},
+{"id":"mg111","sec":"mango","gr":8,"k":"p","g":"ph","th":"ผมอยู่ตรงไหนในแผนที่","ro":"phǒm yùu dtrong nǎi nai phǎen-thîi","en":"Where am I on the map? (a man speaking)"},
+{"id":"mg112","sec":"mango","gr":8,"k":"p","g":"ph","th":"เราหลงทาง","ro":"rao lǒng thaang","en":"We're lost."},
+{"id":"mg113","sec":"mango","gr":8,"k":"p","g":"ph","th":"เราหลงทาง เราอยู่ตรงไหนในแผนที่","ro":"rao lǒng thaang, rao yùu dtrong nǎi nai phǎen-thîi","en":"We're lost. Where are we on the map?"},
+{"id":"mg114","sec":"mango","gr":8,"k":"p","g":"ph","th":"ตรงนี้","ro":"dtrong níi","en":"right here"},
+{"id":"mg115","sec":"mango","gr":8,"k":"p","g":"ph","th":"อยู่ตรงนี้","ro":"yùu dtrong níi","en":"It's right here."},
+{"id":"mg116","sec":"mango","gr":8,"k":"p","g":"ph","th":"อยู่ตรงนี้ อยู่หน้าธนาคาร","ro":"yùu dtrong níi, yùu nâa thá-naa-khaan","en":"It's right here, in front of the bank."},
+{"id":"mg117","sec":"mango","gr":8,"k":"p","g":"ph","th":"ร้านอาหารอยู่ตรงไหนในแผนที่","ro":"ráan aa-hǎan yùu dtrong nǎi nai phǎen-thîi","en":"Where is the restaurant on the map?"},
+{"id":"mg118","sec":"mango","gr":8,"k":"p","g":"ph","th":"สนามบินอยู่ตรงไหนในแผนที่","ro":"sà-nǎam-bin yùu dtrong nǎi nai phǎen-thîi","en":"Where is the airport on the map?"},
+{"id":"mg119","sec":"mango","gr":8,"k":"p","g":"ph","th":"อยู่ตรงนี้ อยู่ตรงข้ามสถานีรถไฟฟ้า","ro":"yùu dtrong níi, yùu dtrong khâam sà-thǎa-nii rót-fai-fáa","en":"It's right here, opposite the Skytrain station."},
+{"id":"mg120","sec":"mango","gr":8,"k":"p","g":"ph","th":"อยู่ตรงนี้ อยู่ติดกับสถานีตำรวจ","ro":"yùu dtrong níi, yùu dtìt kàp sà-thǎa-nii dtam-rùat","en":"It's right here, next to the police station."},
+{"id":"mg121","sec":"mango","gr":8,"k":"p","g":"ph","th":"อยู่ตรงนี้ เดินตรงไป แล้วเลี้ยวขวา ร้านอาหารอยู่ทางซ้าย","ro":"yùu dtrong níi, dooen dtrong bpai, láew líao khwǎa, ráan aa-hǎan yùu thaang sáai","en":"It's right here. Straight ahead and turn right. The restaurant is to the left."},
+{"id":"mg122","sec":"mango","gr":8,"k":"p","g":"ph","th":"อยู่ตรงนี้ เดินตรงไป เลี้ยวขวา แล้วเลี้ยวซ้าย ร้านอาหารอยู่ทางขวา","ro":"yùu dtrong níi, dooen dtrong bpai, líao khwǎa, láew líao sáai, ráan aa-hǎan yùu thaang khwǎa","en":"It's right here. Straight ahead, turn right, and turn left. The restaurant is to the right."},
+{"id":"mg123","sec":"mango","gr":9,"k":"w","g":"v","th":"ชี้","ro":"chíi","en":"to point"},
+{"id":"mg124","sec":"mango","gr":9,"k":"p","g":"ph","th":"ให้หน่อย","ro":"hâi nòi","en":"please (do it for me)"},
+{"id":"mg125","sec":"mango","gr":9,"k":"p","g":"ph","th":"ชี้ในแผนที่ให้หน่อย","ro":"chíi nai phǎen-thîi hâi nòi","en":"Can you show me on the map?"},
+{"id":"mg126","sec":"mango","gr":9,"k":"p","g":"ph","th":"ชี้ในแผนที่ให้หน่อย เราอยู่ตรงไหน","ro":"chíi nai phǎen-thîi hâi nòi, rao yùu dtrong nǎi","en":"Can you show me on the map where we are?"},
+{"id":"mg127","sec":"mango","gr":9,"k":"p","g":"ph","th":"ชี้ในแผนที่ให้หน่อย ถนนสีลมอยู่ตรงไหน","ro":"chíi nai phǎen-thîi hâi nòi, thà-nǒn sǐi-lom yùu dtrong nǎi","en":"Can you show me on the map where Silom Road is?"},
+{"id":"mg128","sec":"mango","gr":10,"k":"p","g":"ph","th":"ขอบคุณ","ro":"khàwp-khun","en":"Thank you. (no polite word at the end)"},
+{"id":"mg129","sec":"mango","gr":10,"k":"p","g":"ph","th":"ไม่เป็นไร","ro":"mâi bpen rai","en":"You're welcome. (no polite word at the end)"},
+{"id":"mg130","sec":"mango","gr":10,"k":"p","g":"ph","th":"ไม่เป็นไรครับ","ro":"mâi bpen rai khráp","en":"You're welcome. (a man speaking)"},
+{"id":"mg131","sec":"mango","gr":10,"k":"p","g":"ph","th":"ขอบคุณค่ะ","ro":"khàwp-khun khâ","en":"Thank you. (a woman speaking)"},
+{"id":"mg132","sec":"mango","gr":10,"k":"p","g":"ph","th":"ไม่เป็นไรค่ะ","ro":"mâi bpen rai khâ","en":"You're welcome. (a woman speaking)"},
+{"id":"mg133","sec":"mango","gr":10,"k":"p","g":"ph","th":"ขอบคุณครับ","ro":"khàwp-khun khráp","en":"Thank you. (a man speaking)"}
 ];
 BANK.push(...DRILLS);
 // Explanations live in explanations.json, one record per card: id, p = parts [Thai, romanization, meaning], n = note, e = example [Thai, romanization, English]
@@ -1368,7 +1403,7 @@ const saved = load();
 const state = {
   view: 'play',
   mode: 'pick',                    // pick = the start screen where topics are chosen, play = a round
-  settings: {v: 3, gr: Object.fromEntries(SECTIONS.map(S => [S.id, ALLGR(S.id)])), kinds:['w','p'], dir:'mix', show:'both', len:'20'},   // gr: chapters/topics switched on in each section; an empty list leaves the section out
+  settings: {v: 3, gr: Object.fromEntries(SECTIONS.map(S => [S.id, ALLGR(S.id)])), n: Object.fromEntries(SECTIONS.map(S => [S.id, S.n])), kinds:['w','p'], dir:'mix', show:'both', len:'20'},   // gr: chapters/topics switched on in each section; an empty list leaves the section out
   stats: (saved.stats && typeof saved.stats === 'object') ? saved.stats : {},
   log: (saved.log && typeof saved.log === 'object' && !Array.isArray(saved.log)) ? saved.log : {},   // answers rated on each day (day number -> count)
   gone: (saved.gone && typeof saved.gone === 'object' && !Array.isArray(saved.gone)) ? saved.gone : {},   // cards taken out of the deck with Remove (id -> 1)
@@ -1384,6 +1419,8 @@ function applySettings(s){
     if (onlySrc && !onlySrc.includes(S.id)){ state.settings.gr[S.id] = []; continue; }
     if (!Array.isArray(gr[S.id])) continue;
     const g = [...new Set(gr[S.id].map(Number).filter(n => n >= 1 && n <= S.n))].sort((a, b) => a - b);
+    const had = +((s.n && typeof s.n === 'object' ? s.n : {mango: 6})[S.id]) || S.n;   // lessons the section had when these settings were saved
+    if (g.length) for (let n = had + 1; n <= S.n; n++) if (!g.includes(n)) g.push(n);   // lessons added since start switched on
     if (g.length || s.v) state.settings.gr[S.id] = g;
   }
   const kinds = (s.kinds || []).filter(k => k === 'w' || k === 'p');

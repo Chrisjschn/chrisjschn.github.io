@@ -45,7 +45,7 @@ do not know it.
   the other times of day, which makes 870 cards: the upload's 869 and this one.
 - **Mango Thai** is a section this repo adds (owner, 27 Dec 2026: "i really want to be able to quiz
   the words and phrases i am getting from mango"): the words and phrases he types up from the Mango
-  Languages Thai course, one group a lesson, so far Chapter 4 (directions), lessons 1 to 6. Its
+  Languages Thai course, one group a lesson: all of Chapter 4 (directions), lessons 1 to 10, 133 cards (30 Dec 2026). Its
   source is `store/thaicards/mango.py` (rules at the top; his own text is kept beside it in
   `mango/source/`), which `import.py` applies after `fixes.py`: the section, the cards (ids `mg001`
   and up, kept for good), a record for each in `explanations.json` and a `mango` map in
@@ -144,7 +144,7 @@ One thing to a screen, four tabs across the bottom:
   goal, and the run of days. It fits a phone screen without scrolling. **Quick 5** (owner, 27 Dec 2026: "a
   quick blitz like 5 question button on the Home Screen") sits beside Pick a section: five of today's
   cards, due ones first, and Next round on its results gives five more.
-- **Sections** shows one group at a time (INT1, My notes, Mango, Drills): a row for each of the 40 sections
+- **Sections** shows one group at a time (INT1, My notes, Mango, Drills): a row for each of the 44 sections
   with its progress bar, what is due and up to three stars (every card met, half mastered, four fifths
   mastered). A row plays a round of that section. Custom round and the Word list are reached from here.
 - **Review** is the owner's own list. **Review again** under any answered card puts the card on it
