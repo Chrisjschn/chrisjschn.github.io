@@ -444,25 +444,79 @@ body[data-j="round"] .j-bar,body[data-j="round"] .j-tabs,body[data-j="custom"] .
 .g-h2 small{font:500 .85rem var(--body);letter-spacing:0;color:var(--muted);margin-left:6px;font-variant-numeric:tabular-nums}
 .g-sub{margin:0 0 10px;color:var(--muted);font-size:.9rem;max-width:60ch}
 /* Today: the stop, one button, today's numbers */
-.g-route{background:var(--navy);color:var(--on-navy);border-radius:28px;padding:22px 22px 20px;display:grid;gap:2px;position:relative;overflow:hidden}
+.ln-n{--lc:#ffc533;--lcd:#946200}.ln-ne{--lc:#ff9a7a;--lcd:#b5431c}.ln-e{--lc:#74ccff;--lcd:#0a69a3}.ln-s{--lc:#d0b8ff;--lcd:#6b41c4}   /* a line's colour: on navy and dark, on light */
+.g-route{background:var(--navy);color:var(--on-navy);border-radius:28px;padding:20px 22px 0;display:grid;position:relative;overflow:hidden}
 .g-route::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:var(--navy-2);opacity:.55}
 .g-route > *{position:relative;z-index:1}
-.g-eyebrow{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--on-navy-soft)}
-.g-stop{margin:6px 0 0;display:grid;gap:0}
-.g-stop .th{font-size:clamp(2.3rem,10vw,3rem);line-height:1.3;font-weight:600}
-.g-stop .ro{font-size:1.05rem;color:var(--on-navy-soft)}
-.g-stop .en{font:700 1.15rem var(--display);letter-spacing:-.01em;margin-top:2px}
-.g-line{position:relative;height:28px;margin:14px 12px 4px}
+.g-eyebrow{margin:0;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--on-navy-soft);font-variant-numeric:tabular-nums}
+.g-lname{display:inline-flex;align-items:center;gap:8px;color:var(--on-navy)}
+.g-lname::before{content:"";width:16px;height:6px;border-radius:3px;background:var(--lc)}
+.g-leg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px;container-type:inline-size}
+.g-leg.one{grid-template-columns:minmax(0,1fr)}
+.g-st{display:grid;align-content:start;min-width:0}
+.g-st.to{text-align:right;justify-items:end}
+.g-st small{font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--on-navy-soft)}
+.g-st .th{font-size:calc(var(--fit,1)*1.75rem);font-size:min(1.75rem,calc((50cqw - 7px)/(var(--n)*.72)));line-height:1.45;font-weight:600;white-space:nowrap}   /* a name as large as its half of the ticket allows: --n letters wide, a Thai letter at most .72em; --fit is for a browser without container units */
+.g-st .ro{font-size:.92rem;line-height:1.3;color:var(--on-navy-soft)}
+.g-st .en{font:700 1rem/1.25 var(--display);letter-spacing:-.01em;margin-top:2px}
+.g-leg.one .g-st .th{font-size:calc(var(--fit,1)*2.4rem);font-size:min(2.6rem,calc(100cqw/(var(--n)*.72)));line-height:1.3}
+.g-leg.one .g-st .ro{font-size:1.05rem}
+.g-leg.one .g-st .en{font-size:1.15rem}
+.g-route.arr .g-st small{color:var(--lc)}
+.g-line{position:relative;height:28px;margin:10px 13px 0}
 .g-line::before,.g-line .f{content:"";position:absolute;left:0;top:12px;height:4px;border-radius:2px}
-.g-line::before{right:0;background:rgba(255,255,255,.22)}
-.g-line .f{width:calc(var(--p)*1%);background:#ffc533}
-.g-line i{position:absolute;top:9px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--navy);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
-.g-line i.on{background:#ffc533;box-shadow:none}
+.g-line::before{right:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 6px,transparent 6px 11px)}
+.g-line .f{width:calc(var(--p)*1%);background:var(--lc)}
+.g-line i{position:absolute;top:8px;width:12px;height:12px;margin-left:-6px;border-radius:50%}
+.g-line i:first-of-type{left:0;background:var(--lc)}
+.g-line i:last-of-type{left:100%;background:var(--navy);box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.6)}
 .g-line .tr{position:absolute;top:3px;left:calc(var(--p)*1%);width:26px;height:22px;margin-left:-13px;border-radius:8px;background:#ffffff;box-shadow:0 0 0 3px var(--navy);transition:left .5s ease}
 .g-line .tr::before{content:"";position:absolute;left:5px;right:5px;top:5px;height:6px;border-radius:2px;background:var(--navy)}
-.g-next{margin:2px 0 0;font-size:.9rem;color:var(--on-navy-soft)}
-.g-next b{color:var(--on-navy);font-variant-numeric:tabular-nums}
-.g-next .thi{color:var(--on-navy)}
+.g-next{margin:4px 0 0;display:flex;justify-content:space-between;gap:12px;font-size:.9rem;color:var(--on-navy-soft);font-variant-numeric:tabular-nums}
+.g-next b{color:var(--on-navy)}
+.g-next .thi,.g-about .thi{color:var(--on-navy);font-family:var(--thai)}
+.g-about{margin:0;font-size:.9rem;line-height:1.45;color:var(--on-navy-soft);text-wrap:pretty}
+.g-about b{color:var(--on-navy);font-weight:700}
+.g-about.lead{margin-top:10px;font-size:1rem;color:var(--on-navy)}
+.g-about.lead + .g-about{margin-top:8px}
+/* the ticket's stub, under a perforation with a notch at each edge: what this stop is known for, and the way to the Route screen */
+.g-stub{margin:16px -22px 0;padding:14px 22px 16px;border-top:2px dashed rgba(255,255,255,.28);display:grid;gap:10px;background:rgba(8,12,34,.16)}
+.g-stub::before,.g-stub::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg)}
+.g-stub::before{left:-10px}
+.g-stub::after{right:-10px}
+.g-way{border:0;background:none;padding:2px 0;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--on-navy);font-weight:700;font-size:.92rem;text-align:left}
+.g-way small{font-weight:500;font-size:.84rem;color:var(--on-navy-soft);display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.g-way small::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg)}
+/* the Route screen: every line, every stop, top to bottom */
+.g-rline{--lp:var(--lcd);margin-top:26px}
+.g-rline h3{margin:0;display:flex;align-items:center;gap:9px;font:700 1.12rem var(--display);letter-spacing:-.01em}
+.g-rline h3::before{content:"";width:16px;height:6px;border-radius:3px;background:var(--lp)}
+.g-rline h3 small{font:500 .85rem var(--body);letter-spacing:0;color:var(--muted);font-variant-numeric:tabular-nums}
+.g-rline > p{margin:2px 0 14px;color:var(--muted);font-size:.88rem}
+.g-rline > p .thi{font-family:var(--thai);color:var(--ink)}
+.g-rline ol{list-style:none;margin:0;padding:0}
+.g-rs{position:relative;padding:0 0 18px 32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline}
+.g-rs::before{content:"";position:absolute;left:6px;top:16px;bottom:-10px;width:3px;border-radius:2px;background:var(--line)}
+.g-rs:last-child{padding-bottom:0}
+.g-rs:last-child::before{display:none}
+.g-rs.on::before{background:var(--lp)}
+.g-rs.now::before{background:linear-gradient(var(--lp) calc(var(--p)*1%),var(--line) 0)}
+.g-rs .dot{position:absolute;left:0;top:9px;width:15px;height:15px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--line)}
+.g-rs.on .dot,.g-rs.now .dot{background:var(--lp);box-shadow:none}
+.g-rs.here .dot{box-shadow:0 0 0 5px color-mix(in srgb,var(--lp) 26%,transparent)}
+.g-rs .nm{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px}
+.g-rs .th{font-size:1.3rem;line-height:1.4}
+.g-rs .ro{color:var(--muted);font-size:.9rem}
+.g-rs .en{grid-column:1;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.g-rs .en i{font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:2px 9px;background:var(--lp);color:var(--bg)}
+.g-rs .when{grid-column:2;grid-row:1/3;align-self:center;text-align:right;font-size:.8rem;line-height:1.3;color:var(--muted);font-variant-numeric:tabular-nums}
+.g-rs .when b{display:block;color:var(--ink);font-size:.9rem}
+.g-rs .note{grid-column:1/-1;margin:4px 0 0;font-size:.88rem;line-height:1.45;color:var(--muted);text-wrap:pretty}
+.g-rs .note .thi{font-family:var(--thai);color:var(--ink)}
+.g-rs.off .th,.g-rs.off .en,.g-rs.next .th{color:var(--muted)}
+.g-rs.org{padding-bottom:14px}
+.g-rs.org .th{font-size:1.05rem}
+.g-rs.org .en{font-weight:500;font-size:.88rem;color:var(--muted)}
 .g-go{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
 .g-go button{grid-column:span 2;display:grid;gap:1px;justify-items:center;width:100%;padding:15px 20px}
 .g-go button.half{grid-column:span 1;padding:15px 8px}
@@ -524,8 +578,9 @@ body[data-j="round"] .j-bar,body[data-j="round"] .j-tabs,body[data-j="custom"] .
 .score.g-score b{font:800 1.5rem var(--display);letter-spacing:-.02em}
 .score.g-score span{display:block;line-height:1.25}
 .done h2{font:800 1.7rem/1.15 var(--display);letter-spacing:-.03em}
-.done .g-route{border-radius:22px;padding:18px 18px 16px}
-.done .g-stop .th{font-size:1.9rem}
+.done .g-route{border-radius:22px;padding:18px 18px 0}
+.done .g-stub{margin:14px -18px 0;padding:13px 18px 15px}
+.done .g-stub::before,.done .g-stub::after{background:var(--surface)}
 .g-new{background:var(--teal-soft);border-radius:16px;padding:11px 16px}
 .done .actions{display:grid;gap:8px}
 .done .actions button{width:100%;padding:13px 18px}
@@ -551,6 +606,10 @@ body[data-j="round"] .j-bar,body[data-j="round"] .j-tabs,body[data-j="custom"] .
 .g-stamp .k{font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .g-stamp .n{font:700 .95rem/1.2 var(--display);text-wrap:balance}
 .g-stamp .d{font-size:.74rem;font-variant-numeric:tabular-nums}
+.g-stamp .t{font-size:1.2rem;line-height:1.35}
+.g-stamp .r{font-size:.74rem;line-height:1.25}
+.g-stamp.s-at{--stamp:var(--lcd)}
+.g-stamp.s-at:not(.on) .t{color:var(--ink)}
 .g-stamp.on{border:3px double var(--stamp);color:var(--stamp);transform:rotate(var(--tilt));background:var(--surface)}
 .g-stamp.s-int1{--stamp:#22306b}.g-stamp.s-notes{--stamp:#a3271a}.g-stamp.s-use{--stamp:#0f6b52}.g-stamp.s-mango{--stamp:#6b2d8f}.g-stamp.s-abc{--stamp:#0b5f7a}.g-stamp.s-feat{--stamp:#8a5a00}
 .g-more{margin-top:10px}
@@ -567,6 +626,8 @@ body[data-j="round"] .j-bar,body[data-j="round"] .j-tabs,body[data-j="custom"] .
 .g-toast span{font-size:.9rem}
 .g-toast .thi{font-family:var(--thai);font-size:1.02rem}
 @keyframes g-in{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g-rline{--lp:var(--lc)}:root:not([data-theme="light"]) .g-stamp.s-at{--stamp:var(--lc)}}
+:root[data-theme="dark"] .g-rline{--lp:var(--lc)}:root[data-theme="dark"] .g-stamp.s-at{--stamp:var(--lc)}
 @media (prefers-reduced-motion:reduce){.g-toast,.g-xp.hit b{animation:none}.g-line .tr{transition:none}}
 /* romanization after Thai inside notes */
 .tro{font-style:italic;font-weight:500;letter-spacing:.01em}
@@ -2370,7 +2431,8 @@ buildControls();
 /* ---------- Thai Journey: the game layer (store/thaicards/journey.py) ----------
    It sits on top of the page: the cards, the ratings and the due dates are the page's own, and its functions are wrapped,
    not rewritten. What the layer keeps is state.game, saved with the rest of the progress. */
-const STOPS = [{xp: 0, th: 'กรุงเทพ', ro: 'grung-thêep', en: 'Bangkok'}, {xp: 150, th: 'อยุธยา', ro: 'à-yút-thá-yaa', en: 'Ayutthaya'}, {xp: 450, th: 'ลพบุรี', ro: 'lóp-bù-rii', en: 'Lopburi'}, {xp: 900, th: 'นครสวรรค์', ro: 'ná-khawn sà-wǎn', en: 'Nakhon Sawan'}, {xp: 1600, th: 'พิจิตร', ro: 'phí-jìt', en: 'Phichit'}, {xp: 2600, th: 'พิษณุโลก', ro: 'phít-sà-nú-lôok', en: 'Phitsanulok'}, {xp: 4000, th: 'อุตรดิตถ์', ro: 'ùt-dtà-rá-dìt', en: 'Uttaradit'}, {xp: 6000, th: 'เด่นชัย', ro: 'dèn-chai', en: 'Den Chai'}, {xp: 9000, th: 'ลำปาง', ro: 'lam-bpaang', en: 'Lampang'}, {xp: 13000, th: 'ลำพูน', ro: 'lam-phuun', en: 'Lamphun'}, {xp: 18000, th: 'เชียงใหม่', ro: 'chiang-mài', en: 'Chiang Mai'}];   // the line north from Bangkok to Chiang Mai: points move you along it, and each stop is a level
+const STOPS = [{"id": "bkk", "ln": "n", "xp": 0, "th": "กรุงเทพ", "ro": "grung-thêep", "en": "Bangkok", "note": "The name means city of angels. Every line of the tour starts here."}, {"id": "ayu", "ln": "n", "xp": 150, "th": "อยุธยา", "ro": "à-yút-thá-yaa", "en": "Ayutthaya", "note": "The capital of Siam for four centuries, until 1767. Its temple ruins stand on a river island."}, {"id": "lop", "ln": "n", "xp": 450, "th": "ลพบุรี", "ro": "lóp-bù-rii", "en": "Lopburi", "note": "The monkey town: the macaques of its Khmer-style ruins made it famous."}, {"id": "nsw", "ln": "n", "xp": 900, "th": "นครสวรรค์", "ro": "ná-khawn sà-wǎn", "en": "Nakhon Sawan", "note": "Heavenly city. The Ping and Nan rivers join here and become the Chao Phraya."}, {"id": "pct", "ln": "n", "xp": 1600, "th": "พิจิตร", "ro": "phí-jìt", "en": "Phichit", "note": "Home of Chalawan, the crocodile king of the old tale Krai Thong."}, {"id": "psl", "ln": "n", "xp": 2600, "th": "พิษณุโลก", "ro": "phít-sà-nú-lôok", "en": "Phitsanulok", "note": "Home of Phra Phuttha Chinnarat, one of the most revered Buddha images in the country."}, {"id": "utt", "ln": "n", "xp": 4000, "th": "อุตรดิตถ์", "ro": "ùt-dtà-rá-dìt", "en": "Uttaradit", "note": "The name means northern landing: it was a river port. Known for langsat and durian."}, {"id": "den", "ln": "n", "xp": 6000, "th": "เด่นชัย", "ro": "dèn-chai", "en": "Den Chai", "note": "Where you get off for Phrae and Nan, two old towns of the north."}, {"id": "lpg", "ln": "n", "xp": 9000, "th": "ลำปาง", "ro": "lam-bpaang", "en": "Lampang", "note": "Known for its horse-drawn carriages: the only Thai town where they still run."}, {"id": "lpn", "ln": "n", "xp": 13000, "th": "ลำพูน", "ro": "lam-phuun", "en": "Lamphun", "note": "Once Hariphunchai, a Mon kingdom older than Chiang Mai. Known for its longan."}, {"id": "cnx", "ln": "n", "xp": 18000, "th": "เชียงใหม่", "ro": "chiang-mài", "en": "Chiang Mai", "note": "The name means new city (<span class=\"thi\" lang=\"th\">ใหม่</span> <span class=\"tro\">mài</span> is new). Founded in 1296 as the capital of Lanna."}, {"id": "sbr", "ln": "ne", "xp": 23000, "th": "สระบุรี", "ro": "sà-rà-bù-rii", "en": "Saraburi", "note": "Home of Wat Phra Phutthabat, the temple built over a footprint of the Buddha."}, {"id": "pkc", "ln": "ne", "xp": 28000, "th": "ปากช่อง", "ro": "bpàak-châwng", "en": "Pak Chong", "note": "The way in to Khao Yai, Thailand's first national park."}, {"id": "nma", "ln": "ne", "xp": 33000, "th": "นครราชสีมา", "ro": "ná-khawn râat-chá-sǐi-maa", "en": "Nakhon Ratchasima", "note": "Everyone calls it Korat (<span class=\"thi\" lang=\"th\">โคราช</span> <span class=\"tro\">khoo-râat</span>). The gateway to Isan, the northeast."}, {"id": "kkn", "ln": "ne", "xp": 38000, "th": "ขอนแก่น", "ro": "khǎwn-gàen", "en": "Khon Kaen", "note": "At the centre of Isan, and home of its first university."}, {"id": "udn", "ln": "ne", "xp": 43000, "th": "อุดรธานี", "ro": "ù-dawn thaa-nii", "en": "Udon Thani", "note": "<span class=\"thi\" lang=\"th\">อุดร</span> <span class=\"tro\">ù-dawn</span> means north. Near Ban Chiang, a prehistoric village known for its red painted pottery."}, {"id": "nki", "ln": "ne", "xp": 48000, "th": "หนองคาย", "ro": "nǎwng-khaai", "en": "Nong Khai", "note": "On the Mekong. The Friendship Bridge carries the line across to Laos."}, {"id": "ccs", "ln": "e", "xp": 53000, "th": "ฉะเชิงเทรา", "ro": "chà-chooeng-sao", "en": "Chachoengsao", "note": "Also called <span class=\"thi\" lang=\"th\">แปดริ้ว</span> <span class=\"tro\">bpàet-ríw</span>, eight strips. Home of Luang Pho Sothon, a much-loved Buddha image."}, {"id": "cbi", "ln": "e", "xp": 58000, "th": "ชลบุรี", "ro": "chon-bù-rii", "en": "Chonburi", "note": "<span class=\"thi\" lang=\"th\">ชล</span> <span class=\"tro\">chon</span> is a formal word for water: the town of water, on the Gulf of Thailand."}, {"id": "sri", "ln": "e", "xp": 63000, "th": "ศรีราชา", "ro": "sǐi-raa-chaa", "en": "Si Racha", "note": "The seaside town that gave Sriracha sauce its name."}, {"id": "pty", "ln": "e", "xp": 68000, "th": "พัทยา", "ro": "phát-thá-yaa", "en": "Pattaya", "note": "The beach city. It was a fishing village until the 1960s."}, {"id": "npt", "ln": "s", "xp": 74000, "th": "นครปฐม", "ro": "ná-khawn bpà-thǒm", "en": "Nakhon Pathom", "note": "The name means first city. Phra Pathom Chedi here is the tallest stupa in Thailand."}, {"id": "rbr", "ln": "s", "xp": 80000, "th": "ราชบุรี", "ro": "râat-chá-bù-rii", "en": "Ratchaburi", "note": "The king's town. Known for water jars painted with dragons, and for the Damnoen Saduak floating market."}, {"id": "pbi", "ln": "s", "xp": 86000, "th": "เพชรบุรี", "ro": "phét-chá-bù-rii", "en": "Phetchaburi", "note": "<span class=\"thi\" lang=\"th\">เพชร</span> <span class=\"tro\">phét</span> is diamond: the diamond town. Known for sweets made with palm sugar."}, {"id": "hhn", "ln": "s", "xp": 92000, "th": "หัวหิน", "ro": "hǔa-hǐn", "en": "Hua Hin", "note": "<span class=\"thi\" lang=\"th\">หัว</span> <span class=\"tro\">hǔa</span> head, <span class=\"thi\" lang=\"th\">หิน</span> <span class=\"tro\">hǐn</span> stone: named for the rocks on its beach. A royal seaside town."}, {"id": "pkn", "ln": "s", "xp": 98000, "th": "ประจวบคีรีขันธ์", "ro": "bprà-jùap khii-rii-khǎn", "en": "Prachuap Khiri Khan", "note": "Thailand is at its narrowest in this province: about a dozen kilometres from the sea to Myanmar."}, {"id": "cpn", "ln": "s", "xp": 104000, "th": "ชุมพร", "ro": "chum-phawn", "en": "Chumphon", "note": "The gateway to the south, and the pier for the boats to Ko Tao."}, {"id": "srt", "ln": "s", "xp": 110000, "th": "สุราษฎร์ธานี", "ro": "sù-râat thaa-nii", "en": "Surat Thani", "note": "The name means city of good people. The stop for the ferries to Ko Samui."}, {"id": "ptl", "ln": "s", "xp": 116000, "th": "พัทลุง", "ro": "phát-thá-lung", "en": "Phatthalung", "note": "The home of nang talung, the shadow puppet plays of the south."}, {"id": "hdy", "ln": "s", "xp": 122000, "th": "หาดใหญ่", "ro": "hàat-yài", "en": "Hat Yai", "note": "<span class=\"thi\" lang=\"th\">หาด</span> <span class=\"tro\">hàat</span> is beach and <span class=\"thi\" lang=\"th\">ใหญ่</span> <span class=\"tro\">yài</span> is big, but the city is inland. The biggest city in the south."}, {"id": "pdb", "ln": "s", "xp": 128000, "th": "ปาดังเบซาร์", "ro": "bpaa-dang-bee-saa", "en": "Padang Besar", "note": "The border. Thai trains end at the station just inside Malaysia, where Malaysia's trains take over."}];   // the tour: four lines out of Bangkok, ridden one after the other. Points move you along, and each stop is a level
+const LINES = [{"id": "n", "en": "Northern Line", "th": "สายเหนือ", "ro": "sǎai nǔea"}, {"id": "ne", "en": "Northeastern Line", "th": "สายตะวันออกเฉียงเหนือ", "ro": "sǎai dtà-wan-àwk chǐang nǔea"}, {"id": "e", "en": "Eastern Line", "th": "สายตะวันออก", "ro": "sǎai dtà-wan-àwk"}, {"id": "s", "en": "Southern Line", "th": "สายใต้", "ro": "sǎai dtâai"}], LINE = Object.fromEntries(LINES.map(l => [l.id, l]));
 const ALONE = false;   // true in the iPhone app's copy, which stands on its own; false on the web, beside Thai Cards
 const XP = {right: 10, drill: 15, run: 5, retry: 4, miss: 2, missRetry: 1, round: 20, short: 5, clean: 30};   // short: finishing a round of fewer than ten
 const QUICK = 5;                    // Quick 5 on Today: a round of five of today's cards
@@ -2396,9 +2458,19 @@ function G(){                      // state.game, made whole: the other page onl
   for (const k of ['xp', 'combo', 'rounds', 'perfect']) if (!(g[k] >= 0)) g[k] = 0;
   if (![50, 100, 200].includes(g.goal)) g.goal = 100;
   if (!g.v){ g.v = 1; for (const id in state.stats){ const s = state.stats[id]; if (byId[id]) g.xp += XP.right * (s.r || 0) + XP.miss * (s.w || 0); } }   // study done before the game existed counts
+  const at = stopIdx(g.xp);         // a stamp for every stop reached. One reached before stops had stamps gets the day the days' XP says it was reached
+  if (STOPS.some((s, j) => j <= at && !g.stamps['at:' + s.id])){
+    const ds = Object.keys(g.days).map(Number).sort((a, b) => a - b); let k = 0, sum = g.xp - ds.reduce((n, d) => n + g.days[d], 0), day = ds.length ? ds[0] : today();
+    STOPS.forEach((s, j) => { if (j > at) return; while (k < ds.length && sum < s.xp){ day = ds[k]; sum += g.days[ds[k++]]; } if (!g.stamps['at:' + s.id]) g.stamps['at:' + s.id] = day; });
+  }
   return g;
 }
 const stopIdx = xp => STOPS.reduce((at, s, i) => xp >= s.xp ? i : at, 0);
+function leg(xp){                  // where the train is: the stop reached, the next one, how far along. At the end of a line the next leg is the new line's first, out of Bangkok again
+  const i = stopIdx(xp), cur = STOPS[i], nx = STOPS[i + 1] || null, turn = !!nx && nx.ln !== cur.ln;
+  return {i, cur, nx, turn, ln: LINE[(nx || cur).ln], from: turn ? STOPS[0] : cur, f: nx ? (xp - cur.xp) / (nx.xp - cur.xp) : 1, left: nx ? nx.xp - xp : 0};
+}
+const wideTh = th => th.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').length;   // how many letters wide a Thai name is: the marks above and below a letter take no room
 const deckNow = () => BANK.filter(c => !state.gone[c.id]);
 const unitCards = u => BANK.filter(c => c.sec === u.sec && c.gr === u.gr && !state.gone[c.id]);
 function unitStat(u){              // stars: 1 every card met, 2 half mastered, 3 four fifths mastered (that is also the stamp)
@@ -2450,7 +2522,9 @@ function gain(n){                  // points: along the line, into today's count
   g.xp += n; g.days[t] = had + n; if (r) r.xp = (r.xp || 0) + n;
   for (const d in g.days) if (+d < t - 400) delete g.days[d];
   const at = stopIdx(g.xp);
-  if (at > before){ const s = STOPS[at]; if (r) (r.stops = r.stops || []).push(at); toast(`<b>Arrived in ${s.en}</b><span>${thro(s)} · stop ${at + 1} of ${STOPS.length}</span>`, 'stop'); }
+  if (at > before){ const s = STOPS[at];
+    for (let k = before + 1; k <= at; k++){ g.stamps['at:' + STOPS[k].id] = t; if (r) (r.stops = r.stops || []).push(k); }
+    toast(`<b>Arrived in ${s.en}</b><span>${thro(s)} · stop ${at + 1} of ${STOPS.length}</span>`, 'stop'); }
   if (had < g.goal && had + n >= g.goal) toast(`<b>Daily goal reached</b><span>${g.goal} XP today</span>`, 'goal');
 }
 
@@ -2475,7 +2549,7 @@ const flagBtn = id => { const on = !!G().flag[id]; return `<button class="g-flag
 const where = () => state.view === 'pass' ? 'pass' : state.view === 'words' ? 'words' : state.mode === 'home' ? (state.tab || 'today') : state.mode === 'pick' ? 'custom' : 'round';
 function chrome(){
   const w = where(), n = flagged().length; document.body.dataset.j = w;
-  document.querySelectorAll('#j-tabs button').forEach(b => { if (b.dataset.g === 'tab:' + w) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  document.querySelectorAll('#j-tabs button').forEach(b => { if (b.dataset.g === 'tab:' + (w === 'route' ? 'today' : w)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   const badge = $('#j-tabs .n'); badge.hidden = !n; badge.textContent = n;
   $('#j-tabs [data-g="tab:rev"]').setAttribute('aria-label', n ? `Review, ${n} ${n === 1 ? 'card' : 'cards'}` : 'Review');
 }
@@ -2541,8 +2615,9 @@ renderDone = function(){           // the end of a round: what it earned and whe
   let h = `<div class="done">
     <h2>${!r.total ? 'No cards here' : r.clean ? 'Clean run' : wrong ? 'Round finished' : 'Every card right first time'}</h2>
     <div class="score g-score"><div><b>${r.total - wrong}/${r.total}</b><span>right first try</span></div><div><b>+${r.xp || 0}</b><span>XP earned</span></div><div><b>${r.best}</b><span>longest streak</span></div></div>
-    ${routeHTML()}`;
-  if ((r.stamps || []).length) h += `<p class="g-new"><b>New in your passport:</b> ${r.stamps.map(s => esc(s.k + ' · ' + s.n)).join(', ')}</p>`;
+    ${routeHTML(r.stops)}`;
+  const news = [...(r.stops || []).map(k => ({k: 'Place', n: STOPS[k].en})), ...(r.stamps || [])];
+  if (news.length) h += `<p class="g-new"><b>New in your passport:</b> ${news.map(s => esc(s.k + ' · ' + s.n)).join(', ')}</p>`;
   if (missed.length){
     h += `<p>Missed, or rated Again:</p><ul class="g-miss">` + missed.map(id => { const c = byId[id];
       return `<li><span class="th" lang="th">${esc(c.th)}</span><small>${esc(c.ro)} · ${esc(c.en)}</small>${flagBtn(id)}</li>`; }).join('') + `</ul>`;
@@ -2581,15 +2656,43 @@ start = function(d){               // the page opens on Today; stamps already ea
 };
 
 /* ---------- Today, Sections, Review ---------- */
-function routeHTML(){
-  const g = G(), i = stopIdx(g.xp), cur = STOPS[i], nx = STOPS[i + 1], seg = nx ? (g.xp - cur.xp) / (nx.xp - cur.xp) : 0, p = 100 * (i + seg) / (STOPS.length - 1);
-  return `<div class="g-route">
-    <p class="g-eyebrow">Stop ${i + 1} of ${STOPS.length} · Bangkok to Chiang Mai</p>
-    <p class="g-stop"><span class="th" lang="th">${cur.th}</span><span class="ro">${cur.ro}</span><span class="en">${cur.en}</span></p>
-    <div class="g-line" style="--p:${p.toFixed(2)}" role="img" aria-label="${g.xp} XP. ${nx ? `${nx.xp - g.xp} more to ${nx.en}` : 'End of the line'}.">
-      <span class="f"></span>${STOPS.map((s, k) => `<i class="${k <= i ? 'on' : ''}" style="left:${(100 * k / (STOPS.length - 1)).toFixed(2)}%"></i>`).join('')}<span class="tr"></span></div>
-    <p class="g-next">${nx ? `<b>${(nx.xp - g.xp).toLocaleString()} XP</b> to ${thro(nx)} (${nx.en})` : 'End of the line: you rode all the way to Chiang Mai.'}</p>
-  </div>`;
+const stHTML = (s, cls, lab) => `<div class="g-st ${cls}"><small>${lab}</small><span class="th" lang="th" style="--n:${wideTh(s.th)};--fit:${Math.min(1, 7 / wideTh(s.th)).toFixed(3)}">${s.th}</span><span class="ro">${s.ro}</span><span class="en">${s.en}</span></div>`;
+function routeHTML(arr){           // the ticket. On Today: the leg you are on, from the stop you reached to the next. After a round that reached a stop: the arrival
+  const g = G(), L = leg(g.xp), {i, cur, nx, ln} = L, own = LINE[cur.ln];
+  const head = l => `<p class="g-eyebrow"><span class="g-lname">${l.en}</span><span>Stop ${i + 1} of ${STOPS.length}</span></p>`;
+  const way = `<button class="g-way" data-g="route"><span>The whole route</span><small>${LINES.length} lines</small></button>`;
+  if (arr && arr.length) return `<div class="g-route arr ln-${own.id}">${head(own)}
+    <div class="g-leg one">${stHTML(cur, 'at', 'Arrived')}</div>
+    <p class="g-about lead">${cur.note}</p>${L.turn || !nx ? `<p class="g-about"><b>The ${own.en} is complete.</b> ${nx ? `Next, the ${ln.en}, out of Bangkok again.` : 'That was the last line: you have ridden them all.'}</p>` : ''}
+    <div class="g-stub">${nx ? `<p class="g-next"><span><b>${L.left.toLocaleString()} XP</b> to ${thro(nx)} (${nx.en})</span></p>` : ''}${way}</div></div>`;
+  const about = L.turn ? `You rode the ${own.en} to its end, ${thro(cur)} (${cur.en}). The ${ln.en} leaves from Bangkok.` : `<b>${cur.en}.</b> ${cur.note}${nx ? '' : ' That is every line ridden.'}`;
+  return `<div class="g-route ln-${ln.id}">${head(ln)}
+    <div class="g-leg${nx ? '' : ' one'}">${stHTML(L.from, 'from', nx ? 'From' : 'End of the line')}${nx ? stHTML(nx, 'to', 'Next stop') : ''}</div>
+    ${nx ? `<div class="g-line" style="--p:${(100 * L.f).toFixed(2)}" role="img" aria-label="${g.xp} XP. ${L.left} more to ${nx.en}."><span class="f"></span><i></i><i></i><span class="tr"></span></div>
+    <p class="g-next"><span><b>${L.left.toLocaleString()} XP</b> to go</span><span>${Math.floor(100 * L.f)}% of the way</span></p>` : ''}
+    <div class="g-stub"><p class="g-about">${about}</p>${way}</div></div>`;
+}
+function wayHTML(){                // the Route screen: every line and every stop, top to bottom. A stop says what it is known for once it is reached
+  const g = G(), L = leg(g.xp), i = L.i, p = L.nx ? ` style="--p:${(100 * L.f).toFixed(1)}"` : '';
+  let h = `<button class="j-back" data-g="tab:today">Today</button>
+    <h2 class="g-h">The route<small>${i + 1} of ${STOPS.length} stops</small></h2>
+    <p class="g-sub">Four lines out of Bangkok, ridden one after the other. XP moves the train, and a stop tells you what it is known for when you get there.</p>`;
+  LINES.forEach((ln, n) => {
+    const ss = STOPS.map((s, k) => ({s, k})).filter(x => x.s.ln === ln.id), first = ss[0].k, last = ss[ss.length - 1];
+    h += `<section class="g-rline ln-${ln.id}"><h3>${ln.en}<small>${ss.filter(x => x.k <= i).length} of ${ss.length}</small></h3><p>${thro(ln)} · ${n ? STOPS[0].en : ss[0].s.en} to ${last.s.en}</p><ol>`;
+    if (n){                          // a later line leaves from Bangkok, which is not counted again
+      const st = i >= first ? 'on' : i === first - 1 ? 'now' : 'off';
+      h += `<li class="g-rs org ${st}"${st === 'now' ? p : ''}><span class="dot"></span><span class="nm"><span class="th" lang="th">${STOPS[0].th}</span><span class="ro">${STOPS[0].ro}</span></span><span class="en">${STOPS[0].en}, where the line starts</span></li>`;
+    }
+    ss.forEach(({s, k}) => {
+      const st = k < i ? 'on' : k === i ? (L.turn || !L.nx ? 'on here' : 'now here') : k === i + 1 ? 'next' : 'off', d = g.stamps['at:' + s.id];
+      const when = k <= i ? (d ? dayText(d) : '') : k === i + 1 ? `<b>${L.left.toLocaleString()} XP</b>to go` : `at ${s.xp.toLocaleString()} XP`;
+      h += `<li class="g-rs ${st}"${st === 'now here' ? p : ''}><span class="dot"></span><span class="nm"><span class="th" lang="th">${s.th}</span><span class="ro">${s.ro}</span></span>
+        <span class="en">${s.en}${k === i ? '<i>You are here</i>' : ''}</span><span class="when">${when}</span>${k <= i ? `<p class="note">${s.note}</p>` : ''}</li>`;
+    });
+    h += `</ol></section>`;
+  });
+  return h;
 }
 function todayHTML(){
   const g = G(), all = tally(deckNow()), t = today(), td = g.days[t] || 0, st = streak(), r = state.round, live = !!(r && r.cur), n = flagged().length;
@@ -2636,20 +2739,20 @@ function fixHTML(){                // under the review list: the questions flagg
     <div class="g-fixtools"><button class="ghost" data-g="fixcopy">Copy the list</button></div>
     <ul class="g-list">` + cs.map(c => `<li><span class="th" lang="th">${esc(c.th)}</span><small>${esc(c.ro)} · ${esc(c.en)}</small><button class="mini" data-g="fixback:${c.id}">Put back</button></li>`).join('') + `</ul>`;
 }
-function renderHome(){ const t = state.tab || 'today'; $('#home').innerHTML = t === 'secs' ? secsHTML() : t === 'rev' ? revHTML() : todayHTML(); }
+function renderHome(){ const t = state.tab || 'today'; $('#home').innerHTML = t === 'secs' ? secsHTML() : t === 'rev' ? revHTML() : t === 'route' ? wayHTML() : todayHTML(); }
 
 /* ---------- Passport ---------- */
 function renderPass(){
   const g = G(), deck = deckNow(), all = tally(deck), i = stopIdx(g.xp), cur = STOPS[i];
-  const stamp = (cls, key, k, n, lock, at) => { const d = g.stamps[key];
-    return `<div class="g-stamp ${cls}${d ? ' on' : ''}" style="--tilt:${d ? [-3, 2, -1.5, 3, -2.5, 1.5][at % 6] : 0}deg"><span class="k">${esc(k)}</span><span class="n">${esc(n)}</span><span class="d">${esc(d ? dayText(d) : lock)}</span></div>`; };
+  const stamp = (cls, key, k, n, lock, at, s) => { const d = g.stamps[key];   // s: a stop, whose stamp carries its name in Thai in place of a label
+    return `<div class="g-stamp ${cls}${d ? ' on' : ''}" style="--tilt:${d ? [-3, 2, -1.5, 3, -2.5, 1.5][at % 6] : 0}deg">${s ? `<span class="t th" lang="th">${s.th}</span><span class="r">${s.ro}</span>` : `<span class="k">${esc(k)}</span>`}<span class="n">${esc(n)}</span><span class="d">${esc(d ? dayText(d) : lock)}</span></div>`; };
   const page = (title, items) => {      // earned stamps shown, the rest folded away
     const on = items.filter(x => g.stamps[x.key]), off = items.filter(x => !g.stamps[x.key]);
     return `<h3 class="g-h2">${esc(title)} <small>${on.length} of ${items.length}</small></h3>` +
-      (on.length ? `<div class="g-stamps">${on.map((x, k) => stamp(x.cls, x.key, x.k, x.n, x.lock, k)).join('')}</div>` : `<p class="g-none">None yet.</p>`) +
-      (off.length ? `<details class="g-more"><summary>${off.length} still to earn</summary><div class="g-stamps">${off.map((x, k) => stamp(x.cls, x.key, x.k, x.n, x.lock, k)).join('')}</div></details>` : '');
+      (on.length ? `<div class="g-stamps">${on.map((x, k) => stamp(x.cls, x.key, x.k, x.n, x.lock, k, x.s)).join('')}</div>` : `<p class="g-none">None yet.</p>`) +
+      (off.length ? `<details class="g-more"><summary>${off.length} still to ${items[0].s ? 'reach' : 'earn'}</summary><div class="g-stamps">${off.map((x, k) => stamp(x.cls, x.key, x.k, x.n, x.lock, k, x.s)).join('')}</div></details>` : '');
   };
-  const got = Object.keys(g.stamps).length, of = UNITS.length + FEATS.length;
+  const got = Object.keys(g.stamps).length, of = STOPS.length + UNITS.length + FEATS.length;
   let h = `<div class="g-pass">
       <div class="g-pass-h"><p>Passport<span><span class="th" lang="th">หนังสือเดินทาง</span> <span class="g-nb">nǎng-sǔe dooen-thaang</span></span></p><span class="g-seal" aria-hidden="true"></span></div>
       <dl class="g-fields">
@@ -2663,9 +2766,10 @@ function renderPass(){
       </dl></div>
     <h3 class="g-h2">Daily goal</h3>
     <div class="g-goal" role="group" aria-label="Daily goal">${[50, 100, 200].map(n => `<button class="chip" data-g="goal:${n}" aria-pressed="${g.goal === n}">${n} XP <small>${{50: 'light', 100: 'steady', 200: 'serious'}[n]}</small></button>`).join('')}</div>`;
+  h += page('Places', STOPS.map(s => ({cls: 's-at ln-' + s.ln, key: 'at:' + s.id, s, n: s.en, lock: `at ${s.xp.toLocaleString()} XP`})));
   for (const S of SECTIONS) h += page(S.name, UNITS.filter(u => u.sec === S.id).map(u => { const s = unitStat(u); return {cls: 's-' + S.id, key: u.key, k: `${S.short} · ${S.grpWord} ${u.gr}`, n: u.name, lock: `${s.m} of ${s.need} mastered`}; }));
   h += page('Milestones', FEATS.map(f => ({cls: 's-feat', key: f.key, k: 'Milestone', n: f.name, lock: f.how})));
-  h += `<p class="g-sub" style="margin-top:22px">A section's stamp comes when four fifths of its cards are mastered. A right answer is ${XP.right} XP, a usage drill ${XP.drill}, and a run of right answers adds up to ${XP.run} more each.</p>`;
+  h += `<p class="g-sub" style="margin-top:22px">A place's stamp comes when the train gets there. A section's stamp comes when four fifths of its cards are mastered. A right answer is ${XP.right} XP, a usage drill ${XP.drill}, and a run of right answers adds up to ${XP.run} more each.</p>`;
   h += `<div class="g-links"><a class="g-link" href="../index.html"><span>Thai Cards<small>The plain version, with the same cards and progress</small></span></a></div>`;
   $('#pass').innerHTML = h;
 }
@@ -2677,6 +2781,7 @@ document.addEventListener('click', e => {
   const [what, a, n] = b.dataset.g.split(':');
   if (what === 'tab') go(a);
   else if (what === 'home') go('today');
+  else if (what === 'route') go('route');
   else if (what === 'grp'){ state.grp = a; renderHome(); }
   else if (what === 'words'){ state.view = 'words'; renderView(); toTop(); }
   else if (what === 'resume'){ if (!state.round) return; state.view = 'play'; state.mode = 'play'; render(); renderView(); toTop(); $('#card').focus({preventScroll: true}); }

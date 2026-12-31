@@ -180,10 +180,20 @@ navy with the white train at a stop). Colours are ink navy and marigold in place
 
 One thing to a screen, four tabs across the bottom:
 
-- **Today** opens first: the stop you are at on the line from Bangkok to Chiang Mai (the level ladder:
-  11 stops named in Thai with romanization, reached at 0, 150, 450, 900, 1,600, 2,600, 4,000, 6,000,
-  9,000, 13,000 and 18,000 XP), **Start today's round**, **Pick a section**, today's XP against the
-  goal, and the run of days. It fits a phone screen without scrolling. **Quick 5** (owner, 27 Dec 2026: "a
+- **Today** opens first: a **ticket** for the leg you are on (the stop you reached, the next stop, both in
+  Thai with romanization, how many XP are left and how far along you are, and on its stub what the stop is
+  known for), **Start today's round**, **Pick a section**, today's XP against the goal, and the run of days.
+  The stops are the level ladder. **The route** (owner, 31 Dec 2026, of the first one, a single line of 11
+  stops that 16,872 XP nearly finished in six days: "rework the train stops, it is very bland and it seems
+  like I am already done") is four State Railway lines out of Bangkok, ridden one after the other: Northern
+  to Chiang Mai (11 stops, at the XP they always had: 0 to 18,000), Northeastern to Nong Khai (6), Eastern to
+  Pattaya (4), Southern to Padang Besar (10); 31 stops, 5,000 XP apart after the first line and 6,000 on the
+  Southern, 128,000 XP in all (about 900 ten-card rounds, roughly what the deck takes to learn). The ticket's
+  **The whole route** opens the Route screen: every line and stop, the date each was reached, the note on a
+  stop once you are there, how far the next one is. A round that reaches a stop ends on the arrival (the
+  place, its note, and at the end of a line which line comes next), and the stop is stamped in the Passport.
+  The lines, stops and notes are `LINES` and `STOPS` in `store/thaicards/journey.py` (rules over them; a stop
+  keeps its id for good; audit in `store/thaicards/journey/AUDITS.md`). It fits a phone screen without scrolling. **Quick 5** (owner, 27 Dec 2026: "a
   quick blitz like 5 question button on the Home Screen") sits beside Pick a section: five of today's
   cards, due ones first, and Next round on its results gives five more.
 - **Sections** shows one group at a time (INT1, My notes, Mango, Alphabet, Drills): a row for each of the 50 sections
