@@ -241,6 +241,23 @@ html.has-voice .say{display:inline-block}
 .side{display:grid;gap:6px;justify-items:end}
 .pips{display:flex;gap:4px}.pips i{width:9px;height:9px;border-radius:50%;background:var(--line)}.pips i.on{background:var(--good)}
 .note{grid-column:2/-1;font-size:.82rem;color:var(--muted);margin:0}
+/* Spelling (store/thaicards/spelling.py): how a short word is written, behind a button at the foot of its explanation */
+.ex .spl summary{list-style:none;cursor:pointer;width:max-content;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 14px;font-weight:600;font-size:.9rem;text-decoration:none;margin:0}
+.ex .spl summary::-webkit-details-marker{display:none}
+.ex .spl summary::after{content:'+';margin-left:8px;color:var(--muted);font-weight:500}
+.ex .spl[open] summary::after{content:'\2212'}
+.spb{display:grid;gap:8px;margin-top:10px}
+.sps{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px 12px}
+.sph{grid-column:1/-1;margin:0;display:flex;align-items:baseline;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sph .th{font-size:1.2rem}.sph .sro{color:var(--muted)}
+.spr{display:contents}
+.spc{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:3.4em}
+.spc .th{font-size:1.45rem;line-height:1.3}
+.spc .none{color:var(--muted);font-size:1.2rem;line-height:1.5}
+.sro{font-family:var(--body);font-weight:600;font-size:.9rem;white-space:nowrap}
+.spn{font-size:.9rem;line-height:1.5;color:var(--ink)}
+.spn .spk{font-family:var(--thai);font-weight:600;font-size:1.12em}
+.spr.tn > *{border-top:1px dashed var(--line);padding-top:10px}
 .exd{grid-column:2/-1}
 .exd summary{cursor:pointer;width:max-content;color:var(--teal);font-weight:600;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;border-radius:6px;padding:1px 2px}
 .exd[open] summary{margin-bottom:4px}
@@ -556,6 +573,7 @@ body[data-j="round"] .j-bar,body[data-j="round"] .j-tabs,body[data-j="custom"] .
 .fb-meta .tro,.note .tro{font-weight:400}
 </style>
 <script src="../drills.js"></script>
+<script src="../spelling.js"></script>
 <script>
 // Sections are the card sets. A course section is one level (version) of that course; when a new level starts (INT2),
 // it gets its own entry here and its own cards, and everything below picks it up.
@@ -1906,6 +1924,15 @@ function thaiSpans(s, sec){
     return `<span class="thi${again ? ' rep' : ''}" lang="th">${m}</span>` + (ro && !there && !again ? ` <span class="tro">${ro}</span>` : '');
   });
 }
+// Spelling (spelling.js, written by store/thaicards/spelling.py): a short word letter by letter, behind a button at the foot of its explanation.
+// One row a part: the letters, their sound in the deck's romanization, a note; the last row of a syllable is its tone and the rule that gives it.
+function spelling(c){
+  const S = window.SPELLING, sp = S && S.c[c.id]; if (!sp) return '';
+  const thai = s => esc(s).replace(/[\u0E00-\u0E7F]+/g, m => `<span class="spk" lang="th">${m}</span>`);
+  const row = ([th, snd, n], tone) => `<div class="spr${tone ? ' tn' : ''}"><span class="spc">${th ? `<span class="th" lang="th">${esc(th)}</span>` : `<span class="none" role="img" aria-label="${tone ? 'no tone mark' : 'not written'}">\u2013</span>`}<span class="sro">${esc(snd)}${tone ? ' tone' : ''}</span></span><span class="spn">${thai(S.t[n])}</span></div>`;
+  return `<details class="spl"><summary>Spelling</summary><div class="spb">` + sp.map(([th, ro, rows]) =>
+    `<div class="sps">${sp.length > 1 ? `<p class="sph"><span class="th" lang="th">${esc(th)}</span><span class="sro">${esc(ro)}</span></p>` : ''}${rows.map((r, i) => row(r, i === rows.length - 1)).join('')}</div>`).join('') + `</div></details>`;
+}
 function explain(c, pk){           // pk: on a usage drill, the option picked (null in the Word list); when it is left out the notes on the options are not shown
   const e = EX[c.id] || (c.xp ? {p: c.xp} : null); if (!e) return '';
   let h = '<div class="ex">';
@@ -1914,7 +1941,7 @@ function explain(c, pk){           // pk: on a usage drill, the option picked (n
     e.p.map(([th, ro, g]) => `<span class="g"><span class="th" lang="th">${esc(th)}</span><span class="ro">${esc(ro)}</span><span class="gm">${thaiSpans(g, c.sec)}</span></span>`).join('') + '</div>';
   if (e.n) h += `<p class="ex-n">${thaiSpans(e.n, c.sec)}</p>`;
   if (e.e) h += `<p class="ex-h">Example</p><p class="ex-e"><span class="th" lang="th">${esc(e.e[0])}</span><span class="ro">${esc(e.e[1])}</span><span class="en">${esc(e.e[2])}</span><button class="say" data-say="${esc(e.e[0])}">Hear it</button></p>`;
-  return h + '</div>';
+  return h + spelling(c) + '</div>';
 }
 function explainText(c){
   const e = EX[c.id] || (c.xp ? {p: c.xp, n: c.o.map(o => `${o.th} ${o.ro}: ${o.ok ? 'fits' : 'not here'}. ${o.why}`).join(' ')} : {});

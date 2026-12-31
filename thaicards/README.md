@@ -29,7 +29,7 @@ do not know it.
   and safe-area padding on the page wrapper, `touch-action: manipulation` on buttons, the name
   "Thai Cards" in the title and header, icon links. Re-import a newer upload with the same command;
   the edits are asserted.
-- **`index.html`, `explanations.json` and `roman.json` are generated: do not edit them by hand.**
+- **`index.html`, `explanations.json`, `roman.json` and `spelling.js` are generated: do not edit them by hand.**
   The upload's three files are kept as they came in `store/thaicards/upload/`, and
   `python3 store/thaicards/import.py` (no argument) rebuilds the copies here from them. What the repo
   adds to the page is in `store/thaicards/addons.py` (the drill card, the progress line on the start
@@ -54,6 +54,14 @@ do not know it.
   `roman.json`. Every card is a list of words from one table, so a word is spelled one way
   everywhere. When he sends more lessons, add them there, run the two audits (`mango/AUDITS.md`)
   and rebuild.
+- **Spelling** is a button at the foot of a card's explanation (owner, 31 Dec 2026: "For the cards with
+  short words, can we add a button that expands in the answer explanation to explain the Thai
+  spelling ?"). On every card that is one short word or a short run of them it opens the word syllable
+  by syllable: the first consonant and its class, the vowel and where it is written, the ending, any
+  silent letter, then the tone and the rule that gives it. `store/thaicards/spelling.py` works all of
+  it out from the Thai as written and gives a card the button only when its reading matches the
+  card's romanization syllable for syllable, so a word the rules do not reach has none; it writes
+  `spelling.js`, which both pages load.
 - **Thai alphabet** is a section this repo adds (owner, 31 Dec 2026: "a section in the Thai journey
   app for learning the alphabet. Let's start with the most frequently used middle class
   consonants"). Until it, every card showed its romanization and nothing asked him to read a
