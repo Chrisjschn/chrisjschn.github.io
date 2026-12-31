@@ -257,7 +257,7 @@ html.has-voice .say{display:inline-block}
 .sro{font-family:var(--body);font-weight:600;font-size:.9rem;white-space:nowrap}
 .spn{font-size:.9rem;line-height:1.5;color:var(--ink)}
 .spn .spk{font-family:var(--thai);font-weight:600;font-size:1.12em}
-.spr.tn > *{border-top:1px dashed var(--line);padding-top:10px}
+.spd{grid-column:1/-1;border-top:1px dashed var(--line)}
 .exd{grid-column:2/-1}
 .exd summary{cursor:pointer;width:max-content;color:var(--teal);font-weight:600;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;border-radius:6px;padding:1px 2px}
 .exd[open] summary{margin-bottom:4px}
@@ -1929,7 +1929,7 @@ function thaiSpans(s, sec){
 function spelling(c){
   const S = window.SPELLING, sp = S && S.c[c.id]; if (!sp) return '';
   const thai = s => esc(s).replace(/[\u0E00-\u0E7F]+/g, m => `<span class="spk" lang="th">${m}</span>`);
-  const row = ([th, snd, n], tone) => `<div class="spr${tone ? ' tn' : ''}"><span class="spc">${th ? `<span class="th" lang="th">${esc(th)}</span>` : `<span class="none" role="img" aria-label="${tone ? 'no tone mark' : 'not written'}">\u2013</span>`}<span class="sro">${esc(snd)}${tone ? ' tone' : ''}</span></span><span class="spn">${thai(S.t[n])}</span></div>`;
+  const row = ([th, snd, n], tone) => `<div class="spr${tone ? ' tn' : ''}">${tone ? '<span class="spd"></span>' : ''}<span class="spc">${th ? `<span class="th" lang="th">${esc(th)}</span>` : `<span class="none" role="img" aria-label="${tone ? 'no tone mark' : 'not written'}">\u2013</span>`}<span class="sro">${esc(snd)}${tone ? ' tone' : ''}</span></span><span class="spn">${thai(S.t[n])}</span></div>`;
   return `<details class="spl"><summary>Spelling</summary><div class="spb">` + sp.map(([th, ro, rows]) =>
     `<div class="sps">${sp.length > 1 ? `<p class="sph"><span class="th" lang="th">${esc(th)}</span><span class="sro">${esc(ro)}</span></p>` : ''}${rows.map((r, i) => row(r, i === rows.length - 1)).join('')}</div>`).join('') + `</div></details>`;
 }
