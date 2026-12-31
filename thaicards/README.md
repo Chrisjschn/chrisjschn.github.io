@@ -54,6 +54,22 @@ do not know it.
   `roman.json`. Every card is a list of words from one table, so a word is spelled one way
   everywhere. When he sends more lessons, add them there, run the two audits (`mango/AUDITS.md`)
   and rebuild.
+- **Thai alphabet** is a section this repo adds (owner, 31 Dec 2026: "a section in the Thai journey
+  app for learning the alphabet. Let's start with the most frequently used middle class
+  consonants"). Until it, every card showed its romanization and nothing asked him to read a
+  letter. Its source is `store/thaicards/alphabet.py` (rules at the top), which `import.py` applies
+  after `mango.py`: the section, its **letter cards** (kind `a`, ids `ab001` and up, kept for
+  good), a record for each in `explanations.json` and an `abc` map in `roman.json`. The first
+  group is ก จ ด ต บ ป อ, 28 cards: for each letter its sound, the word it is named after, and two
+  words from his own deck that start with it. A letter card is asked from the Thai and to
+  the Thai turn about, with other letters' cards of the same kind as wrong answers (its look-alike
+  always one of them: ด and ต, บ and ป), a letter's sound card is met before its name and word
+  cards, and **until it is answered
+  nothing on it romanizes the Thai it asks about**, since that is the answer: the one exception
+  to "always show romanization with Thai". Once answered, every piece of Thai has its
+  romanization. The Word list has a Letters filter, and Hear it says the letter (กอ) or its name (กอ ไก่). New
+  groups (the two rare middle class letters, end-of-syllable sounds, the other classes, vowels,
+  tone marks) go there, through the two audits (`alphabet/AUDITS.md`).
 - `drills.js` is written by `store/thaicards/drills/build.py` from `drills/drills.py`. Never edit it
   by hand. The build checks each drill (one gap, the frame plus the first option gives the sentence,
   the parts spell it, every word spelled as the My notes section of the built deck spells it, romanization available
@@ -146,7 +162,7 @@ One thing to a screen, four tabs across the bottom:
   goal, and the run of days. It fits a phone screen without scrolling. **Quick 5** (owner, 27 Dec 2026: "a
   quick blitz like 5 question button on the Home Screen") sits beside Pick a section: five of today's
   cards, due ones first, and Next round on its results gives five more.
-- **Sections** shows one group at a time (INT1, My notes, Mango, Drills): a row for each of the 44 sections
+- **Sections** shows one group at a time (INT1, My notes, Mango, Alphabet, Drills): a row for each of the 45 sections
   with its progress bar, what is due and up to three stars (every card met, half mastered, four fifths
   mastered). A row plays a round of that section. Custom round and the Word list are reached from here.
 - **Review** is the owner's own list. **Review again** under any answered card puts the card on it

@@ -246,13 +246,14 @@ html.has-voice .say{display:inline-block}
 .listfoot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;color:var(--muted);font-size:.9rem}
 @media (max-width:520px){.row{grid-template-columns:44px minmax(0,1fr) auto}.row img,.row .noimg{width:44px;height:44px;grid-row:1/3}.row .mid{grid-column:2}.row .encol{grid-column:2}.side{grid-row:1/3;grid-column:3}}
 </style>
-<p class="lead">Every card in the quiz, grouped by section. <b>BananaThai INT1</b> cards come from your slides and show their slide number; the whole deck is written in one romanization (dt and bp have no puff of air, th ph and kh have one), so a card is not spelled the way its slide spells it; where a slide disagrees with itself, the card's note shows what the slide prints. <b>My notes &amp; videos</b> cards come from your study notes and the videos you asked about, and keep the romanization they were written in, so a word that is in both sections can be spelled two ways; its row says where else it appears. Most English meanings are mine, and so are the explanations: open Explain on any row to see a card broken down word by word, a note on how it's used, and an example. A yellow <span class="badge">added</span> badge marks Thai that is not printed on the slides at all. Rows labelled <b>drill</b> in Classifiers are counting phrases I built from that topic's examples; in the quiz they ask you to pick the classifier. Rating a card Good or Easy three times in a row fills its dots, and the line under them shows when it is next due. <b>Usage drills</b> give an English sentence and the Thai sentence with a gap, and you pick the expression that fits; Explain on a drill row shows why each choice fits or does not. <b>Remove</b>, above each question in a round, takes that card out of the deck; the Removed filter here lists those cards, each with Put back.</p>
+<p class="lead">Every card in the quiz, grouped by section. <b>BananaThai INT1</b> cards come from your slides and show their slide number; the whole deck is written in one romanization (dt and bp have no puff of air, th ph and kh have one), so a card is not spelled the way its slide spells it; where a slide disagrees with itself, the card's note shows what the slide prints. <b>My notes &amp; videos</b> cards come from your study notes and the videos you asked about, and keep the romanization they were written in, so a word that is in both sections can be spelled two ways; its row says where else it appears. Most English meanings are mine, and so are the explanations: open Explain on any row to see a card broken down word by word, a note on how it's used, and an example. A yellow <span class="badge">added</span> badge marks Thai that is not printed on the slides at all. Rows labelled <b>drill</b> in Classifiers are counting phrases I built from that topic's examples; in the quiz they ask you to pick the classifier. Rating a card Good or Easy three times in a row fills its dots, and the line under them shows when it is next due. <b>Usage drills</b> give an English sentence and the Thai sentence with a gap, and you pick the expression that fits; Explain on a drill row shows why each choice fits or does not. <b>Thai alphabet</b> cards teach the script a few letters at a time: a letter and its sound, the word it is named after, and words you know that start with it. <b>Remove</b>, above each question in a round, takes that card out of the deck; the Removed filter here lists those cards, each with Put back.</p>
 <div class="find">
   <input id="q" type="search" placeholder="Search Thai, romanization or English" aria-label="Search the word list" autocomplete="off">
   <button class="chip" id="f-all" data-filter="all" aria-pressed="true">All</button>
   <button class="chip" id="f-w" data-filter="w" aria-pressed="false">Words</button>
   <button class="chip" id="f-p" data-filter="p" aria-pressed="false">Phrases</button>
   <button class="chip" id="f-u" data-filter="u" aria-pressed="false">Drills</button>
+  <button class="chip" id="f-a" data-filter="a" aria-pressed="false">Letters</button>
   <button class="chip" id="f-gone" data-filter="gone" aria-pressed="false">Removed</button>
 </div>
 <div class="find" id="f-sec" role="group" aria-label="Sections to show"></div>
@@ -345,6 +346,18 @@ html.has-voice .say{display:inline-block}
 .pick-prog b{font-family:var(--display);margin-right:6px}
 /* the link across to the other page (Thai Cards <-> Thai Journey) */
 .top p a{color:var(--teal);font-weight:600;text-underline-offset:3px;white-space:nowrap}
+/* the alphabet (store/thaicards/alphabet.py): one letter set large, a sound set large with its hint, and the four answers two by two.
+   Every answer keeps its second line once the card is answered: that line is the romanization of its Thai (Thai Journey folds it away on other cards). */
+.word-big.letter .th{font-size:clamp(4.6rem,24vw,7.5rem);line-height:1.2;font-weight:400}
+.en-big.snd{font-size:clamp(2.6rem,12vw,4.2rem);padding:14px 0 6px}
+.en-big.snd.mute{font-size:clamp(2rem,9vw,3rem)}
+.en-big.snd small{display:block;font:500 1rem/1.4 var(--body);color:var(--muted);margin-top:4px}
+.opts.ab{grid-template-columns:1fr 1fr}
+.opts.ab .tag{min-height:76px;padding-right:14px}
+.opts.ab .tag > .en{font-size:1.25rem}
+.opts.ab .tag .sub .th{font-size:1.15rem}
+.opts.ab .opt.dim .sub{display:block}
+.opts.lt .tag > .th{font-size:2.7rem;font-weight:400;line-height:1.2}
 /* romanization after Thai inside notes */
 .tro{font-style:italic;font-weight:500;letter-spacing:.01em}
 .fb-meta .tro,.note .tro{font-weight:400}
@@ -358,7 +371,8 @@ const SECTIONS = [
     'Your first Thai conversation', 'At a café', 'What is it? Who is that?', 'Buying fruits at a local market', 'At a restaurant', "What's your hobby?", 'Telling your daily routines', 'Making an appointment'],
     chips:[null, 'First conversation', 'At a café', 'What and who', 'At the market', 'At a restaurant', 'Hobbies', 'Daily routine', 'Appointments']},
   {id:'notes', name:'My notes & videos', short:'My notes', note:'From your study notes and the videos you asked about', grpWord:'Topic', groups:[null, "Morning routine", "Goals & habits", "Time & questions", "Describing", "Verbs", "People & places", "Weather", "Days & work", "Daily routine", "Classifiers", "Colors", "Food & drink", "Animals", "Clothes", "Getting around", "Beach", "Where things are", "Phrases", "Sentences"]},
-  {id:'mango', name:'Mango Thai', short:'Mango', note:'From your Mango lessons (Chapter 4)', grpWord:'Lesson', groups:[null, "Finding a place", "Getting across town", "Giving directions", "Landmarks", "Asking for help", "Short answers", "Step by step", "Getting your bearings", "A polite request", "Good manners"]}
+  {id:'mango', name:'Mango Thai', short:'Mango', note:'From your Mango lessons (Chapter 4)', grpWord:'Lesson', groups:[null, "Finding a place", "Getting across town", "Giving directions", "Landmarks", "Asking for help", "Short answers", "Step by step", "Getting your bearings", "A polite request", "Good manners"]},
+  {id:'abc', name:'Thai alphabet', short:'Alphabet', note:'Reading Thai script, a few letters at a time', grpWord:'Group', groups:[null, "Middle class consonants"]}
 ];
 // Usage drills (drills.js, written by store/thaicards/drills/build.py) are a third section: gap sentences, each with its own set of look-alike answers
 const DRILLS = Array.isArray(window.DRILLS) ? window.DRILLS : [];
@@ -1372,7 +1386,35 @@ const BANK = [
 {"id":"mg130","sec":"mango","gr":10,"k":"p","g":"ph","th":"ไม่เป็นไรครับ","ro":"mâi bpen rai khráp","en":"You're welcome. (a man speaking)"},
 {"id":"mg131","sec":"mango","gr":10,"k":"p","g":"ph","th":"ขอบคุณค่ะ","ro":"khàwp-khun khâ","en":"Thank you. (a woman speaking)"},
 {"id":"mg132","sec":"mango","gr":10,"k":"p","g":"ph","th":"ไม่เป็นไรค่ะ","ro":"mâi bpen rai khâ","en":"You're welcome. (a woman speaking)"},
-{"id":"mg133","sec":"mango","gr":10,"k":"p","g":"ph","th":"ขอบคุณครับ","ro":"khàwp-khun khráp","en":"Thank you. (a man speaking)"}
+{"id":"mg133","sec":"mango","gr":10,"k":"p","g":"ph","th":"ขอบคุณครับ","ro":"khàwp-khun khráp","en":"Thank you. (a man speaking)"},
+{"id":"ab001","sec":"abc","gr":1,"k":"a","g":"snd","lt":"ก","th":"ก","ro":"kaw","en":"k: the k in skin","say":"กอ"},
+{"id":"ab002","sec":"abc","gr":1,"k":"a","g":"snd","lt":"จ","th":"จ","ro":"jaw","en":"j: the j in jet","say":"จอ"},
+{"id":"ab003","sec":"abc","gr":1,"k":"a","g":"snd","lt":"ด","th":"ด","ro":"daw","en":"d: the d in dog","say":"ดอ"},
+{"id":"ab004","sec":"abc","gr":1,"k":"a","g":"snd","lt":"ต","th":"ต","ro":"dtaw","en":"dt: the t in stop","say":"ตอ"},
+{"id":"ab005","sec":"abc","gr":1,"k":"a","g":"snd","lt":"บ","th":"บ","ro":"baw","en":"b: the b in boy","say":"บอ"},
+{"id":"ab006","sec":"abc","gr":1,"k":"a","g":"snd","lt":"ป","th":"ป","ro":"bpaw","en":"bp: the p in spin","say":"ปอ"},
+{"id":"ab007","sec":"abc","gr":1,"k":"a","g":"snd","lt":"อ","th":"อ","ro":"aw","en":"silent: you hear only the vowel","say":"ออ"},
+{"id":"ab008","sec":"abc","gr":1,"k":"a","g":"nam","lt":"ก","th":"ก ไก่","ro":"kaw kài","en":"k, as in the Thai word for chicken","say":"กอ ไก่"},
+{"id":"ab009","sec":"abc","gr":1,"k":"a","g":"nam","lt":"จ","th":"จ จาน","ro":"jaw jaan","en":"j, as in the Thai word for plate","say":"จอ จาน"},
+{"id":"ab010","sec":"abc","gr":1,"k":"a","g":"nam","lt":"ด","th":"ด เด็ก","ro":"daw dèk","en":"d, as in the Thai word for child","say":"ดอ เด็ก"},
+{"id":"ab011","sec":"abc","gr":1,"k":"a","g":"nam","lt":"ต","th":"ต เต่า","ro":"dtaw dtào","en":"dt, as in the Thai word for turtle","say":"ตอ เต่า"},
+{"id":"ab012","sec":"abc","gr":1,"k":"a","g":"nam","lt":"บ","th":"บ ใบไม้","ro":"baw bai-máai","en":"b, as in the Thai word for leaf","say":"บอ ใบไม้"},
+{"id":"ab013","sec":"abc","gr":1,"k":"a","g":"nam","lt":"ป","th":"ป ปลา","ro":"bpaw bplaa","en":"bp, as in the Thai word for fish","say":"ปอ ปลา"},
+{"id":"ab014","sec":"abc","gr":1,"k":"a","g":"nam","lt":"อ","th":"อ อ่าง","ro":"aw àang","en":"the silent letter, as in the Thai word for basin","say":"ออ อ่าง"},
+{"id":"ab015","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"ก","th":"กิน","ro":"kin","en":"to eat"},
+{"id":"ab016","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"ก","th":"กาแฟ","ro":"kaa-fae","en":"coffee"},
+{"id":"ab017","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"จ","th":"จาน","ro":"jaan","en":"plate"},
+{"id":"ab018","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"จ","th":"จะ","ro":"jà","en":"will (future marker)"},
+{"id":"ab019","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"ด","th":"ดู","ro":"duu","en":"to watch, look at"},
+{"id":"ab020","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"ด","th":"ดื่ม","ro":"dùem","en":"to drink"},
+{"id":"ab021","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"ต","th":"ตลาด","ro":"dtà-làat","en":"market"},
+{"id":"ab022","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"ต","th":"ตก","ro":"dtòk","en":"to fall"},
+{"id":"ab023","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"บ","th":"บ้าน","ro":"bâan","en":"house, home"},
+{"id":"ab024","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"บ","th":"บาท","ro":"bàat","en":"baht"},
+{"id":"ab025","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"ป","th":"ปี","ro":"bpii","en":"year"},
+{"id":"ab026","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"ป","th":"ปิด","ro":"bpìt","en":"closed, to close"},
+{"id":"ab027","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"อ","th":"อาหาร","ro":"aa-hǎan","en":"food"},
+{"id":"ab028","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"อ","th":"อ่าน","ro":"àan","en":"to read"}
 ];
 BANK.push(...DRILLS);
 // Explanations live in explanations.json, one record per card: id, p = parts [Thai, romanization, meaning], n = note, e = example [Thai, romanization, English]
@@ -1450,7 +1492,7 @@ function say(text){
 
 /* ---------- round logic ---------- */
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function selection(){ const s = state.settings; return BANK.filter(c => s.gr[c.sec].includes(c.gr) && (c.k === 'u' || s.kinds.includes(c.k)) && !state.gone[c.id]); }   // drills are switched by their own sets, not by Words / Phrases; removed cards are never drawn
+function selection(){ const s = state.settings; return BANK.filter(c => s.gr[c.sec].includes(c.gr) && (c.k === 'u' || c.k === 'a' || s.kinds.includes(c.k)) && !state.gone[c.id]); }   // drills are switched by their own sets, not by Words / Phrases; removed cards are never drawn
 function pool(){ const p = selection(); return state.settings.dir === 'pic' ? p.filter(c => c.img) : p; }
 /* spaced repetition, Anki style. Each card's stats hold iv = interval in days, ef = ease, due = day number it is next due,
    l = 1 while it is being learned or relearned. A new day starts at 4 am local time. */
@@ -1468,16 +1510,17 @@ const span = n => n === 1 ? '1 day' : n < 30 ? n + ' days' : n < 365 ? (n / 30.4
 function dueText(id){ const d = dueOf(id); if (d === null) return 'New'; const n = d - today(); return n <= 0 ? 'Due now' : 'Due in ' + span(n); }
 function tally(cards){ const t = today(), o = {due: 0, fresh: 0, later: 0}; for (const c of cards){ const d = dueOf(c.id); o[d === null ? 'fresh' : d <= t ? 'due' : 'later']++; } return o; }
 function draw(ids, n){             // due cards first, then new ones, then the ones due soonest
-  const t = today(), key = id => { const d = dueOf(id); return d === null ? 0.5 : d <= t ? 0 : d - t; };
+  const t = today(), key = id => { const d = dueOf(id); return d === null ? 0.5 + letterWait(id) : d <= t ? 0 : d - t; };
   return shuffle(shuffle(ids.slice()).sort((a, b) => key(a) - key(b)).slice(0, n));
 }
 function newRound(ids){
-  const list = ids ? shuffle(ids.slice()) : draw(pool().map(c => c.id), +state.settings.len);
+  const list = letterOrder(ids ? shuffle(ids.slice()) : draw(pool().map(c => c.id), +state.settings.len));
   state.round = {v: 2, again: {}, undo: null, total: list.length, queue: list, first: {}, learned: [], streak: 0, best: 0, cur: null};
   nextCard();
 }
 function clash(a, b){ return a.th === b.th || a.en === b.en || (a.img && a.img === b.img) || (a.q && b.q && a.q.split(',').some(t => b.q.split(',').includes(t))); }
 function makeOptions(c, dir){
+  if (dir === 'a1' || dir === 'a2') return letterOptions(c);     // a letter card: other letters' cards of the same kind
   if (dir === 'u') return shuffle(c.o.map((_, i) => '#' + i));      // a usage drill brings its own answers: '#' and the option's place in c.o
   if (dir === 'cz'){                                               // the right classifier plus three other classifier cards from the same topic
     const others = BANK.filter(d => d.sec === c.sec && d.gr === c.gr && d.k === 'w' && d.id !== c.cl && !(c.no || []).includes(d.id));
@@ -1494,6 +1537,7 @@ function makeOptions(c, dir){
 }
 function pickDir(c){
   const d = state.settings.dir;
+  if (c.k === 'a'){ const was = (state.stats[c.id] || {}).d; return d === 't2e' ? 'a1' : d === 'e2t' ? 'a2' : was === 1 ? 'a2' : was === 2 ? 'a1' : Math.random() < 0.5 ? 'a1' : 'a2'; }
   if (d === 'listen') return 'lis';
   if (d === 'pic') return Math.random() < 0.5 ? 'p2t' : 't2p';
   if (c.k === 'u') return 'u';                                     // usage drills always ask for the expression that fits the gap
@@ -1531,6 +1575,7 @@ function rate(g){
   r.undo = null; r.undo = {id, stat: old ? {...old} : null, round: JSON.stringify(r)};
   const s = state.stats[id] = Object.assign({r: 0, w: 0, s: 0}, old), had = s.iv != null ? s.iv : [0, 1, 2, 4][Math.min(3, s.s)];
   if (q.ok){ s.r++; r.streak++; r.best = Math.max(r.best, r.streak); } else { s.w++; r.streak = 0; }
+  if (q.dir === 'a1' || q.dir === 'a2') s.d = q.dir === 'a1' ? 1 : 2;
   if (!s.ef) s.ef = 2.5;
   if (had && !s.l) s.ef = Math.max(1.3, +(s.ef + {again: -.2, hard: -.15, good: 0, easy: .15}[g]).toFixed(2));
   if (g === 'again') s.s = 0; else if (g !== 'hard') s.s = Math.min(3, s.s + 1);
@@ -1695,11 +1740,80 @@ function drillCard(c, q, show, where){
   }
   return h;
 }
+/* ---------- the alphabet (store/thaicards/alphabet.py) ----------
+   A letter card (k 'a') is about one letter, c.lt: its sound (g 'snd'), the word it is named after ('nam') or a word that starts
+   with it ('wrd'). It is asked from the Thai ('a1') or to the Thai ('a2'), turn about, and until it is answered nothing on the card
+   romanizes the Thai it asks about, since that would be the answer. Wrong answers are other cards of the same kind about other
+   letters, and a letter's look-alike (L.like) is always one of them. */
+const LETTERS = {"ก":{"ro":"kaw","s":"k","h":"the k in skin","name":"ก ไก่","nro":"kaw kài","key":"ไก่","kro":"kài","ken":"chicken"},"จ":{"ro":"jaw","s":"j","h":"the j in jet","name":"จ จาน","nro":"jaw jaan","key":"จาน","kro":"jaan","ken":"plate"},"ด":{"ro":"daw","s":"d","h":"the d in dog","name":"ด เด็ก","nro":"daw dèk","key":"เด็ก","kro":"dèk","ken":"child","like":"ต"},"ต":{"ro":"dtaw","s":"dt","h":"the t in stop","name":"ต เต่า","nro":"dtaw dtào","key":"เต่า","kro":"dtào","ken":"turtle","like":"ด"},"บ":{"ro":"baw","s":"b","h":"the b in boy","name":"บ ใบไม้","nro":"baw bai-máai","key":"ใบไม้","kro":"bai-máai","ken":"leaf","like":"ป"},"ป":{"ro":"bpaw","s":"bp","h":"the p in spin","name":"ป ปลา","nro":"bpaw bplaa","key":"ปลา","kro":"bplaa","ken":"fish","like":"บ"},"อ":{"ro":"aw","s":"silent","h":"you hear only the vowel","name":"อ อ่าง","nro":"aw àang","key":"อ่าง","kro":"àang","ken":"basin","mute":1}};
+function letterOptions(c){
+  const out = [], used = new Set([c.lt]), like = LETTERS[c.lt].like || '';
+  const take = arr => { for (const d of shuffle(arr.slice())){ if (out.length >= 3) break; if (used.has(d.lt)) continue; used.add(d.lt); out.push(d.id); } };
+  const same = BANK.filter(d => d.k === 'a' && d.g === c.g && d.sec === c.sec);
+  take(same.filter(d => like.includes(d.lt))); take(same.filter(d => d.gr === c.gr)); take(same);
+  return shuffle([c.id, ...out]);
+}
+function letterWait(id){           // a new name or word card waits behind its letter's sound card: the sound is met first
+  const c = byId[id]; if (!c || c.k !== 'a' || c.g === 'snd') return 0;
+  const first = BANK.find(d => d.k === 'a' && d.g === 'snd' && d.lt === c.lt);
+  return first && !state.stats[first.id] && !state.gone[first.id] ? (c.g === 'nam' ? .1 : .2) : 0;
+}
+function letterOrder(list){        // within a round, new letter cards keep their places but come sounds first, then names, then words
+  const at = [], cs = [], rank = {snd: 0, nam: 1, wrd: 2};
+  list.forEach((id, i) => { const c = byId[id]; if (c && c.k === 'a' && !state.stats[id]){ at.push(i); cs.push(c); } });
+  cs.sort((a, b) => rank[a.g] - rank[b.g]);
+  at.forEach((i, j) => { list[i] = cs[j].id; });
+  return list;
+}
+function letterCard(c, q, where){
+  const L = LETTERS[c.lt], answered = !!q.picked, from = q.dir === 'a1';
+  const thai = (s, ro, cls) => `<div class="word-big${cls}"><span class="th" lang="th">${esc(s)}</span>${answered ? `<span class="ro">${esc(ro)}</span>` : ''}</div>`;
+  const sound = `<div class="en-big snd${L.mute ? ' mute' : ''}">${esc(L.s)}<small>${esc(L.h)}</small></div>`;
+  let ask, big;
+  if (c.g === 'nam'){
+    ask = from ? 'What is this letter named after?' : 'Which letter is named after this?';
+    big = from ? thai(c.lt, L.ro, ' letter') : `<div class="en-big">${esc(L.ken)}</div>`;
+  } else if (c.g === 'wrd'){
+    ask = from ? 'What sound does the first letter make?' : L.mute ? 'Which word starts with a silent letter?' : 'Which word starts with this sound?';
+    big = from ? thai(c.th, c.ro, '') : sound;
+  } else {
+    ask = from ? 'What sound does this letter make at the start of a syllable?' : L.mute ? 'Which letter is silent at the start of a syllable?' : 'Which letter makes this sound at the start of a syllable?';
+    big = from ? thai(c.lt, L.ro, ' letter') : sound;
+  }
+  let h = `<p class="ask">${ask} ${where}</p>${big}<div class="under"></div>`;
+  h += `<div class="opts ab${!from && c.g !== 'wrd' ? ' lt' : ''}">` + q.options.map((id, i) => {
+    const o = byId[id], M = LETTERS[o.lt]; let cls = 'opt tag', body;
+    if (answered) cls += id === q.id ? ' right' : id === q.picked ? ' wrong' : ' dim';
+    const letter = `<span class="th" lang="th">${esc(o.lt)}</span>`, key = `<span class="th" lang="th">${esc(M.key)}</span> ${esc(M.kro)}`;
+    if (from && c.g === 'nam') body = `<span class="en">${esc(M.ken)}</span>` + (answered ? `<span class="sub">${letter} ${esc(M.ro)} · ${key}</span>` : '');
+    else if (from) body = `<span class="en">${esc(M.s)}</span><span class="sub">${esc(M.h)}</span>` + (answered ? `<span class="sub">${letter} ${esc(M.ro)}</span>` : '');
+    else if (c.g === 'wrd') body = `<span class="th" lang="th">${esc(o.th)}</span>` + (answered ? `<span class="ro">${esc(o.ro)}</span><span class="sub">${esc(o.en)}</span>` : '');
+    else body = letter + (answered ? `<span class="ro">${esc(M.ro)}</span><span class="sub">${c.g === 'nam' ? `${key} · ${esc(M.ken)}` : `${esc(M.s)}: ${esc(M.h)}`}</span>` : '');
+    return `<button class="${cls}" data-pick="${id}" ${answered ? 'disabled' : ''}>${body}${answered ? '' : `<kbd>${i + 1}</kbd>`}</button>`;
+  }).join('') + `</div>`;
+  if (answered){
+    const p = byId[q.picked], P = LETTERS[p.lt], also = alsoIn(c);
+    const picked = c.g === 'wrd' && !from ? `${p.th} ${p.ro} (${p.en})` : c.g === 'nam' ? `${P.name} ${P.nro} (${P.ken})` : `${p.lt} ${P.ro} (${P.s}: ${P.h})`;
+    const every = c.g === 'snd' ? `${L.ro} is how the letter is read out. At the start of a syllable it is ${L.mute ? 'silent' : 'just ' + L.s}.`
+      : c.g === 'nam' ? 'Thais name each letter after a word that uses it, as English says "B as in boy".' : '';
+    h += `<div class="fb ${q.ok ? 'ok' : 'no'}" role="status">
+      <p class="fb-head">${q.ok ? 'Correct' : 'Not this one'}</p>
+      <div class="fb-main"><p class="fb-word">${word(c, 'both')}<span class="en">${esc(c.en)}</span></p></div>
+      ${q.ok ? '' : `<p class="fb-meta">You picked ${esc(picked)}.</p>`}
+      ${every ? `<p class="fb-meta">${esc(every)}</p>` : ''}
+      ${explain(c)}
+      <p class="fb-meta">${esc(SEC[c.sec].name)} · ${esc(SEC[c.sec].groups[c.gr])}${also ? ' · ' + esc(also) : ''}</p>
+      <div class="fb-actions"><button class="say" data-say="${esc(c.say || c.th)}">Hear it</button></div>
+    </div>` + rateBar(q);
+  }
+  return h;
+}
 function renderCard(){
   const r = state.round, q = r.cur, show = state.settings.show;
   if (!q){ renderDone(); return; }
   const c = byId[q.id], answered = !!q.picked, phrase = c.k !== 'w', where = whereTag(c), ans = q.ans || q.id;
   if (q.dir === 'u'){ $('#card').innerHTML = drillCard(c, q, show, where); addDrop(); return; }
+  if (q.dir === 'a1' || q.dir === 'a2'){ $('#card').innerHTML = letterCard(c, q, where); addDrop(); return; }
   let h = '';
   if (q.dir === 't2e'){
     h += `<p class="ask">${phrase ? 'What does this phrase mean?' : 'What does this mean?'} ${where}</p>`;
@@ -1790,10 +1904,10 @@ function renderWords(){
       sh += `<h3 class="deck-h">${S.grpWord === 'Chapter' ? `Chapter ${g} · ` : ''}${esc(S.groups[g])} <small>${cs.length} ${cs.length === 1 ? 'card' : 'cards'}, ${mastered(all)} of ${all.length} mastered</small></h3><div class="rows">`;
       for (const c of cs){
         const st = state.stats[c.id] || {s:0}, also = alsoIn(c);
-        sh += `<div class="row${state.gone[c.id] ? ' gone' : ''}">${c.img ? img(c, c.en) : `<span class="noimg">${c.cz || c.k === 'u' ? 'drill' : c.k === 'p' ? 'phrase' : 'word'}</span>`}
+        sh += `<div class="row${state.gone[c.id] ? ' gone' : ''}">${c.img ? img(c, c.en) : `<span class="noimg">${c.k === 'a' ? 'letter' : c.cz || c.k === 'u' ? 'drill' : c.k === 'p' ? 'phrase' : 'word'}</span>`}
           <div class="mid"><span class="th" lang="th">${esc(c.th)}</span><span class="ro">${esc(c.ro)}</span></div>
           <div class="encol"><span class="en">${esc(c.en)}</span> ${c.x ? '<span class="badge">added</span>' : ''}${c.s ? `<span class="meta">Slide ${c.s}</span>` : ''}${also ? `<span class="meta">${esc(also)}</span>` : ''}</div>
-          <div class="side"><span class="pips" aria-label="${st.s} of 3 rated Good or Easy in a row">${[0,1,2].map(i => `<i class="${i < st.s ? 'on' : ''}"></i>`).join('')}</span><span class="due">${state.gone[c.id] ? 'Removed' : dueText(c.id)}</span><button class="say" data-say="${esc(c.th)}">Hear it</button>${state.gone[c.id] ? `<button class="back" data-back="${c.id}">Put back</button>` : ''}</div>
+          <div class="side"><span class="pips" aria-label="${st.s} of 3 rated Good or Easy in a row">${[0,1,2].map(i => `<i class="${i < st.s ? 'on' : ''}"></i>`).join('')}</span><span class="due">${state.gone[c.id] ? 'Removed' : dueText(c.id)}</span><button class="say" data-say="${esc(c.say || c.th)}">Hear it</button>${state.gone[c.id] ? `<button class="back" data-back="${c.id}">Put back</button>` : ''}</div>
           ${c.n ? `<p class="note">${thaiSpans(c.n, c.sec)}</p>` : ''}<details class="exd" data-ex="${c.id}"><summary>Explain</summary></details></div>`;
       }
       sh += `</div>`;
