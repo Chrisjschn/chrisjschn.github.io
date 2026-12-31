@@ -59,17 +59,29 @@ do not know it.
   consonants"). Until it, every card showed its romanization and nothing asked him to read a
   letter. Its source is `store/thaicards/alphabet.py` (rules at the top), which `import.py` applies
   after `mango.py`: the section, its **letter cards** (kind `a`, ids `ab001` and up, kept for
-  good), a record for each in `explanations.json` and an `abc` map in `roman.json`. The first
-  group is ก จ ด ต บ ป อ, 28 cards: for each letter its sound, the word it is named after, and two
-  words from his own deck that start with it. A letter card is asked from the Thai and to
-  the Thai turn about, with other letters' cards of the same kind as wrong answers (its look-alike
-  always one of them: ด and ต, บ and ป), a letter's sound card is met before its name and word
-  cards, and **until it is answered
+  good), a record for each in `explanations.json` and an `abc` map in `roman.json`. Six groups,
+  122 cards, the letters and their order **counted from his own cards** (owner, 31 Dec 2026: "focus
+  on letters that are in the rest of the material I am learning"): middle class ก จ ด ต บ ป อ; low
+  class น ม ง ร ล ย ว; high class ห ส ข ผ ถ ฉ ฝ; **Words that sound alike**; low class ค ท ช พ ฟ ซ;
+  less common ณ ธ ศ ษ ภ ญ ฬ. Every consonant his cards use has a card, and the ten in none of them
+  have none. For each letter: its sound, the word it is named after (asked from group 2 on only when
+  he has that word), and up to two words from his own deck that start with it. A letter card is
+  asked from the Thai and to the Thai turn about, with other letters' cards of the same kind as
+  wrong answers: from its own group or an earlier one, four different sounds on a sound or word card
+  (ข and ค are both kh and never offered together), its look-alikes always among them (ด and ต, บ
+  and ป, พ and ฟ). Group 4 is for what he said next ("It's especially hard for me to remember the
+  nii, nai, mai, differences"): fifteen of his own words that differ only in the script (ไม่ ไหม
+  ใหม่ ไม้, ไหน ใน, นี่ นี้ นั่น นั้น, มา หมา ม้า, ไกล ใกล้), each shown in Thai and asked against
+  the two words it is closest to and one more, three ways turn about: which word is this, which
+  word means this, and how is this word said (the four romanizations with their tones named). The
+  note says which letter or mark tells them apart. Among cards not yet met an earlier group comes
+  first, so a mixed round does not open with the rare letters; a group's own row plays it. A letter's
+  sound card is met before its name and word cards, and **until it is answered
   nothing on it romanizes the Thai it asks about**, since that is the answer: the one exception
   to "always show romanization with Thai". Once answered, every piece of Thai has its
   romanization. The Word list has a Letters filter, and Hear it says the letter (กอ) or its name (กอ ไก่). New
-  groups (the two rare middle class letters, end-of-syllable sounds, the other classes, vowels,
-  tone marks) go there, through the two audits (`alphabet/AUDITS.md`).
+  groups (vowels, tone marks, end-of-syllable sounds) go there, chosen the same way, through the two
+  audits (`alphabet/AUDITS.md`). A group keeps its number for good.
 - `drills.js` is written by `store/thaicards/drills/build.py` from `drills/drills.py`. Never edit it
   by hand. The build checks each drill (one gap, the frame plus the first option gives the sentence,
   the parts spell it, every word spelled as the My notes section of the built deck spells it, romanization available
@@ -166,7 +178,7 @@ One thing to a screen, four tabs across the bottom:
   goal, and the run of days. It fits a phone screen without scrolling. **Quick 5** (owner, 27 Dec 2026: "a
   quick blitz like 5 question button on the Home Screen") sits beside Pick a section: five of today's
   cards, due ones first, and Next round on its results gives five more.
-- **Sections** shows one group at a time (INT1, My notes, Mango, Alphabet, Drills): a row for each of the 45 sections
+- **Sections** shows one group at a time (INT1, My notes, Mango, Alphabet, Drills): a row for each of the 50 sections
   with its progress bar, what is due and up to three stars (every card met, half mastered, four fifths
   mastered). A row plays a round of that section. Custom round and the Word list are reached from here.
 - **Review** is the owner's own list. **Review again** under any answered card puts the card on it

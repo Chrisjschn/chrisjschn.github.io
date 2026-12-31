@@ -248,7 +248,7 @@ html.has-voice .say{display:inline-block}
 .listfoot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;color:var(--muted);font-size:.9rem}
 @media (max-width:520px){.row{grid-template-columns:44px minmax(0,1fr) auto}.row img,.row .noimg{width:44px;height:44px;grid-row:1/3}.row .mid{grid-column:2}.row .encol{grid-column:2}.side{grid-row:1/3;grid-column:3}}
 </style>
-<p class="lead">Every card in the quiz, grouped by section. <b>BananaThai INT1</b> cards come from your slides and show their slide number; the whole deck is written in one romanization (g, dt and bp have no puff of air; kh, th and ph have one), so a card is not spelled the way its slide spells it; where a slide disagrees with itself, the card's note shows what the slide prints. <b>My notes &amp; videos</b> cards come from your study notes and the videos you asked about, and keep the romanization they were written in, so a word that is in both sections can be spelled two ways; its row says where else it appears. Most English meanings are mine, and so are the explanations: open Explain on any row to see a card broken down word by word, a note on how it's used, and an example. A yellow <span class="badge">added</span> badge marks Thai that is not printed on the slides at all. Rows labelled <b>drill</b> in Classifiers are counting phrases I built from that topic's examples; in the quiz they ask you to pick the classifier. Rating a card Good or Easy three times in a row fills its dots, and the line under them shows when it is next due. <b>Usage drills</b> give an English sentence and the Thai sentence with a gap, and you pick the expression that fits; Explain on a drill row shows why each choice fits or does not. <b>Thai alphabet</b> cards teach the script a few letters at a time: a letter and its sound, the word it is named after, and words you know that start with it. <b>Don't understand?</b>, above each question in a round, takes that card out of the deck and flags it to be checked and reworked; the Removed filter here lists those cards, each with Put back.</p>
+<p class="lead">Every card in the quiz, grouped by section. <b>BananaThai INT1</b> cards come from your slides and show their slide number; the whole deck is written in one romanization (g, dt and bp have no puff of air; kh, th and ph have one), so a card is not spelled the way its slide spells it; where a slide disagrees with itself, the card's note shows what the slide prints. <b>My notes &amp; videos</b> cards come from your study notes and the videos you asked about, and keep the romanization they were written in, so a word that is in both sections can be spelled two ways; its row says where else it appears. Most English meanings are mine, and so are the explanations: open Explain on any row to see a card broken down word by word, a note on how it's used, and an example. A yellow <span class="badge">added</span> badge marks Thai that is not printed on the slides at all. Rows labelled <b>drill</b> in Classifiers are counting phrases I built from that topic's examples; in the quiz they ask you to pick the classifier. Rating a card Good or Easy three times in a row fills its dots, and the line under them shows when it is next due. <b>Usage drills</b> give an English sentence and the Thai sentence with a gap, and you pick the expression that fits; Explain on a drill row shows why each choice fits or does not. <b>Thai alphabet</b> cards teach the script a few letters at a time: a letter and its sound, the word it is named after, words you know that start with it, and the words that sound alike, told apart by how they are written. <b>Don't understand?</b>, above each question in a round, takes that card out of the deck and flags it to be checked and reworked; the Removed filter here lists those cards, each with Put back.</p>
 <div class="find">
   <input id="q" type="search" placeholder="Search Thai, romanization or English" aria-label="Search the word list" autocomplete="off">
   <button class="chip" id="f-all" data-filter="all" aria-pressed="true">All</button>
@@ -368,6 +368,8 @@ html.has-voice .say{display:inline-block}
 .opts.ab .tag .sub .th{font-size:1.15rem}
 .opts.ab .opt.dim .sub{display:block}
 .opts.lt .tag > .th{font-size:2.7rem;font-weight:400;line-height:1.2}
+.opts.rd .tag > .th{font-size:2rem;font-weight:400;line-height:1.5}
+.fb-meta .thi{font-size:1.3em;font-weight:500;white-space:nowrap;color:var(--ink)}
 /* ---------- Thai Journey (store/thaicards/journey.py) ---------- */
 /* its own colours and type, over the page's tokens: ink navy and marigold, Onest and IBM Plex Sans Thai Looped */
 :root{--bg:#f3f4f8;--surface:#ffffff;--ink:#131a33;--muted:#5a6382;--line:#e1e4ee;--teal:#22306b;--teal-soft:#e4e8f6;--banana:#ffb800;--good:#12784a;--good-soft:#def3e6;--bad:#b5301f;--bad-soft:#fbe5e1;--on-teal:#ffffff;
@@ -563,7 +565,7 @@ const SECTIONS = [
     chips:[null, 'First conversation', 'At a café', 'What and who', 'At the market', 'At a restaurant', 'Hobbies', 'Daily routine', 'Appointments']},
   {id:'notes', name:'My notes & videos', short:'My notes', note:'From your study notes and the videos you asked about', grpWord:'Topic', groups:[null, "Morning routine", "Goals & habits", "Time & questions", "Describing", "Verbs", "People & places", "Weather", "Days & work", "Daily routine", "Classifiers", "Colors", "Food & drink", "Animals", "Clothes", "Getting around", "Beach", "Where things are", "Phrases", "Sentences"]},
   {id:'mango', name:'Mango Thai', short:'Mango', note:'From your Mango lessons (Chapter 4)', grpWord:'Lesson', groups:[null, "Finding a place", "Getting across town", "Giving directions", "Landmarks", "Asking for help", "Short answers", "Step by step", "Getting your bearings", "A polite request", "Good manners"]},
-  {id:'abc', name:'Thai alphabet', short:'Alphabet', note:'Reading Thai script, a few letters at a time', grpWord:'Group', groups:[null, "Middle class consonants"]}
+  {id:'abc', name:'Thai alphabet', short:'Alphabet', note:'Reading Thai script, a few letters at a time', grpWord:'Group', groups:[null, "Middle class consonants", "Low class consonants 1", "High class consonants", "Words that sound alike", "Low class consonants 2", "Less common consonants"]}
 ];
 // Usage drills (drills.js, written by store/thaicards/drills/build.py) are a third section: gap sentences, each with its own set of look-alike answers
 const DRILLS = Array.isArray(window.DRILLS) ? window.DRILLS : [];
@@ -1605,7 +1607,101 @@ const BANK = [
 {"id":"ab025","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"ป","th":"ปี","ro":"bpii","en":"year"},
 {"id":"ab026","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"ป","th":"ปิด","ro":"bpìt","en":"closed, to close"},
 {"id":"ab027","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"อ","th":"อาหาร","ro":"aa-hǎan","en":"food"},
-{"id":"ab028","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"อ","th":"อ่าน","ro":"àan","en":"to read"}
+{"id":"ab028","sec":"abc","gr":1,"k":"a","g":"wrd","lt":"อ","th":"อ่าน","ro":"àan","en":"to read"},
+{"id":"ab029","sec":"abc","gr":2,"k":"a","g":"snd","lt":"น","th":"น","ro":"naw","en":"n: the n in no","say":"นอ"},
+{"id":"ab030","sec":"abc","gr":2,"k":"a","g":"snd","lt":"ม","th":"ม","ro":"maw","en":"m: the m in me","say":"มอ"},
+{"id":"ab031","sec":"abc","gr":2,"k":"a","g":"snd","lt":"ง","th":"ง","ro":"ngaw","en":"ng: the ng in sing","say":"งอ"},
+{"id":"ab032","sec":"abc","gr":2,"k":"a","g":"snd","lt":"ร","th":"ร","ro":"raw","en":"r: a lightly rolled r","say":"รอ"},
+{"id":"ab033","sec":"abc","gr":2,"k":"a","g":"snd","lt":"ล","th":"ล","ro":"law","en":"l: the l in low","say":"ลอ"},
+{"id":"ab034","sec":"abc","gr":2,"k":"a","g":"snd","lt":"ย","th":"ย","ro":"yaw","en":"y: the y in yes","say":"ยอ"},
+{"id":"ab035","sec":"abc","gr":2,"k":"a","g":"snd","lt":"ว","th":"ว","ro":"waw","en":"w: the w in we","say":"วอ"},
+{"id":"ab036","sec":"abc","gr":2,"k":"a","g":"nam","lt":"น","th":"น หนู","ro":"naw nǔu","en":"n, as in the Thai word for mouse","say":"นอ หนู"},
+{"id":"ab037","sec":"abc","gr":2,"k":"a","g":"nam","lt":"ม","th":"ม ม้า","ro":"maw máa","en":"m, as in the Thai word for horse","say":"มอ ม้า"},
+{"id":"ab038","sec":"abc","gr":2,"k":"a","g":"nam","lt":"ร","th":"ร เรือ","ro":"raw ruea","en":"r, as in the Thai word for boat","say":"รอ เรือ"},
+{"id":"ab039","sec":"abc","gr":2,"k":"a","g":"wrd","lt":"น","th":"นอน","ro":"nawn","en":"to sleep"},
+{"id":"ab040","sec":"abc","gr":2,"k":"a","g":"wrd","lt":"น","th":"นม","ro":"nom","en":"milk"},
+{"id":"ab041","sec":"abc","gr":2,"k":"a","g":"wrd","lt":"ม","th":"มี","ro":"mii","en":"to have"},
+{"id":"ab042","sec":"abc","gr":2,"k":"a","g":"wrd","lt":"ม","th":"มาก","ro":"mâak","en":"very, a lot"},
+{"id":"ab043","sec":"abc","gr":2,"k":"a","g":"wrd","lt":"ง","th":"งาน","ro":"ngaan","en":"work, a job"},
+{"id":"ab044","sec":"abc","gr":2,"k":"a","g":"wrd","lt":"ร","th":"ร้อน","ro":"ráwn","en":"hot"},
+{"id":"ab045","sec":"abc","gr":2,"k":"a","g":"wrd","lt":"ร","th":"ร้าน","ro":"ráan","en":"shop"},
+{"id":"ab046","sec":"abc","gr":2,"k":"a","g":"wrd","lt":"ล","th":"ล้าง","ro":"láang","en":"to wash"},
+{"id":"ab047","sec":"abc","gr":2,"k":"a","g":"wrd","lt":"ล","th":"ล้าน","ro":"láan","en":"million"},
+{"id":"ab048","sec":"abc","gr":2,"k":"a","g":"wrd","lt":"ย","th":"ยัง","ro":"yang","en":"not yet"},
+{"id":"ab049","sec":"abc","gr":2,"k":"a","g":"wrd","lt":"ย","th":"ยุ่ง","ro":"yûng","en":"busy"},
+{"id":"ab050","sec":"abc","gr":2,"k":"a","g":"wrd","lt":"ว","th":"วัด","ro":"wát","en":"temple"},
+{"id":"ab051","sec":"abc","gr":2,"k":"a","g":"wrd","lt":"ว","th":"วิ่ง","ro":"wîng","en":"to run"},
+{"id":"ab052","sec":"abc","gr":3,"k":"a","g":"snd","lt":"ห","th":"ห","ro":"hǎw","en":"h: the h in hat","say":"หอ"},
+{"id":"ab053","sec":"abc","gr":3,"k":"a","g":"snd","lt":"ส","th":"ส","ro":"sǎw","en":"s: the s in sun","say":"สอ"},
+{"id":"ab054","sec":"abc","gr":3,"k":"a","g":"snd","lt":"ข","th":"ข","ro":"khǎw","en":"kh: the k in kite","say":"ขอ"},
+{"id":"ab055","sec":"abc","gr":3,"k":"a","g":"snd","lt":"ผ","th":"ผ","ro":"phǎw","en":"ph: the p in pin","say":"ผอ"},
+{"id":"ab056","sec":"abc","gr":3,"k":"a","g":"snd","lt":"ถ","th":"ถ","ro":"thǎw","en":"th: the t in top","say":"ถอ"},
+{"id":"ab057","sec":"abc","gr":3,"k":"a","g":"snd","lt":"ฉ","th":"ฉ","ro":"chǎw","en":"ch: the ch in chin","say":"ฉอ"},
+{"id":"ab058","sec":"abc","gr":3,"k":"a","g":"snd","lt":"ฝ","th":"ฝ","ro":"fǎw","en":"f: the f in fun","say":"ฝอ"},
+{"id":"ab059","sec":"abc","gr":3,"k":"a","g":"nam","lt":"ข","th":"ข ไข่","ro":"khǎw khài","en":"kh, as in the Thai word for egg","say":"ขอ ไข่"},
+{"id":"ab060","sec":"abc","gr":3,"k":"a","g":"nam","lt":"ถ","th":"ถ ถุง","ro":"thǎw thǔng","en":"th, as in the Thai word for bag","say":"ถอ ถุง"},
+{"id":"ab061","sec":"abc","gr":3,"k":"a","g":"nam","lt":"ฝ","th":"ฝ ฝา","ro":"fǎw fǎa","en":"f, as in the Thai word for lid","say":"ฝอ ฝา"},
+{"id":"ab062","sec":"abc","gr":3,"k":"a","g":"wrd","lt":"ห","th":"ห้อง","ro":"hâwng","en":"room"},
+{"id":"ab063","sec":"abc","gr":3,"k":"a","g":"wrd","lt":"ห","th":"หิว","ro":"hǐw","en":"hungry"},
+{"id":"ab064","sec":"abc","gr":3,"k":"a","g":"wrd","lt":"ส","th":"สาม","ro":"sǎam","en":"three"},
+{"id":"ab065","sec":"abc","gr":3,"k":"a","g":"wrd","lt":"ส","th":"สิบ","ro":"sìp","en":"ten"},
+{"id":"ab066","sec":"abc","gr":3,"k":"a","g":"wrd","lt":"ข","th":"ขาย","ro":"khǎai","en":"to sell"},
+{"id":"ab067","sec":"abc","gr":3,"k":"a","g":"wrd","lt":"ข","th":"ของ","ro":"khǎwng","en":"of, belonging to"},
+{"id":"ab068","sec":"abc","gr":3,"k":"a","g":"wrd","lt":"ผ","th":"ผม","ro":"phǒm","en":"I (male speaker)"},
+{"id":"ab069","sec":"abc","gr":3,"k":"a","g":"wrd","lt":"ผ","th":"ผัก","ro":"phàk","en":"vegetables"},
+{"id":"ab070","sec":"abc","gr":3,"k":"a","g":"wrd","lt":"ถ","th":"ถ้า","ro":"thâa","en":"if"},
+{"id":"ab071","sec":"abc","gr":3,"k":"a","g":"wrd","lt":"ถ","th":"ถอด","ro":"thàwt","en":"to take off"},
+{"id":"ab072","sec":"abc","gr":3,"k":"a","g":"wrd","lt":"ฉ","th":"ฉัน","ro":"chǎn","en":"I (female speaker)"},
+{"id":"ab073","sec":"abc","gr":3,"k":"a","g":"wrd","lt":"ฝ","th":"ฝน","ro":"fǒn","en":"rain"},
+{"id":"ab074","sec":"abc","gr":3,"k":"a","g":"wrd","lt":"ฝ","th":"ฝรั่ง","ro":"fà-ràng","en":"guava"},
+{"id":"ab075","sec":"abc","gr":4,"k":"a","g":"rd","th":"ไม่","ro":"mâi","en":"not","near":["ab076","ab077","ab078"],"rule":1},
+{"id":"ab076","sec":"abc","gr":4,"k":"a","g":"rd","th":"ไหม","ro":"mǎi","en":"makes a yes/no question","near":["ab075","ab077","ab078","ab079"],"rule":1},
+{"id":"ab077","sec":"abc","gr":4,"k":"a","g":"rd","th":"ใหม่","ro":"mài","en":"new","near":["ab076","ab075","ab078","ab080"],"rule":1},
+{"id":"ab078","sec":"abc","gr":4,"k":"a","g":"rd","th":"ไม้","ro":"máai","en":"wood (in the word for fruit)","near":["ab075","ab076","ab077","ab087"],"rule":1},
+{"id":"ab079","sec":"abc","gr":4,"k":"a","g":"rd","th":"ไหน","ro":"nǎi","en":"which; where","near":["ab080","ab076","ab081","ab082"],"rule":1},
+{"id":"ab080","sec":"abc","gr":4,"k":"a","g":"rd","th":"ใน","ro":"nai","en":"in","near":["ab079","ab077","ab081","ab082"],"rule":1},
+{"id":"ab081","sec":"abc","gr":4,"k":"a","g":"rd","th":"นี่","ro":"nîi","en":"this (on its own)","near":["ab082","ab083","ab084","ab079"],"rule":1},
+{"id":"ab082","sec":"abc","gr":4,"k":"a","g":"rd","th":"นี้","ro":"níi","en":"this (after a noun)","near":["ab081","ab084","ab083","ab080"],"rule":1},
+{"id":"ab083","sec":"abc","gr":4,"k":"a","g":"rd","th":"นั่น","ro":"nân","en":"that (on its own)","near":["ab084","ab081","ab082"],"rule":1},
+{"id":"ab084","sec":"abc","gr":4,"k":"a","g":"rd","th":"นั้น","ro":"nán","en":"that (after a noun)","near":["ab083","ab082","ab081"],"rule":1},
+{"id":"ab085","sec":"abc","gr":4,"k":"a","g":"rd","th":"มา","ro":"maa","en":"to come","near":["ab086","ab087","ab078"],"rule":1},
+{"id":"ab086","sec":"abc","gr":4,"k":"a","g":"rd","th":"หมา","ro":"mǎa","en":"dog","near":["ab085","ab087","ab076"],"rule":1},
+{"id":"ab087","sec":"abc","gr":4,"k":"a","g":"rd","th":"ม้า","ro":"máa","en":"horse (as in riding a horse)","near":["ab085","ab086","ab078"],"rule":1},
+{"id":"ab088","sec":"abc","gr":4,"k":"a","g":"rd","th":"ไกล","ro":"glai","en":"far","near":["ab089","ab079","ab076","ab075"]},
+{"id":"ab089","sec":"abc","gr":4,"k":"a","g":"rd","th":"ใกล้","ro":"glâi","en":"near","near":["ab088","ab080","ab077","ab078"]},
+{"id":"ab090","sec":"abc","gr":5,"k":"a","g":"snd","lt":"ค","th":"ค","ro":"khaw","en":"kh: the k in kite","say":"คอ"},
+{"id":"ab091","sec":"abc","gr":5,"k":"a","g":"snd","lt":"ท","th":"ท","ro":"thaw","en":"th: the t in top","say":"ทอ"},
+{"id":"ab092","sec":"abc","gr":5,"k":"a","g":"snd","lt":"ช","th":"ช","ro":"chaw","en":"ch: the ch in chin","say":"ชอ"},
+{"id":"ab093","sec":"abc","gr":5,"k":"a","g":"snd","lt":"พ","th":"พ","ro":"phaw","en":"ph: the p in pin","say":"พอ"},
+{"id":"ab094","sec":"abc","gr":5,"k":"a","g":"snd","lt":"ฟ","th":"ฟ","ro":"faw","en":"f: the f in fun","say":"ฟอ"},
+{"id":"ab095","sec":"abc","gr":5,"k":"a","g":"snd","lt":"ซ","th":"ซ","ro":"saw","en":"s: the s in sun","say":"ซอ"},
+{"id":"ab096","sec":"abc","gr":5,"k":"a","g":"nam","lt":"ค","th":"ค ควาย","ro":"khaw khwaai","en":"kh, as in the Thai word for water buffalo","say":"คอ ควาย"},
+{"id":"ab097","sec":"abc","gr":5,"k":"a","g":"nam","lt":"ช","th":"ช ช้าง","ro":"chaw cháang","en":"ch, as in the Thai word for elephant","say":"ชอ ช้าง"},
+{"id":"ab098","sec":"abc","gr":5,"k":"a","g":"nam","lt":"ฟ","th":"ฟ ฟัน","ro":"faw fan","en":"f, as in the Thai word for tooth","say":"ฟอ ฟัน"},
+{"id":"ab099","sec":"abc","gr":5,"k":"a","g":"wrd","lt":"ค","th":"คุณ","ro":"khun","en":"you (polite)"},
+{"id":"ab100","sec":"abc","gr":5,"k":"a","g":"wrd","lt":"ค","th":"คือ","ro":"khue","en":"to be (says what something is)"},
+{"id":"ab101","sec":"abc","gr":5,"k":"a","g":"wrd","lt":"ท","th":"ทาง","ro":"thaang","en":"way, direction"},
+{"id":"ab102","sec":"abc","gr":5,"k":"a","g":"wrd","lt":"ท","th":"ทุก","ro":"thúk","en":"every"},
+{"id":"ab103","sec":"abc","gr":5,"k":"a","g":"wrd","lt":"ช","th":"ชอบ","ro":"châwp","en":"to like"},
+{"id":"ab104","sec":"abc","gr":5,"k":"a","g":"wrd","lt":"ช","th":"ชื่อ","ro":"chûe","en":"name; to be called"},
+{"id":"ab105","sec":"abc","gr":5,"k":"a","g":"wrd","lt":"พ","th":"พัน","ro":"phan","en":"thousand"},
+{"id":"ab106","sec":"abc","gr":5,"k":"a","g":"wrd","lt":"พ","th":"พอ","ro":"phaw","en":"once, as soon as; enough"},
+{"id":"ab107","sec":"abc","gr":5,"k":"a","g":"wrd","lt":"ฟ","th":"ฟุตบอล","ro":"fút-bawn","en":"football"},
+{"id":"ab108","sec":"abc","gr":5,"k":"a","g":"wrd","lt":"ฟ","th":"ฟัง","ro":"fang","en":"to listen"},
+{"id":"ab109","sec":"abc","gr":5,"k":"a","g":"wrd","lt":"ซ","th":"ซื้อ","ro":"súe","en":"to buy"},
+{"id":"ab110","sec":"abc","gr":5,"k":"a","g":"wrd","lt":"ซ","th":"ซ้าย","ro":"sáai","en":"left (not right)"},
+{"id":"ab111","sec":"abc","gr":6,"k":"a","g":"snd","lt":"ณ","th":"ณ","ro":"naw","en":"n: the n in no","say":"นอ"},
+{"id":"ab112","sec":"abc","gr":6,"k":"a","g":"snd","lt":"ธ","th":"ธ","ro":"thaw","en":"th: the t in top","say":"ทอ"},
+{"id":"ab113","sec":"abc","gr":6,"k":"a","g":"snd","lt":"ศ","th":"ศ","ro":"sǎw","en":"s: the s in sun","say":"สอ"},
+{"id":"ab114","sec":"abc","gr":6,"k":"a","g":"snd","lt":"ษ","th":"ษ","ro":"sǎw","en":"s: the s in sun","say":"สอ"},
+{"id":"ab115","sec":"abc","gr":6,"k":"a","g":"snd","lt":"ภ","th":"ภ","ro":"phaw","en":"ph: the p in pin","say":"พอ"},
+{"id":"ab116","sec":"abc","gr":6,"k":"a","g":"snd","lt":"ญ","th":"ญ","ro":"yaw","en":"y: the y in yes","say":"ยอ"},
+{"id":"ab117","sec":"abc","gr":6,"k":"a","g":"nam","lt":"ญ","th":"ญ หญิง","ro":"yaw yǐng","en":"y, as in the Thai word for woman","say":"ยอ หญิง"},
+{"id":"ab118","sec":"abc","gr":6,"k":"a","g":"wrd","lt":"ธ","th":"ธนาคาร","ro":"thá-naa-khaan","en":"bank"},
+{"id":"ab119","sec":"abc","gr":6,"k":"a","g":"wrd","lt":"ศ","th":"ศูนย์","ro":"sǔun","en":"zero"},
+{"id":"ab120","sec":"abc","gr":6,"k":"a","g":"wrd","lt":"ภ","th":"ภาษา","ro":"phaa-sǎa","en":"language"},
+{"id":"ab121","sec":"abc","gr":6,"k":"a","g":"wrd","lt":"ญ","th":"ญี่ปุ่น","ro":"yîi-bpùn","en":"Japan"},
+{"id":"ab122","sec":"abc","gr":6,"k":"a","g":"snd","lt":"ฬ","th":"ฬ","ro":"law","en":"l: the l in low","say":"ลอ"}
 ];
 BANK.push(...DRILLS);
 // Explanations live in explanations.json, one record per card: id, p = parts [Thai, romanization, meaning], n = note, e = example [Thai, romanization, English]
@@ -1711,7 +1807,7 @@ function newRound(ids){
 }
 function clash(a, b){ return a.th === b.th || a.en === b.en || (a.img && a.img === b.img) || (a.q && b.q && a.q.split(',').some(t => b.q.split(',').includes(t))); }
 function makeOptions(c, dir){
-  if (dir === 'a1' || dir === 'a2') return letterOptions(c);     // a letter card: other letters' cards of the same kind
+  if (/^a[123]$/.test(dir)) return letterOptions(c);     // a letter card: other letters' cards of the same kind
   if (dir === 'u') return shuffle(c.o.map((_, i) => '#' + i));      // a usage drill brings its own answers: '#' and the option's place in c.o
   if (dir === 'cz'){                                               // the right classifier plus three other classifier cards from the same topic
     const others = BANK.filter(d => d.sec === c.sec && d.gr === c.gr && d.k === 'w' && d.id !== c.cl && !(c.no || []).includes(d.id));
@@ -1728,7 +1824,8 @@ function makeOptions(c, dir){
 }
 function pickDir(c){
   const d = state.settings.dir;
-  if (c.k === 'a'){ const was = (state.stats[c.id] || {}).d; return d === 't2e' ? 'a1' : d === 'e2t' ? 'a2' : was === 1 ? 'a2' : was === 2 ? 'a1' : Math.random() < 0.5 ? 'a1' : 'a2'; }
+  if (c.k === 'a'){ const was = (state.stats[c.id] || {}).d, n = c.g === 'rd' ? 3 : 2;      // a word that sounds like others has a third side: how it is said
+    return d === 't2e' ? (n === 3 && Math.random() < 0.5 ? 'a3' : 'a1') : d === 'e2t' ? 'a2' : 'a' + (was >= 1 && was <= n ? was % n + 1 : 1 + Math.floor(Math.random() * n)); }
   if (d === 'listen') return 'lis';
   if (d === 'pic') return Math.random() < 0.5 ? 'p2t' : 't2p';
   if (c.k === 'u') return 'u';                                     // usage drills always ask for the expression that fits the gap
@@ -1766,7 +1863,7 @@ function rate(g){
   r.undo = null; r.undo = {id, stat: old ? {...old} : null, round: JSON.stringify(r)};
   const s = state.stats[id] = Object.assign({r: 0, w: 0, s: 0}, old), had = s.iv != null ? s.iv : [0, 1, 2, 4][Math.min(3, s.s)];
   if (q.ok){ s.r++; r.streak++; r.best = Math.max(r.best, r.streak); } else { s.w++; r.streak = 0; }
-  if (q.dir === 'a1' || q.dir === 'a2') s.d = q.dir === 'a1' ? 1 : 2;
+  if (/^a[123]$/.test(q.dir)) s.d = +q.dir[1];
   if (!s.ef) s.ef = 2.5;
   if (had && !s.l) s.ef = Math.max(1.3, +(s.ef + {again: -.2, hard: -.15, good: 0, easy: .15}[g]).toFixed(2));
   if (g === 'again') s.s = 0; else if (g !== 'hard') s.s = Math.min(3, s.s + 1);
@@ -1802,10 +1899,11 @@ function clozeWord(c, mode){       // the counting phrase with its classifier le
 const img = (c, alt) => `<img src="../img/${c.img}.webp" alt="${esc(alt)}">`;
 // Thai inside running text: set in the Thai face and followed by its romanization, unless the text already spells it out next
 function thaiSpans(s, sec){
-  const R = RO[sec] || {}, t = esc(s);
+  const R = RO[sec] || {}, t = esc(s), said = new Set();
   return t.replace(/[\u0E00-\u0E7F](?:[\u0E00-\u0E7F\s]*[\u0E00-\u0E7F])?/g, (m, at) => {
     const ro = R[m], there = ro && t.slice(at + m.length).replace(/^[\s(]+/, '').startsWith(ro);
-    return `<span class="thi" lang="th">${m}</span>` + (ro && !there ? ` <span class="tro">${ro}</span>` : '');
+    const again = sec === 'abc' && m.length === 1 && said.has(ro); if (m.length === 1) said.add(ro);
+    return `<span class="thi${again ? ' rep' : ''}" lang="th">${m}</span>` + (ro && !there && !again ? ` <span class="tro">${ro}</span>` : '');
   });
 }
 function explain(c, pk){           // pk: on a usage drill, the option picked (null in the Word list); when it is left out the notes on the options are not shown
@@ -1935,28 +2033,84 @@ function drillCard(c, q, show, where){
    A letter card (k 'a') is about one letter, c.lt: its sound (g 'snd'), the word it is named after ('nam') or a word that starts
    with it ('wrd'). It is asked from the Thai ('a1') or to the Thai ('a2'), turn about, and until it is answered nothing on the card
    romanizes the Thai it asks about, since that would be the answer. Wrong answers are other cards of the same kind about other
-   letters, and a letter's look-alike (L.like) is always one of them. */
-const LETTERS = {"ก":{"ro":"gaw","s":"g","h":"the g in go","name":"ก ไก่","nro":"gaw gài","key":"ไก่","kro":"gài","ken":"chicken"},"จ":{"ro":"jaw","s":"j","h":"the j in jet","name":"จ จาน","nro":"jaw jaan","key":"จาน","kro":"jaan","ken":"plate"},"ด":{"ro":"daw","s":"d","h":"the d in dog","name":"ด เด็ก","nro":"daw dèk","key":"เด็ก","kro":"dèk","ken":"child","like":"ต"},"ต":{"ro":"dtaw","s":"dt","h":"the t in stop","name":"ต เต่า","nro":"dtaw dtào","key":"เต่า","kro":"dtào","ken":"turtle","like":"ด"},"บ":{"ro":"baw","s":"b","h":"the b in boy","name":"บ ใบไม้","nro":"baw bai-máai","key":"ใบไม้","kro":"bai-máai","ken":"leaf","like":"ป"},"ป":{"ro":"bpaw","s":"bp","h":"the p in spin","name":"ป ปลา","nro":"bpaw bplaa","key":"ปลา","kro":"bplaa","ken":"fish","like":"บ"},"อ":{"ro":"aw","s":"silent","h":"you hear only the vowel","name":"อ อ่าง","nro":"aw àang","key":"อ่าง","kro":"àang","ken":"basin","mute":1}};
+   letters, and a letter's look-alikes (L.like) are always among them. On a sound or word card the four answers are four different
+   sounds: ข and ค are both kh, so the two are never offered together. A group short of cards of a kind (three name cards in group 2)
+   fills up from earlier groups, never from a later one: a letter he has not met is not an answer. A reading card ('rd', group 4) is one of the words that
+   sound alike, asked against three of the words it is mixed up with (c.near), from the Thai, to the Thai, or for how it is said ('a3'). */
+const LETTERS = {"ก":{"ro":"gaw","s":"g","h":"the g in go","name":"ก ไก่","nro":"gaw gài","key":"ไก่","kro":"gài","ken":"chicken","at":1},"จ":{"ro":"jaw","s":"j","h":"the j in jet","name":"จ จาน","nro":"jaw jaan","key":"จาน","kro":"jaan","ken":"plate"},"ด":{"ro":"daw","s":"d","h":"the d in dog","name":"ด เด็ก","nro":"daw dèk","key":"เด็ก","kro":"dèk","ken":"child","like":"ต","at":1},"ต":{"ro":"dtaw","s":"dt","h":"the t in stop","name":"ต เต่า","nro":"dtaw dtào","key":"เต่า","kro":"dtào","ken":"turtle","like":"ด","at":1},"บ":{"ro":"baw","s":"b","h":"the b in boy","name":"บ ใบไม้","nro":"baw bai-máai","key":"ใบไม้","kro":"bai-máai","ken":"leaf","like":"ป","at":1},"ป":{"ro":"bpaw","s":"bp","h":"the p in spin","name":"ป ปลา","nro":"bpaw bplaa","key":"ปลา","kro":"bplaa","ken":"fish","like":"บ"},"อ":{"ro":"aw","s":"silent","h":"you hear only the vowel","name":"อ อ่าง","nro":"aw àang","key":"อ่าง","kro":"àang","ken":"basin","mute":1},"น":{"ro":"naw","s":"n","h":"the n in no","name":"น หนู","nro":"naw nǔu","key":"หนู","kro":"nǔu","ken":"mouse","like":"ม","at":2},"ม":{"ro":"maw","s":"m","h":"the m in me","name":"ม ม้า","nro":"maw máa","key":"ม้า","kro":"máa","ken":"horse","like":"น"},"ง":{"ro":"ngaw","s":"ng","h":"the ng in sing","name":"ง งู","nro":"ngaw nguu","key":"งู","kro":"nguu","ken":"snake"},"ร":{"ro":"raw","s":"r","h":"a lightly rolled r","name":"ร เรือ","nro":"raw ruea","key":"เรือ","kro":"ruea","ken":"boat","at":1},"ล":{"ro":"law","s":"l","h":"the l in low","name":"ล ลิง","nro":"law ling","key":"ลิง","kro":"ling","ken":"monkey"},"ย":{"ro":"yaw","s":"y","h":"the y in yes","name":"ย ยักษ์","nro":"yaw yák","key":"ยักษ์","kro":"yák","ken":"giant"},"ว":{"ro":"waw","s":"w","h":"the w in we","name":"ว แหวน","nro":"waw wǎen","key":"แหวน","kro":"wǎen","ken":"ring (for a finger)","at":2},"ห":{"ro":"hǎw","s":"h","h":"the h in hat","name":"ห หีบ","nro":"hǎw hìip","key":"หีบ","kro":"hìip","ken":"chest, box","cl":"h"},"ส":{"ro":"sǎw","s":"s","h":"the s in sun","name":"ส เสือ","nro":"sǎw sǔea","key":"เสือ","kro":"sǔea","ken":"tiger","like":"ล","cl":"h","at":1},"ข":{"ro":"khǎw","s":"kh","h":"the k in kite","name":"ข ไข่","nro":"khǎw khài","key":"ไข่","kro":"khài","ken":"egg","like":"ก","cl":"h","at":1},"ผ":{"ro":"phǎw","s":"ph","h":"the p in pin","name":"ผ ผึ้ง","nro":"phǎw phûeng","key":"ผึ้ง","kro":"phûeng","ken":"bee","like":"ฝป","cl":"h"},"ถ":{"ro":"thǎw","s":"th","h":"the t in top","name":"ถ ถุง","nro":"thǎw thǔng","key":"ถุง","kro":"thǔng","ken":"bag","like":"กต","cl":"h"},"ฉ":{"ro":"chǎw","s":"ch","h":"the ch in chin","name":"ฉ ฉิ่ง","nro":"chǎw chìng","key":"ฉิ่ง","kro":"chìng","ken":"small cymbals","like":"จ","cl":"h"},"ฝ":{"ro":"fǎw","s":"f","h":"the f in fun","name":"ฝ ฝา","nro":"fǎw fǎa","key":"ฝา","kro":"fǎa","ken":"lid","like":"ผ","cl":"h"},"ค":{"ro":"khaw","s":"kh","h":"the k in kite","name":"ค ควาย","nro":"khaw khwaai","key":"ควาย","kro":"khwaai","ken":"water buffalo","like":"ดกต"},"ท":{"ro":"thaw","s":"th","h":"the t in top","name":"ท ทหาร","nro":"thaw thá-hǎan","key":"ทหาร","kro":"thá-hǎan","ken":"soldier","like":"หต"},"ช":{"ro":"chaw","s":"ch","h":"the ch in chin","name":"ช ช้าง","nro":"chaw cháang","key":"ช้าง","kro":"cháang","ken":"elephant","like":"ซขจ"},"พ":{"ro":"phaw","s":"ph","h":"the p in pin","name":"พ พาน","nro":"phaw phaan","key":"พาน","kro":"phaan","ken":"offering tray","like":"ฟป"},"ฟ":{"ro":"faw","s":"f","h":"the f in fun","name":"ฟ ฟัน","nro":"faw fan","key":"ฟัน","kro":"fan","ken":"tooth","like":"พ"},"ซ":{"ro":"saw","s":"s","h":"the s in sun","name":"ซ โซ่","nro":"saw sôo","key":"โซ่","kro":"sôo","ken":"chain","like":"ช","at":1},"ณ":{"ro":"naw","s":"n","h":"the n in no","name":"ณ เณร","nro":"naw neen","key":"เณร","kro":"neen","ken":"novice monk","like":"ญ","at":1},"ธ":{"ro":"thaw","s":"th","h":"the t in top","name":"ธ ธง","nro":"thaw thong","key":"ธง","kro":"thong","ken":"flag","like":"ร"},"ศ":{"ro":"sǎw","s":"s","h":"the s in sun","name":"ศ ศาลา","nro":"sǎw sǎa-laa","key":"ศาลา","kro":"sǎa-laa","ken":"pavilion","like":"ค","cl":"h"},"ษ":{"ro":"sǎw","s":"s","h":"the s in sun","name":"ษ ฤๅษี","nro":"sǎw rue-sǐi","key":"ฤๅษี","kro":"rue-sǐi","ken":"hermit","like":"บ","cl":"h","at":2},"ภ":{"ro":"phaw","s":"ph","h":"the p in pin","name":"ภ สำเภา","nro":"phaw sǎm-phao","key":"สำเภา","kro":"sǎm-phao","ken":"sailing junk","like":"ถ","at":2},"ญ":{"ro":"yaw","s":"y","h":"the y in yes","name":"ญ หญิง","nro":"yaw yǐng","key":"หญิง","kro":"yǐng","ken":"woman","like":"ณ","at":2},"ฬ":{"ro":"law","s":"l","h":"the l in low","name":"ฬ จุฬา","nro":"law jù-laa","key":"จุฬา","kro":"jù-laa","ken":"star-shaped kite","like":"พ","at":2}};
+const wide = s => s.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').length;      // how many letters wide a word is: marks above and below take no room
+const toneOf = ro => ({'\u0300': 'low', '\u0302': 'falling', '\u0301': 'high', '\u030C': 'rising'})[(ro.normalize('NFD').match(/[\u0300-\u0302\u030C]/) || [''])[0]] || 'mid';
+const thaiIn = s => esc(s).replace(/[\u0E00-\u0E7F]+(?: [\u0E00-\u0E7F]+)*/g, m => `<span class="thi" lang="th">${m}</span>`);   // Thai inside a small line, in the Thai face
+const soundMet = lt => { const s = BANK.find(d => d.k === 'a' && d.g === 'snd' && d.lt === lt); return !!(s && state.stats[s.id]); };
 function letterOptions(c){
-  const out = [], used = new Set([c.lt]), like = LETTERS[c.lt].like || '';
-  const take = arr => { for (const d of shuffle(arr.slice())){ if (out.length >= 3) break; if (used.has(d.lt)) continue; used.add(d.lt); out.push(d.id); } };
+  const out = [];
+  if (c.g === 'rd'){                // the two words it is closest to are always there; the third is another it is mixed up with
+    const [a, b, ...more] = c.near;
+    const rest = shuffle(BANK.filter(d => d.k === 'a' && d.g === 'rd' && d.id !== c.id && !c.near.includes(d.id)).map(d => d.id));
+    return shuffle([c.id, a, b, shuffle(more).concat(rest)[0]]);
+  }
+  const L = LETTERS[c.lt], used = new Set([c.lt]), heard = new Set([L.s]), like = L.like || '', bySound = c.g !== 'nam';
+  const take = (arr, max) => { for (const d of shuffle(arr.slice())){ if (out.length >= (max || 3)) break; const s = LETTERS[d.lt].s;
+    if (used.has(d.lt) || (bySound && heard.has(s))) continue; used.add(d.lt); heard.add(s); out.push(d.id); } };
   const same = BANK.filter(d => d.k === 'a' && d.g === c.g && d.sec === c.sec);
-  take(same.filter(d => like.includes(d.lt))); take(same.filter(d => d.gr === c.gr)); take(same);
+  const back = Object.keys(LETTERS).filter(l => (LETTERS[l].like || '').includes(c.lt) && soundMet(l));   // a later letter mistaken for this one, once he has met it
+  take(same.filter(d => d.lt === like[0]), 1); take(same.filter(d => like.includes(d.lt)), 2); take(same.filter(d => back.includes(d.lt)), 2);
+  take(same.filter(d => d.gr === c.gr)); take(same.filter(d => d.gr < c.gr)); take(same);
+  if (c.g === 'wrd') for (const sign of [1, -1]){                  // the word is not picked out by being the longest or the shortest of the four
+    const w = wide(c.th), gap = id => sign * (w - wide(byId[id].th)), least = Math.min(...out.map(gap));
+    const free = out.map((_, k) => k).filter(k => !like.includes(byId[out[k]].lt) && !back.includes(byId[out[k]].lt));
+    if (least <= 0) continue;
+    swap: for (const fits of [g => g <= 0, g => g === 1 && least > 1]) for (const i of shuffle(free.slice())){      // a word as long as it, or failing that one letter off
+      const rest = out.filter((_, k) => k !== i), lts = new Set([c.lt, ...rest.map(id => byId[id].lt)]), snds = new Set([L.s, ...rest.map(id => LETTERS[byId[id].lt].s)]);
+      const d = shuffle(same.filter(d => d.gr <= c.gr && !lts.has(d.lt) && !snds.has(LETTERS[d.lt].s))).find(d => fits(gap(d.id)));
+      if (d){ out[i] = d.id; break swap; }
+    }
+  }
   return shuffle([c.id, ...out]);
 }
-function letterWait(id){           // a new name or word card waits behind its letter's sound card: the sound is met first
-  const c = byId[id]; if (!c || c.k !== 'a' || c.g === 'snd') return 0;
+function letterWait(id){           // among cards not yet met an earlier group comes first, and a name or word card waits behind its letter's sound card
+  const c = byId[id]; if (!c || c.k !== 'a') return 0;
+  const step = (c.gr - 1) / 100;
+  if (c.g === 'snd' || c.g === 'rd') return step;
   const first = BANK.find(d => d.k === 'a' && d.g === 'snd' && d.lt === c.lt);
-  return first && !state.stats[first.id] && !state.gone[first.id] ? (c.g === 'nam' ? .1 : .2) : 0;
+  return step + (first && !state.stats[first.id] && !state.gone[first.id] ? (c.g === 'nam' ? .1 : .2) : 0);
 }
-function letterOrder(list){        // within a round, new letter cards keep their places but come sounds first, then names, then words
-  const at = [], cs = [], rank = {snd: 0, nam: 1, wrd: 2};
+function letterOrder(list){        // within a round, new letter cards keep their places but come sounds first (an earlier group's first), then names, then words
+  const at = [], cs = [], rank = {snd: 0, nam: 1, wrd: 2, rd: 3};
   list.forEach((id, i) => { const c = byId[id]; if (c && c.k === 'a' && !state.stats[id]){ at.push(i); cs.push(c); } });
-  cs.sort((a, b) => rank[a.g] - rank[b.g]);
+  cs.sort((a, b) => rank[a.g] - rank[b.g] || a.gr - b.gr);
   at.forEach((i, j) => { list[i] = cs[j].id; });
   return list;
 }
+const READ_RULE = 'In words like these, which end in a long vowel, ai or n: on ม (m) and น (n) no mark is a mid tone, the short stroke falling, the curl high. With a silent ห (h) in front, no mark is rising and the short stroke low.';
+function readCard(c, q, where){     // a word that sounds like others: read it (a1), find it among them (a2) or say how it is said (a3)
+  const answered = !!q.picked, face = q.dir;
+  const big = face !== 'a2' ? `<div class="word-big"><span class="th" lang="th">${esc(c.th)}</span>${answered ? `<span class="ro">${esc(c.ro)}</span>` : ''}</div>` : `<div class="en-big">${esc(c.en)}</div>`;
+  let h = `<p class="ask">${face === 'a1' ? 'Which word is this?' : face === 'a2' ? 'Which word means this?' : 'How is this word said?'} ${where}</p>${big}<div class="under"></div>`;
+  h += `<div class="opts ab${face === 'a2' ? ' rd' : ''}">` + q.options.map((id, i) => {
+    const o = byId[id], thai = `<span class="th" lang="th">${esc(o.th)}</span>`; let cls = 'opt tag';
+    if (answered) cls += id === q.id ? ' right' : id === q.picked ? ' wrong' : ' dim';
+    const body = face === 'a1' ? `<span class="en">${esc(o.en)}</span>` + (answered ? `<span class="sub">${thai} ${esc(o.ro)}</span>` : '')
+      : face === 'a2' ? thai + (answered ? `<span class="ro">${esc(o.ro)}</span><span class="sub">${esc(o.en)}</span>` : '')
+      : `<span class="en">${esc(o.ro)}</span><span class="sub">${toneOf(o.ro)} tone</span>` + (answered ? `<span class="sub">${thai} ${esc(o.en)}</span>` : '');
+    return `<button class="${cls}" data-pick="${id}" ${answered ? 'disabled' : ''}>${body}${answered ? '' : `<kbd>${i + 1}</kbd>`}</button>`;
+  }).join('') + `</div>`;
+  if (answered){
+    const p = byId[q.picked], also = alsoIn(c);
+    h += `<div class="fb ${q.ok ? 'ok' : 'no'}" role="status">
+      <p class="fb-head">${q.ok ? 'Correct' : 'Not this one'}</p>
+      <div class="fb-main"><p class="fb-word">${word(c, 'both')}<span class="en">${esc(c.en)}</span></p></div>
+      ${q.ok ? '' : `<p class="fb-meta">You picked ${thaiIn(p.th)} ${esc(p.ro)} (${esc(p.en)}).</p>`}
+      ${c.rule ? `<p class="fb-meta">${thaiIn(READ_RULE)}</p>` : ''}
+      ${explain(c)}
+      <p class="fb-meta">${esc(SEC[c.sec].name)} · ${esc(SEC[c.sec].groups[c.gr])}${also ? ' · ' + esc(also) : ''}</p>
+      <div class="fb-actions"><button class="say" data-say="${esc(c.th)}">Hear it</button></div>
+    </div>` + rateBar(q);
+  }
+  return h;
+}
 function letterCard(c, q, where){
+  if (c.g === 'rd') return readCard(c, q, where);
   const L = LETTERS[c.lt], answered = !!q.picked, from = q.dir === 'a1';
   const thai = (s, ro, cls) => `<div class="word-big${cls}"><span class="th" lang="th">${esc(s)}</span>${answered ? `<span class="ro">${esc(ro)}</span>` : ''}</div>`;
   const sound = `<div class="en-big snd${L.mute ? ' mute' : ''}">${esc(L.s)}<small>${esc(L.h)}</small></div>`;
@@ -1985,13 +2139,14 @@ function letterCard(c, q, where){
   if (answered){
     const p = byId[q.picked], P = LETTERS[p.lt], also = alsoIn(c);
     const picked = c.g === 'wrd' && !from ? `${p.th} ${p.ro} (${p.en})` : c.g === 'nam' ? `${P.name} ${P.nro} (${P.ken})` : `${p.lt} ${P.ro} (${P.s}: ${P.h})`;
-    const every = c.g === 'snd' ? `${L.ro} is how the letter is read out. At the start of a syllable it is ${L.mute ? 'silent' : 'just ' + L.s}.`
+    const every = c.g === 'snd' ? `${L.ro} is how the letter is read out${L.cl === 'h' ? ', with a rising tone like every high class letter' : ''}. At the start of a syllable it is ${L.mute ? 'silent' : 'just ' + L.s}. `
+        + `Its name is ${L.name}, ${L.nro}: ${L.ken}.${L.at === 1 ? ' A vowel sign is written first.' : L.at === 2 ? ' The letter is inside the word.' : ''}`
       : c.g === 'nam' ? 'Thais name each letter after a word that uses it, as English says "B as in boy".' : '';
     h += `<div class="fb ${q.ok ? 'ok' : 'no'}" role="status">
       <p class="fb-head">${q.ok ? 'Correct' : 'Not this one'}</p>
       <div class="fb-main"><p class="fb-word">${word(c, 'both')}<span class="en">${esc(c.en)}</span></p></div>
-      ${q.ok ? '' : `<p class="fb-meta">You picked ${esc(picked)}.</p>`}
-      ${every ? `<p class="fb-meta">${esc(every)}</p>` : ''}
+      ${q.ok ? '' : `<p class="fb-meta">You picked ${thaiIn(picked)}.</p>`}
+      ${every ? `<p class="fb-meta">${thaiIn(every)}</p>` : ''}
       ${explain(c)}
       <p class="fb-meta">${esc(SEC[c.sec].name)} · ${esc(SEC[c.sec].groups[c.gr])}${also ? ' · ' + esc(also) : ''}</p>
       <div class="fb-actions"><button class="say" data-say="${esc(c.say || c.th)}">Hear it</button></div>
@@ -2004,7 +2159,7 @@ function renderCard(){
   if (!q){ renderDone(); return; }
   const c = byId[q.id], answered = !!q.picked, phrase = c.k !== 'w', where = whereTag(c), ans = q.ans || q.id;
   if (q.dir === 'u'){ $('#card').innerHTML = drillCard(c, q, show, where); addDrop(); return; }
-  if (q.dir === 'a1' || q.dir === 'a2'){ $('#card').innerHTML = letterCard(c, q, where); addDrop(); return; }
+  if (/^a[123]$/.test(q.dir)){ $('#card').innerHTML = letterCard(c, q, where); addDrop(); return; }
   let h = '';
   if (q.dir === 't2e'){
     h += `<p class="ask">${phrase ? 'What does this phrase mean?' : 'What does this mean?'} ${where}</p>`;
@@ -2095,7 +2250,7 @@ function renderWords(){
       sh += `<h3 class="deck-h">${S.grpWord === 'Chapter' ? `Chapter ${g} · ` : ''}${esc(S.groups[g])} <small>${cs.length} ${cs.length === 1 ? 'card' : 'cards'}, ${mastered(all)} of ${all.length} mastered</small></h3><div class="rows">`;
       for (const c of cs){
         const st = state.stats[c.id] || {s:0}, also = alsoIn(c);
-        sh += `<div class="row${state.gone[c.id] ? ' gone' : ''}">${c.img ? img(c, c.en) : `<span class="noimg">${c.k === 'a' ? 'letter' : c.cz || c.k === 'u' ? 'drill' : c.k === 'p' ? 'phrase' : 'word'}</span>`}
+        sh += `<div class="row${state.gone[c.id] ? ' gone' : ''}">${c.img ? img(c, c.en) : `<span class="noimg">${c.k === 'a' ? (c.g === 'rd' ? 'reading' : 'letter') : c.cz || c.k === 'u' ? 'drill' : c.k === 'p' ? 'phrase' : 'word'}</span>`}
           <div class="mid"><span class="th" lang="th">${esc(c.th)}</span><span class="ro">${esc(c.ro)}</span></div>
           <div class="encol"><span class="en">${esc(c.en)}</span> ${c.x ? '<span class="badge">added</span>' : ''}${c.s ? `<span class="meta">Slide ${c.s}</span>` : ''}${also ? `<span class="meta">${esc(also)}</span>` : ''}</div>
           <div class="side"><span class="pips" aria-label="${st.s} of 3 rated Good or Easy in a row">${[0,1,2].map(i => `<i class="${i < st.s ? 'on' : ''}"></i>`).join('')}</span><span class="due">${state.gone[c.id] ? 'Removed' : dueText(c.id)}</span><button class="say" data-say="${esc(c.say || c.th)}">Hear it</button>${state.gone[c.id] ? `<button class="back" data-back="${c.id}">Put back</button>` : ''}</div>
