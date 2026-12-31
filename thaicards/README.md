@@ -201,7 +201,7 @@ One thing to a screen, four tabs across the bottom:
   mastered). A row plays a round of that section. Custom round and the Word list are reached from here.
 - **Review** is the owner's own list. **Review again** under any answered card puts the card on it
   (the Blitz games' "Tackle again"); the results screen offers it for each missed card.
-- **Passport** is an identity page with the totals, the daily goal (50, 100 or 200 XP), and the
+- **Passport** is an identity page with the totals, the daily goal (300, 750, 1,500 or 3,000 XP, each shown with what it is in ten-card rounds; 50, 100 and 200 until the owner asked for them to be raised on 31 Dec 2026, and a saved one moved to the choice that took its place), and the
   stamps: one for a section at four fifths mastered, and twelve milestones. Earned stamps show; the
   rest are folded away. A stamp once earned is kept.
 - **A round** takes the whole screen: a close button, the section's name, a progress bar, the round's XP.
