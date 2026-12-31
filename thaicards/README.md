@@ -88,7 +88,11 @@ do not know it.
   different spelling for a lot of words"). The upload writes INT1 in BananaThai's spelling (gin,
   kráp, pǒm, gâaw) and My notes in another (kin, khráp, pai, tàe), and the earlier rule here was to
   leave both alone. Now every card, part, example and note is in the key from the owner's own Mango
-  notes: dt ต and bp ป without a puff of air; th, ph, kh with one; k for ก; a doubled vowel is long;
+  notes: dt ต and bp ป without a puff of air; th, ph, kh with one; **g for ก** at the start of a
+  syllable and k at the end (gin, gài, glai, dtòk: the owner, 31 Dec 2026, shown the letter card
+  for ก with the answer "k": "This should be the g". His notes write ไกล as Glai; the key wrote k
+  for one day, which was this repo's own filling-in. A k at the start of a syllable is now always
+  kh, and `romanize.py` stops the build on a bare one); a doubled vowel is long;
   ooe long and oe short as in "fur"; aw, ae and ue spelled the same short or long; a word's
   syllables joined by hyphens. `store/thaicards/romanize.py` holds the key, reads the two older
   spellings, and is applied by `import.py` last, so the upload and `fixes.py` stay in the spelling
