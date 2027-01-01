@@ -44,7 +44,10 @@ do not know it.
   page: the card, the id of the card it follows, and its explanation. Its id is `x` and three digits
   and is kept for good; it has no slide number and its note says it is not from the slides. The
   first, `x001` (owner, 25 Dec 2026), is ตอนค่ำ, "in the evening, after dark", in INT1 chapter 7 with
-  the other times of day, which makes 870 cards: the upload's 869 and this one.
+  the other times of day. On 1 Jan 2027 seven more went into My notes at his word: `x002`, กรุงเทพ (Bangkok), under
+  People & places, and `x003` to `x008`, his tuk-tuk list (ครึ่งวัน half a day, กด to press, เหมา to charter, and three
+  sentences about hiring a tuk-tuk for the day), each beside the cards it is most like. That makes 877 cards: the
+  upload's 869 and these eight.
 - **Mango Thai** is a section this repo adds (owner, 27 Dec 2026: "i really want to be able to quiz
   the words and phrases i am getting from mango"): the words and phrases he types up from the Mango
   Languages Thai course, one group a lesson: all of Chapter 4 (directions), lessons 1 to 10, 133 cards (30 Dec 2026), and since 1 Jan 2027 a
