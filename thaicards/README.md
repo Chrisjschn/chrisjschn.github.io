@@ -47,7 +47,9 @@ do not know it.
   the other times of day, which makes 870 cards: the upload's 869 and this one.
 - **Mango Thai** is a section this repo adds (owner, 27 Dec 2026: "i really want to be able to quiz
   the words and phrases i am getting from mango"): the words and phrases he types up from the Mango
-  Languages Thai course, one group a lesson: all of Chapter 4 (directions), lessons 1 to 10, 133 cards (30 Dec 2026). Its
+  Languages Thai course, one group a lesson: all of Chapter 4 (directions), lessons 1 to 10, 133 cards (30 Dec 2026), and since 1 Jan 2027 a
+  sentence of his own that builds on them (directions with a roundabout, four cards in lesson 8, each note saying it is
+  not Mango's). Its
   source is `store/thaicards/mango.py` (rules at the top; his own text is kept beside it in
   `mango/source/`), which `import.py` applies after `fixes.py`: the section, the cards (ids `mg001`
   and up, kept for good), a record for each in `explanations.json` and a `mango` map in
