@@ -265,7 +265,7 @@ html.has-voice .say{display:inline-block}
 .listfoot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;color:var(--muted);font-size:.9rem}
 @media (max-width:520px){.row{grid-template-columns:44px minmax(0,1fr) auto}.row img,.row .noimg{width:44px;height:44px;grid-row:1/3}.row .mid{grid-column:2}.row .encol{grid-column:2}.side{grid-row:1/3;grid-column:3}}
 </style>
-<p class="lead">Every card in the quiz, grouped by section. <b>BananaThai INT1</b> cards come from your slides and show their slide number; the whole deck is written in one romanization (g, dt and bp have no puff of air; kh, th and ph have one), so a card is not spelled the way its slide spells it; where a slide disagrees with itself, the card's note shows what the slide prints. <b>My notes &amp; videos</b> cards come from your study notes and the videos you asked about, and keep the romanization they were written in, so a word that is in both sections can be spelled two ways; its row says where else it appears. Most English meanings are mine, and so are the explanations: open Explain on any row to see a card broken down word by word, a note on how it's used, and an example. A yellow <span class="badge">added</span> badge marks Thai that is not printed on the slides at all. Rows labelled <b>drill</b> in Classifiers are counting phrases I built from that topic's examples; in the quiz they ask you to pick the classifier. Rating a card Good or Easy three times in a row fills its dots, and the line under them shows when it is next due. <b>Usage drills</b> give an English sentence and the Thai sentence with a gap, and you pick the expression that fits; Explain on a drill row shows why each choice fits or does not. <b>Thai alphabet</b> cards teach the script a few letters at a time: a letter and its sound, the word it is named after, words you know that start with it, and the words that sound alike, told apart by how they are written. <b>Don't understand?</b>, above each question in a round, takes that card out of the deck and flags it to be checked and reworked; the Removed filter here lists those cards, each with Put back.</p>
+<p class="lead">Every card in the quiz, grouped by section. <b>BananaThai INT1</b> cards come from your slides and show their slide number; the whole deck is written in one romanization (g, dt and bp have no puff of air; kh, th and ph have one), so a card is not spelled the way its slide spells it; where a slide disagrees with itself, the card's note shows what the slide prints. <b>My notes &amp; videos</b> cards come from your study notes and the videos you asked about, and keep the romanization they were written in, so a word that is in both sections can be spelled two ways; its row says where else it appears. Most English meanings are mine, and so are the explanations: open Explain on any row to see a card broken down word by word, a note on how it's used, and an example. A yellow <span class="badge">added</span> badge marks Thai that is not printed on the slides at all. Rows labelled <b>drill</b> in Classifiers are counting phrases I built from that topic's examples; in the quiz they ask you to pick the classifier. Rating a card Good or Easy three times in a row fills its dots, and the line under them shows when it is next due. <b>Usage drills</b> give an English sentence and the Thai sentence with a gap, and you pick the expression that fits; Explain on a drill row shows why each choice fits or does not. <b>Thai alphabet</b> cards teach the script a few letters at a time: a letter and its sound, the word it is named after, words you know that start with it, and the words that sound alike, told apart by how they are written. The sets named <b>Order</b> show the same Thai words put together two ways, and you pick the sentence that is in the right order. <b>Don't understand?</b>, above each question in a round, takes that card out of the deck and flags it to be checked and reworked; the Removed filter here lists those cards, each with Put back.</p>
 <div class="find">
   <input id="q" type="search" placeholder="Search Thai, romanization or English" aria-label="Search the word list" autocomplete="off">
   <button class="chip" id="f-all" data-filter="all" aria-pressed="true">All</button>
@@ -363,6 +363,10 @@ html.has-voice .say{display:inline-block}
 .whyl li.mine{border-color:var(--bad)}
 .whyl li.mine .wv{color:var(--bad)}
 .whyl p{margin:0;font-size:.94rem;line-height:1.55;max-width:68ch}
+/* word-order drills: two whole sentences as the answers, and the set's rule over the two orders */
+.whyl.so .wk{display:grid;gap:0}
+.whyl.so .wv{margin:0 0 2px;order:-1}
+.ex .ex-n.rule{margin-top:0}
 /* Remove: a quiet way to take a card out of the deck, and Put back in the Word list */
 .ask .drop{margin-left:auto;border:0;background:none;padding:6px 0 6px 12px;font-size:.8rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px;opacity:.75}
 .ask .drop[data-armed]{color:var(--bad);opacity:1;font-weight:600}
@@ -649,7 +653,7 @@ const SECTIONS = [
 ];
 // Usage drills (drills.js, written by store/thaicards/drills/build.py) are a third section: gap sentences, each with its own set of look-alike answers
 const DRILLS = Array.isArray(window.DRILLS) ? window.DRILLS : [];
-if (DRILLS.length) SECTIONS.push({id:'use', name:'Usage drills', short:'Drills', note:'Pick the expression that fits the sentence', grpWord:'Set', groups: window.DRILL_SETS});
+if (DRILLS.length) SECTIONS.push({id:'use', name:'Usage drills', short:'Drills', note:'Pick the expression that fits, or the sentence in the right order', grpWord:'Set', groups: window.DRILL_SETS});
 SECTIONS.forEach(S => { if (!S.chips) S.chips = S.groups; S.n = S.groups.length - 1; });
 const SEC = Object.fromEntries(SECTIONS.map(S => [S.id, S]));
 const ALLGR = id => Array.from({length: SEC[id].n}, (_, i) => i + 1);
@@ -2017,7 +2021,7 @@ function explain(c, pk){           // pk: on a usage drill, the option picked (n
   return h + spelling(c) + '</div>';
 }
 function explainText(c){
-  const e = EX[c.id] || (c.xp ? {p: c.xp, n: c.o.map(o => `${o.th} ${o.ro}: ${o.ok ? 'fits' : 'not here'}. ${o.why}`).join(' ')} : {});
+  const e = EX[c.id] || (c.xp ? {p: c.xp, n: (c.g === 'so' ? (window.DRILL_RULES || {})[c.gr] + ' ' : '') + c.o.map(o => `${o.th} ${o.ro}: ${o.ok ? (c.g === 'so' ? 'right order' : 'fits') : c.g === 'so' ? 'wrong order' : 'not here'}. ${o.why}`).join(' ')} : {});
   return [e.p && e.p.length ? e.p.map(([th, ro, g]) => `${th} ${ro} = ${g}`).join('; ') : '', e.n || '', e.e ? `Example: ${e.e[0]} (${e.e[1]}) ${e.e[2]}` : ''].filter(Boolean).join(' | ');
 }
 function count(f){ return BANK.filter(f).length; }
@@ -2083,9 +2087,11 @@ function filled(c){                // the whole sentence, with the part that was
   return `<span class="th" lang="th">${m(c.th, c.hl[0])}</span><span class="ro">${m(c.ro, c.hl[1])}</span>`;
 }
 function drillWhy(c, pk){          // a note on every option: the one that fits, then the one picked, then the rest
-  const rank = i => c.o[i].ok ? 0 : '#' + i === pk ? 1 : 2, order = c.o.map((o, i) => i).sort((a, b) => rank(a) - rank(b));
-  return `<p class="ex-h">${pk ? 'Why' : 'The choice'}</p><ul class="whyl">` + order.map(i => { const o = c.o[i], mine = '#' + i === pk && !o.ok;
-    return `<li class="${o.ok ? 'yes' : mine ? 'mine' : ''}"><span class="wk">${word(o, 'both')}<span class="wv">${o.ok ? 'Fits' : mine ? 'Your pick' : 'Not here'}</span></span><p>${thaiSpans(o.why, c.sec)}</p></li>`; }).join('') + '</ul>';
+  const so = c.g === 'so', rank = i => c.o[i].ok ? 0 : '#' + i === pk ? 1 : 2, order = c.o.map((o, i) => i).sort((a, b) => rank(a) - rank(b));
+  const rule = so && (window.DRILL_RULES || {})[c.gr];   // a word-order drill: the rule of its set, then the two orders and what is out of place in the wrong one
+  return (rule ? `<p class="ex-h">The rule</p><p class="ex-n rule">${thaiSpans(rule, c.sec)}</p>` : '') +
+    `<p class="ex-h">${so ? 'The two orders' : pk ? 'Why' : 'The choice'}</p><ul class="whyl${so ? ' so' : ''}">` + order.map(i => { const o = c.o[i], mine = '#' + i === pk && !o.ok;
+    return `<li class="${o.ok ? 'yes' : mine ? 'mine' : ''}"><span class="wk">${word(o, 'both')}<span class="wv">${o.ok ? (so ? 'Right order' : 'Fits') : mine ? 'Your pick' : so ? 'Wrong order' : 'Not here'}</span></span>${o.why ? `<p>${thaiSpans(o.why, c.sec)}</p>` : ''}</li>`; }).join('') + '</ul>';
 }
 /* The rating bar, for every kind of card. The line under each button is when the card comes back if that button is picked, so it
    differs from card to card: a new card starts at a day or four, and the gap grows each time the card is known. The owner, 30 Dec 2026:
@@ -2110,10 +2116,11 @@ function dropCard(b){
   persist(); nextCard(); showCard();
 }
 function drillCard(c, q, show, where){
-  const answered = !!q.picked;
-  let h = `<p class="ask">Which one fits the gap? ${where}</p><div class="en-big">${esc(c.en)}</div>`;
-  h += `<div class="word-big phrase">${answered ? filled(c) : gapLine(c, show)}</div><div class="under"></div>`;
-  h += `<div class="opts${c.o.some(o => o.ro.length > 20) ? ' long' : ''}">` + q.options.map((id, i) => {
+  const answered = !!q.picked, so = c.g === 'so';       // so: a word-order drill, the same words twice and one of them put together correctly
+  if (so && !answered) where = where.replace(esc(SEC[c.sec].groups[c.gr]), 'Word order');   // the set's name says what to look for, so it is shown with the answer and not before
+  let h = `<p class="ask">${so ? 'Which one is in the right order?' : 'Which one fits the gap?'} ${where}</p><div class="en-big">${esc(c.en)}</div>`;
+  h += (so ? '' : `<div class="word-big phrase">${answered ? filled(c) : gapLine(c, show)}</div>`) + `<div class="under"></div>`;
+  h += `<div class="opts${so ? ' long so' : c.o.some(o => o.ro.length > 20) ? ' long' : ''}">` + q.options.map((id, i) => {
     const o = c.o[+id.slice(1)]; let cls = 'opt tag';
     if (answered) cls += id === q.ans ? ' right' : id === q.picked ? ' wrong' : ' dim';
     return `<button class="${cls}" data-pick="${id}" ${answered ? 'disabled' : ''}>${word(o, answered ? 'both' : show)}${answered ? '' : `<kbd>${i + 1}</kbd>`}</button>`;
@@ -2121,7 +2128,7 @@ function drillCard(c, q, show, where){
   if (answered){
     h += `<div class="fb ${q.ok ? 'ok' : 'no'}" role="status">
       <p class="fb-head">${q.ok ? 'Correct' : 'Not this one'}</p>
-      <div class="fb-main"><p class="fb-word">${filled(c)}<span class="en">${esc(c.en)}</span></p></div>
+      <div class="fb-main"><p class="fb-word">${so ? word(c, 'both') : filled(c)}<span class="en">${esc(c.en)}</span></p></div>
       ${explain(c, q.picked)}
       <p class="fb-meta">${esc(SEC[c.sec].name)} · ${esc(SEC[c.sec].groups[c.gr])}</p>
       <div class="fb-actions"><button class="say" data-say="${esc(c.th)}">Hear it</button></div>
@@ -2439,7 +2446,7 @@ addEventListener('claude:export', e => { try { e.detail.setRows('#wordlist', BAN
 
 /* ---------- start: the page opens on the start screen. If it is republished while open, a round in progress is kept. ---------- */
 buildControls();
-{ const t = document.querySelector('.top p'); if (t && DRILLS.length) t.innerHTML = `${BANK.length - DRILLS.length} cards from BananaThai INT1 and My notes &amp; videos, plus ${DRILLS.length} usage drills · <a href="journey/index.html">Try the game version</a>`; }
+{ const t = document.querySelector('.top p'); if (t && DRILLS.length) t.innerHTML = `${BANK.length - DRILLS.length} cards from BananaThai INT1 and My notes &amp; videos, plus ${DRILLS.length} drills · <a href="journey/index.html">Try the game version</a>`; }
 /* ---------- Thai Journey: the game layer (store/thaicards/journey.py) ----------
    It sits on top of the page: the cards, the ratings and the due dates are the page's own, and its functions are wrapped,
    not rewritten. What the layer keeps is state.game, saved with the rest of the progress. */
@@ -2581,7 +2588,7 @@ pick = function(id){               // the points are given here, when the answer
   const g = G();
   r.combo = q.ok ? (r.combo || 0) + 1 : 0;
   if (r.combo > g.combo) g.combo = r.combo;
-  gain(q.ok ? (seen ? XP.retry : (byId[q.id].k === 'u' ? XP.drill : XP.right) + Math.min(XP.run, r.combo - 1)) : seen ? XP.missRetry : XP.miss);
+  gain(q.ok ? (seen ? XP.retry : (byId[q.id].k === 'u' && byId[q.id].g !== 'so' ? XP.drill : XP.right) + Math.min(XP.run, r.combo - 1)) : seen ? XP.missRetry : XP.miss);   // a word-order drill has two answers, so it pays as an ordinary card
   if ([5, 10, 25, 50].includes(r.combo)) toast(`<b>${r.combo} right in a row</b><span>Each one is worth ${XP.right + XP.run} XP now</span>`, 'run');
   persist(); renderStatus();
   const x = $('#status .g-xp'); if (x) x.classList.add('hit');

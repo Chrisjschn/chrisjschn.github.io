@@ -16,6 +16,14 @@ set. After the answer it shows the whole sentence with romanization, a note on e
 why it fits or does not, and the sentence word by word. Drills are cards like the rest: same
 ratings, due dates and progress key.
 
+**Word-order drills** (owner, 2 Jan 2027: "take a sentence like this and ask me to identify the correct
+structure ... just 2 answer, with the explanation being which one is structured correctly and why") are nine
+further sets of the Usage drills section, 52 drills, named "Order: ...". Each shows one of his own sentence cards
+in English and two Thai sentences made of the same words: the card's, and an order an English speaker would try.
+After the answer: the sentence, the rule of its set, the two orders with a line on what is out of place in the wrong
+one, and the sentence word by word. The set's name stays off the card until it is answered, since it says what to
+look for. Source and rules: `store/thaicards/drills/order.py`; audits in `drills/AUDITS.md`.
+
 **Not the fleet quiz engine.** This is a different app from `thai-quiz/` (Thai Blitz, the Muay Thai
 one), with its own name, directory, bundle id (`com.chrisjschn.thaicards`) and web path
 (`/thaicards/`). The engine patch scripts, bank validator, screenshot script and usage-stats test
@@ -201,7 +209,7 @@ One thing to a screen, four tabs across the bottom:
   keeps its id for good; audit in `store/thaicards/journey/AUDITS.md`). It fits a phone screen without scrolling. **Quick 5** (owner, 27 Dec 2026: "a
   quick blitz like 5 question button on the Home Screen") sits beside Pick a section: five of today's
   cards, due ones first, and Next round on its results gives five more.
-- **Sections** shows one group at a time (INT1, My notes, Mango, Alphabet, Drills): a row for each of the 50 sections
+- **Sections** shows one group at a time (INT1, My notes, Mango, Alphabet, Drills): a row for each of the 59 sections
   with its progress bar, what is due and up to three stars (every card met, half mastered, four fifths
   mastered). A row plays a round of that section. Custom round and the Word list are reached from here.
 - **Review** is the owner's own list. **Review again** under any answered card puts the card on it
