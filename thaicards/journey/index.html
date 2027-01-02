@@ -541,7 +541,7 @@ body[data-j="round"] .j-bar,body[data-j="round"] .j-tabs,body[data-j="custom"] .
 .g-peek::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);flex:none}
 .g-peek b{font-weight:600;margin-right:auto}
 /* Sections */
-.g-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;background:var(--teal-soft);border-radius:16px;margin-bottom:14px}
+.g-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--teal-soft);border-radius:16px;margin-bottom:14px}   /* three to a row: six groups are two rows, and a name never has to squeeze */
 .g-seg button{border:0;background:none;border-radius:12px;padding:8px 2px;font-weight:600;font-size:.82rem;color:var(--muted);display:grid;gap:0;justify-items:center;white-space:nowrap;min-width:0}
 .g-seg button small{font-weight:500;font-size:.7rem;font-variant-numeric:tabular-nums;white-space:normal;text-align:center}
 .g-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(19,26,51,.12)}
@@ -616,7 +616,7 @@ body[data-j="round"] .j-bar,body[data-j="round"] .j-tabs,body[data-j="custom"] .
 .g-stamp.s-at{--stamp:var(--lcd)}
 .g-stamp.s-at:not(.on) .t{color:var(--ink)}
 .g-stamp.on{border:3px double var(--stamp);color:var(--stamp);transform:rotate(var(--tilt));background:var(--surface)}
-.g-stamp.s-int1{--stamp:#22306b}.g-stamp.s-notes{--stamp:#a3271a}.g-stamp.s-use{--stamp:#0f6b52}.g-stamp.s-mango{--stamp:#6b2d8f}.g-stamp.s-abc{--stamp:#0b5f7a}.g-stamp.s-feat{--stamp:#8a5a00}
+.g-stamp.s-int1{--stamp:#22306b}.g-stamp.s-notes{--stamp:#a3271a}.g-stamp.s-use{--stamp:#0f6b52}.g-stamp.s-mango{--stamp:#6b2d8f}.g-stamp.s-abc{--stamp:#0b5f7a}.g-stamp.s-ev{--stamp:#5b6612}.g-stamp.s-feat{--stamp:#8a5a00}
 .g-more{margin-top:10px}
 .g-more summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:.88rem;width:max-content;border-radius:8px;padding:2px 4px}
 .g-none{margin:6px 0 0;color:var(--muted);font-size:.9rem}
@@ -624,8 +624,8 @@ body[data-j="round"] .j-bar,body[data-j="round"] .j-tabs,body[data-j="custom"] .
 .g-link{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;text-align:left;color:inherit;text-decoration:none;width:100%}
 .g-link::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);flex:none}
 .g-link small{display:block;font-weight:500;color:var(--muted);font-size:.82rem}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g-stamp.s-int1{--stamp:#aab6ff}:root:not([data-theme="light"]) .g-stamp.s-notes{--stamp:#ff9c8e}:root:not([data-theme="light"]) .g-stamp.s-use{--stamp:#6fd8b4}:root:not([data-theme="light"]) .g-stamp.s-mango{--stamp:#d9b3ff}:root:not([data-theme="light"]) .g-stamp.s-abc{--stamp:#7fd3ee}:root:not([data-theme="light"]) .g-stamp.s-feat{--stamp:#ffc533}}
-:root[data-theme="dark"] .g-stamp.s-int1{--stamp:#aab6ff}:root[data-theme="dark"] .g-stamp.s-notes{--stamp:#ff9c8e}:root[data-theme="dark"] .g-stamp.s-use{--stamp:#6fd8b4}:root[data-theme="dark"] .g-stamp.s-mango{--stamp:#d9b3ff}:root[data-theme="dark"] .g-stamp.s-abc{--stamp:#7fd3ee}:root[data-theme="dark"] .g-stamp.s-feat{--stamp:#ffc533}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g-stamp.s-int1{--stamp:#aab6ff}:root:not([data-theme="light"]) .g-stamp.s-notes{--stamp:#ff9c8e}:root:not([data-theme="light"]) .g-stamp.s-use{--stamp:#6fd8b4}:root:not([data-theme="light"]) .g-stamp.s-mango{--stamp:#d9b3ff}:root:not([data-theme="light"]) .g-stamp.s-abc{--stamp:#7fd3ee}:root:not([data-theme="light"]) .g-stamp.s-ev{--stamp:#cfdc7a}:root:not([data-theme="light"]) .g-stamp.s-feat{--stamp:#ffc533}}
+:root[data-theme="dark"] .g-stamp.s-int1{--stamp:#aab6ff}:root[data-theme="dark"] .g-stamp.s-notes{--stamp:#ff9c8e}:root[data-theme="dark"] .g-stamp.s-use{--stamp:#6fd8b4}:root[data-theme="dark"] .g-stamp.s-mango{--stamp:#d9b3ff}:root[data-theme="dark"] .g-stamp.s-abc{--stamp:#7fd3ee}:root[data-theme="dark"] .g-stamp.s-ev{--stamp:#cfdc7a}:root[data-theme="dark"] .g-stamp.s-feat{--stamp:#ffc533}
 .g-toast{position:fixed;z-index:30;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(92vw,440px);background:var(--ink);color:var(--bg);border:0;border-radius:18px;padding:10px 20px 11px;box-shadow:0 10px 30px rgba(10,14,30,.3);display:grid;gap:1px;text-align:center;animation:g-in .25s ease}
 .g-toast b{font:700 1rem var(--display)}
 .g-toast span{font-size:.9rem}
@@ -649,7 +649,8 @@ const SECTIONS = [
     chips:[null, 'First conversation', 'At a café', 'What and who', 'At the market', 'At a restaurant', 'Hobbies', 'Daily routine', 'Appointments']},
   {id:'notes', name:'My notes & videos', short:'My notes', note:'From your study notes and the videos you asked about', grpWord:'Topic', groups:[null, "Morning routine", "Goals & habits", "Time & questions", "Describing", "Verbs", "People & places", "Weather", "Days & work", "Daily routine", "Classifiers", "Colors", "Food & drink", "Animals", "Clothes", "Getting around", "Beach", "Where things are", "Phrases", "Sentences"]},
   {id:'mango', name:'Mango Thai', short:'Mango', note:'From your Mango lessons (Chapter 4)', grpWord:'Lesson', groups:[null, "Finding a place", "Getting across town", "Giving directions", "Landmarks", "Asking for help", "Short answers", "Step by step", "Getting your bearings", "A polite request", "Good manners"]},
-  {id:'abc', name:'Thai alphabet', short:'Alphabet', note:'Reading Thai script, a few letters at a time', grpWord:'Group', groups:[null, "Middle class consonants", "Low class consonants 1", "High class consonants", "Words that sound alike", "Low class consonants 2", "Less common consonants"]}
+  {id:'abc', name:'Thai alphabet', short:'Alphabet', note:'Reading Thai script, a few letters at a time', grpWord:'Group', groups:[null, "Middle class consonants", "Low class consonants 1", "High class consonants", "Words that sound alike", "Low class consonants 2", "Less common consonants"]},
+  {id:'ev', name:'Everyday Thai', short:'Everyday', note:'Common words the other sections leave out', grpWord:'Topic', groups:[null, "When you don't follow", "Things people do", "Head and heart", "What it's like", "Moods", "At the register", "Under the weather", "Small words", "Out and about", "People and home"]}
 ];
 // Usage drills (drills.js, written by store/thaicards/drills/build.py) are a third section: gap sentences, each with its own set of look-alike answers
 const DRILLS = Array.isArray(window.DRILLS) ? window.DRILLS : [];
@@ -1796,7 +1797,107 @@ const BANK = [
 {"id":"ab119","sec":"abc","gr":6,"k":"a","g":"wrd","lt":"ศ","th":"ศูนย์","ro":"sǔun","en":"zero"},
 {"id":"ab120","sec":"abc","gr":6,"k":"a","g":"wrd","lt":"ภ","th":"ภาษา","ro":"phaa-sǎa","en":"language"},
 {"id":"ab121","sec":"abc","gr":6,"k":"a","g":"wrd","lt":"ญ","th":"ญี่ปุ่น","ro":"yîi-bpùn","en":"Japan"},
-{"id":"ab122","sec":"abc","gr":6,"k":"a","g":"snd","lt":"ฬ","th":"ฬ","ro":"law","en":"l: the l in low","say":"ลอ"}
+{"id":"ab122","sec":"abc","gr":6,"k":"a","g":"snd","lt":"ฬ","th":"ฬ","ro":"law","en":"l: the l in low","say":"ลอ"},
+{"id":"ev001","sec":"ev","gr":1,"k":"p","g":"s","th":"แปลว่าอะไร","ro":"bplae wâa à-rai","en":"What does it mean?"},
+{"id":"ev002","sec":"ev","gr":1,"k":"p","g":"s","th":"อันนี้เรียกว่าอะไร","ro":"an níi rîak wâa à-rai","en":"What is this called?"},
+{"id":"ev003","sec":"ev","gr":1,"k":"p","g":"s","th":"พูดอีกทีได้ไหม","ro":"phûut ìik thii dâai mǎi","en":"Can you say it again?"},
+{"id":"ev004","sec":"ev","gr":1,"k":"p","g":"s","th":"เขียนยังไง","ro":"khǐan yang-ngai","en":"How is it written?"},
+{"id":"ev005","sec":"ev","gr":1,"k":"p","g":"s","th":"ถูกไหม","ro":"thùuk mǎi","en":"Is that right?"},
+{"id":"ev006","sec":"ev","gr":1,"k":"p","g":"s","th":"ฟังไม่ทัน","ro":"fang mâi than","en":"I couldn't catch that."},
+{"id":"ev007","sec":"ev","gr":1,"k":"p","g":"s","th":"ไม่รู้","ro":"mâi rúu","en":"I don't know."},
+{"id":"ev008","sec":"ev","gr":1,"k":"p","g":"s","th":"ไม่แน่ใจ","ro":"mâi nâe-jai","en":"I'm not sure."},
+{"id":"ev009","sec":"ev","gr":1,"k":"p","g":"s","th":"พูดไทยได้นิดหน่อย","ro":"phûut thai dâai nít-nòi","en":"I can speak a little Thai."},
+{"id":"ev010","sec":"ev","gr":1,"k":"p","g":"s","th":"อันนี้อ่านว่าอะไร","ro":"an níi àan wâa à-rai","en":"How is this read?"},
+{"id":"ev011","sec":"ev","gr":2,"k":"w","g":"v","th":"ช่วย","ro":"chûai","en":"to help"},
+{"id":"ev012","sec":"ev","gr":2,"k":"w","g":"v","th":"ถาม","ro":"thǎam","en":"to ask (a question)"},
+{"id":"ev013","sec":"ev","gr":2,"k":"w","g":"v","th":"ตอบ","ro":"dtàwp","en":"to answer, to reply"},
+{"id":"ev014","sec":"ev","gr":2,"k":"w","g":"v","th":"เขียน","ro":"khǐan","en":"to write"},
+{"id":"ev015","sec":"ev","gr":2,"k":"w","g":"v","th":"ลอง","ro":"lawng","en":"to try (something out)"},
+{"id":"ev016","sec":"ev","gr":2,"k":"w","g":"v","th":"เลือก","ro":"lûeak","en":"to choose"},
+{"id":"ev017","sec":"ev","gr":2,"k":"w","g":"v","th":"เปลี่ยน","ro":"bplìan","en":"to change, to swap","q":"ev1"},
+{"id":"ev018","sec":"ev","gr":2,"k":"w","g":"v","th":"ส่ง","ro":"sòng","en":"to send"},
+{"id":"ev019","sec":"ev","gr":2,"k":"w","g":"v","th":"เริ่ม","ro":"rôoem","en":"to start, to begin"},
+{"id":"ev020","sec":"ev","gr":2,"k":"w","g":"v","th":"ได้ยิน","ro":"dâai-yin","en":"to hear"},
+{"id":"ev021","sec":"ev","gr":3,"k":"w","g":"v","th":"รู้","ro":"rúu","en":"to know (a fact)"},
+{"id":"ev022","sec":"ev","gr":3,"k":"w","g":"v","th":"จำ","ro":"jam","en":"to remember"},
+{"id":"ev023","sec":"ev","gr":3,"k":"w","g":"v","th":"ลืม","ro":"luem","en":"to forget"},
+{"id":"ev024","sec":"ev","gr":3,"k":"w","g":"v","th":"รัก","ro":"rák","en":"to love"},
+{"id":"ev025","sec":"ev","gr":3,"k":"w","g":"v","th":"รู้สึก","ro":"rúu-sùek","en":"to feel"},
+{"id":"ev026","sec":"ev","gr":3,"k":"w","g":"v","th":"เชื่อ","ro":"chûea","en":"to believe"},
+{"id":"ev027","sec":"ev","gr":3,"k":"w","g":"v","th":"กลัว","ro":"glua","en":"to be afraid (of)"},
+{"id":"ev028","sec":"ev","gr":3,"k":"w","g":"v","th":"หวัง","ro":"wǎng","en":"to hope"},
+{"id":"ev029","sec":"ev","gr":3,"k":"w","g":"v","th":"ต้องการ","ro":"dtâwng-gaan","en":"to need, to want (formal)"},
+{"id":"ev030","sec":"ev","gr":3,"k":"w","g":"v","th":"พยายาม","ro":"phá-yaa-yaam","en":"to try hard, to make an effort"},
+{"id":"ev031","sec":"ev","gr":3,"k":"w","g":"v","th":"สนใจ","ro":"sǒn-jai","en":"to be interested (in)"},
+{"id":"ev032","sec":"ev","gr":3,"k":"w","g":"v","th":"ตัดสินใจ","ro":"dtàt-sǐn-jai","en":"to decide"},
+{"id":"ev033","sec":"ev","gr":4,"k":"w","g":"adj","th":"แพง","ro":"phaeng","en":"expensive"},
+{"id":"ev034","sec":"ev","gr":4,"k":"w","g":"adj","th":"ถูก","ro":"thùuk","en":"cheap"},
+{"id":"ev035","sec":"ev","gr":4,"k":"w","g":"adj","th":"เร็ว","ro":"rew","en":"fast, quick"},
+{"id":"ev036","sec":"ev","gr":4,"k":"w","g":"adj","th":"หนัก","ro":"nàk","en":"heavy"},
+{"id":"ev037","sec":"ev","gr":4,"k":"w","g":"adj","th":"เบา","ro":"bao","en":"light (not heavy)"},
+{"id":"ev038","sec":"ev","gr":4,"k":"w","g":"adj","th":"สกปรก","ro":"sòk-gà-bpròk","en":"dirty"},
+{"id":"ev039","sec":"ev","gr":4,"k":"w","g":"adj","th":"เปียก","ro":"bpìak","en":"wet"},
+{"id":"ev040","sec":"ev","gr":4,"k":"w","g":"adj","th":"สำคัญ","ro":"sǎm-khan","en":"important"},
+{"id":"ev041","sec":"ev","gr":4,"k":"w","g":"adj","th":"ผิด","ro":"phìt","en":"wrong"},
+{"id":"ev042","sec":"ev","gr":4,"k":"w","g":"adj","th":"อันตราย","ro":"an-dtà-raai","en":"dangerous"},
+{"id":"ev043","sec":"ev","gr":5,"k":"w","g":"adj","th":"สนุก","ro":"sà-nùk","en":"fun, enjoyable"},
+{"id":"ev044","sec":"ev","gr":5,"k":"w","g":"adj","th":"เบื่อ","ro":"bùea","en":"bored, fed up"},
+{"id":"ev045","sec":"ev","gr":5,"k":"w","g":"adj","th":"ดีใจ","ro":"dii-jai","en":"glad, pleased","q":"ev2"},
+{"id":"ev046","sec":"ev","gr":5,"k":"w","g":"adj","th":"เสียใจ","ro":"sǐa-jai","en":"sad, sorry (to hear it)"},
+{"id":"ev047","sec":"ev","gr":5,"k":"w","g":"adj","th":"โกรธ","ro":"gròot","en":"angry"},
+{"id":"ev048","sec":"ev","gr":5,"k":"w","g":"adj","th":"ง่วง","ro":"ngûang","en":"sleepy"},
+{"id":"ev049","sec":"ev","gr":5,"k":"w","g":"adj","th":"อิ่ม","ro":"ìm","en":"full (after eating)"},
+{"id":"ev050","sec":"ev","gr":5,"k":"w","g":"adj","th":"หิวน้ำ","ro":"hǐw náam","en":"thirsty"},
+{"id":"ev051","sec":"ev","gr":5,"k":"w","g":"adj","th":"พร้อม","ro":"phráwm","en":"ready"},
+{"id":"ev052","sec":"ev","gr":5,"k":"w","g":"adj","th":"มีความสุข","ro":"mii khwaam-sùk","en":"happy (with life)","q":"ev2"},
+{"id":"ev053","sec":"ev","gr":6,"k":"w","g":"pay","th":"จ่าย","ro":"jàai","en":"to pay"},
+{"id":"ev054","sec":"ev","gr":6,"k":"w","g":"pay","th":"โอน","ro":"oon","en":"to transfer (money)"},
+{"id":"ev055","sec":"ev","gr":6,"k":"w","g":"pay","th":"สแกน","ro":"sà-gaen","en":"to scan (a code)"},
+{"id":"ev056","sec":"ev","gr":6,"k":"w","g":"pay","th":"เงินสด","ro":"ngoen sòt","en":"cash"},
+{"id":"ev057","sec":"ev","gr":6,"k":"w","g":"pay","th":"เงินทอน","ro":"ngoen thawn","en":"change (money back)","q":"ev1"},
+{"id":"ev058","sec":"ev","gr":6,"k":"w","g":"pay","th":"ใบเสร็จ","ro":"bai sèt","en":"receipt"},
+{"id":"ev059","sec":"ev","gr":6,"k":"w","g":"pay","th":"บัตร","ro":"bàt","en":"card"},
+{"id":"ev060","sec":"ev","gr":6,"k":"p","g":"s","th":"ลดได้ไหม","ro":"lót dâai mǎi","en":"Can you lower the price?"},
+{"id":"ev061","sec":"ev","gr":6,"k":"p","g":"s","th":"แพงไป","ro":"phaeng bpai","en":"It's too expensive."},
+{"id":"ev062","sec":"ev","gr":6,"k":"p","g":"s","th":"ลองได้ไหม","ro":"lawng dâai mǎi","en":"Can I try it on?"},
+{"id":"ev063","sec":"ev","gr":7,"k":"w","g":"n","th":"หัว","ro":"hǔa","en":"head"},
+{"id":"ev064","sec":"ev","gr":7,"k":"w","g":"n","th":"ท้อง","ro":"tháwng","en":"stomach, belly"},
+{"id":"ev065","sec":"ev","gr":7,"k":"w","g":"n","th":"คอ","ro":"khaw","en":"neck, throat"},
+{"id":"ev066","sec":"ev","gr":7,"k":"w","g":"n","th":"ยา","ro":"yaa","en":"medicine"},
+{"id":"ev067","sec":"ev","gr":7,"k":"w","g":"n","th":"หมอ","ro":"mǎw","en":"doctor"},
+{"id":"ev068","sec":"ev","gr":7,"k":"w","g":"n","th":"ร้านขายยา","ro":"ráan khǎai yaa","en":"pharmacy"},
+{"id":"ev069","sec":"ev","gr":7,"k":"w","g":"ail","th":"ปวดหัว","ro":"bpùat hǔa","en":"to have a headache"},
+{"id":"ev070","sec":"ev","gr":7,"k":"w","g":"ail","th":"ท้องเสีย","ro":"tháwng sǐa","en":"to have diarrhea"},
+{"id":"ev071","sec":"ev","gr":7,"k":"w","g":"ail","th":"เป็นไข้","ro":"bpen khâi","en":"to have a fever"},
+{"id":"ev072","sec":"ev","gr":7,"k":"w","g":"ail","th":"เป็นหวัด","ro":"bpen wàt","en":"to have a cold"},
+{"id":"ev073","sec":"ev","gr":8,"k":"w","g":"x","th":"ก็เลย","ro":"gâw loei","en":"so (as a result)"},
+{"id":"ev074","sec":"ev","gr":8,"k":"w","g":"x","th":"ตั้งแต่","ro":"dtâng-dtàe","en":"since, from (a time)"},
+{"id":"ev075","sec":"ev","gr":8,"k":"w","g":"x","th":"จนถึง","ro":"jon thǔeng","en":"until, up to"},
+{"id":"ev076","sec":"ev","gr":8,"k":"w","g":"x","th":"เกี่ยวกับ","ro":"gìao-gàp","en":"about (concerning)"},
+{"id":"ev077","sec":"ev","gr":8,"k":"w","g":"x","th":"เท่านั้น","ro":"thâo-nán","en":"only"},
+{"id":"ev078","sec":"ev","gr":8,"k":"w","g":"x","th":"จริงๆ","ro":"jing-jing","en":"really"},
+{"id":"ev079","sec":"ev","gr":8,"k":"w","g":"x","th":"เกินไป","ro":"gooen bpai","en":"too (much)"},
+{"id":"ev080","sec":"ev","gr":8,"k":"w","g":"x","th":"บ่อย","ro":"bòi","en":"often"},
+{"id":"ev081","sec":"ev","gr":8,"k":"w","g":"x","th":"เอง","ro":"eeng","en":"oneself, by oneself"},
+{"id":"ev082","sec":"ev","gr":8,"k":"w","g":"x","th":"ไม่ต้อง","ro":"mâi dtâwng","en":"no need to"},
+{"id":"ev083","sec":"ev","gr":9,"k":"w","g":"go","th":"แท็กซี่","ro":"tháek-sîi","en":"taxi"},
+{"id":"ev084","sec":"ev","gr":9,"k":"w","g":"go","th":"ที่อยู่","ro":"thîi yùu","en":"address"},
+{"id":"ev085","sec":"ev","gr":9,"k":"w","g":"go","th":"รถติด","ro":"rót dtìt","en":"traffic jam"},
+{"id":"ev086","sec":"ev","gr":9,"k":"w","g":"go","th":"ซอย","ro":"soi","en":"lane, side street"},
+{"id":"ev087","sec":"ev","gr":9,"k":"w","g":"go","th":"สี่แยก","ro":"sìi yâek","en":"crossroads, intersection"},
+{"id":"ev088","sec":"ev","gr":9,"k":"w","g":"go","th":"ไฟแดง","ro":"fai daeng","en":"traffic light"},
+{"id":"ev089","sec":"ev","gr":9,"k":"w","g":"go","th":"ห้าง","ro":"hâang","en":"mall, department store"},
+{"id":"ev090","sec":"ev","gr":9,"k":"p","g":"s","th":"เปิดมิเตอร์ด้วย","ro":"bpòoet mí-dtooe dûai","en":"Please use the meter."},
+{"id":"ev091","sec":"ev","gr":9,"k":"p","g":"s","th":"จอดตรงนี้","ro":"jàwt dtrong níi","en":"Stop here, please."},
+{"id":"ev092","sec":"ev","gr":9,"k":"p","g":"s","th":"ไปยังไง","ro":"bpai yang-ngai","en":"How do I get there?"},
+{"id":"ev093","sec":"ev","gr":10,"k":"w","g":"pp","th":"ครอบครัว","ro":"khrâwp-khrua","en":"family"},
+{"id":"ev094","sec":"ev","gr":10,"k":"w","g":"pp","th":"พี่","ro":"phîi","en":"older brother or sister"},
+{"id":"ev095","sec":"ev","gr":10,"k":"w","g":"pp","th":"น้อง","ro":"náwng","en":"younger brother or sister"},
+{"id":"ev096","sec":"ev","gr":10,"k":"w","g":"pp","th":"ทุกคน","ro":"thúk khon","en":"everyone"},
+{"id":"ev097","sec":"ev","gr":10,"k":"w","g":"n","th":"ประตู","ro":"bprà-dtuu","en":"door"},
+{"id":"ev098","sec":"ev","gr":10,"k":"w","g":"n","th":"กุญแจ","ro":"gun-jae","en":"key"},
+{"id":"ev099","sec":"ev","gr":10,"k":"w","g":"n","th":"แอร์","ro":"ae","en":"air conditioning"},
+{"id":"ev100","sec":"ev","gr":10,"k":"w","g":"n","th":"รหัส","ro":"rá-hàt","en":"password, code"}
 ];
 BANK.push(...DRILLS);
 // Explanations live in explanations.json, one record per card: id, p = parts [Thai, romanization, meaning], n = note, e = example [Thai, romanization, English]

@@ -75,6 +75,14 @@ do not know it.
   it out from the Thai as written and gives a card the button only when its reading matches the
   card's romanization syllable for syllable, so a word the rules do not reach has none; it writes
   `spelling.js`, which both pages load.
+- **Everyday Thai** is a section this repo adds (owner, 2 Jan 2027: "Can you do a check to see if
+  there are common words and phrases we are missing ?", and to the offer of the 100 most useful as a
+  new section, "Go for it"). 100 cards in ten topics (ids `ev001` and up, kept for good), the words
+  chosen from the missing lists of `store/thaicards/qc/coverage-report.txt` where his deck was
+  thinnest: asking about the Thai itself (แปลว่าอะไร), everyday verbs, describing words, moods,
+  paying, health, small joining words, getting around, people and home. Its source is
+  `store/thaicards/everyday.py` (rules at the top), which `import.py` applies after `alphabet.py`.
+  None of it is his own material, which every note in the other added sections can say of theirs.
 - **Thai alphabet** is a section this repo adds (owner, 31 Dec 2026: "a section in the Thai journey
   app for learning the alphabet. Let's start with the most frequently used middle class
   consonants"). Until it, every card showed its romanization and nothing asked him to read a
@@ -209,7 +217,7 @@ One thing to a screen, four tabs across the bottom:
   keeps its id for good; audit in `store/thaicards/journey/AUDITS.md`). It fits a phone screen without scrolling. **Quick 5** (owner, 27 Dec 2026: "a
   quick blitz like 5 question button on the Home Screen") sits beside Pick a section: five of today's
   cards, due ones first, and Next round on its results gives five more.
-- **Sections** shows one group at a time (INT1, My notes, Mango, Alphabet, Drills): a row for each of the 59 sections
+- **Sections** shows one group at a time (INT1, My notes, Mango, Alphabet, Everyday, Drills): a row for each of the 69 sections
   with its progress bar, what is due and up to three stars (every card met, half mastered, four fifths
   mastered). A row plays a round of that section. Custom round and the Word list are reached from here.
 - **Review** is the owner's own list. **Review again** under any answered card puts the card on it
