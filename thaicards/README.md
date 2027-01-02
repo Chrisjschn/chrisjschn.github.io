@@ -217,6 +217,13 @@ One thing to a screen, four tabs across the bottom:
   keeps its id for good; audit in `store/thaicards/journey/AUDITS.md`). It fits a phone screen without scrolling. **Quick 5** (owner, 27 Dec 2026: "a
   quick blitz like 5 question button on the Home Screen") sits beside Pick a section: five of today's
   cards, due ones first, and Next round on its results gives five more.
+- **A round holds what is due and what is new** (owner, 2 Jan 2027: "it seems like the app is not doing a
+  good job of tracking what I already did and marked as easy"). A card rated Good or Easy is put off to a
+  later day and does not come back to fill a round; before this a section smaller than a round was
+  played whole every time. A section with nothing due says when its next card comes back, and a second
+  tap plays it ahead of time; the results screen then offers Practise ahead in place of Next round. The
+  Review list is played whole, due or not. The rule itself is in the page (`addons.py`, item 9), so
+  Thai Cards has it too.
 - **Sections** shows one group at a time (INT1, My notes, Mango, Alphabet, Everyday, Drills): a row for each of the 69 sections
   with its progress bar, what is due and up to three stars (every card met, half mastered, four fifths
   mastered). A row plays a round of that section. Custom round and the Word list are reached from here.

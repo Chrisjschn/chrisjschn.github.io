@@ -1751,9 +1751,10 @@ function plan(id){                 // days until the card returns for each ratin
 const span = n => n === 1 ? '1 day' : n < 30 ? n + ' days' : n < 365 ? (n / 30.4).toFixed(1).replace('.0', '') + ' mo' : '1 year';
 function dueText(id){ const d = dueOf(id); if (d === null) return 'New'; const n = d - today(); return n <= 0 ? 'Due now' : 'Due in ' + span(n); }
 function tally(cards){ const t = today(), o = {due: 0, fresh: 0, later: 0}; for (const c of cards){ const d = dueOf(c.id); o[d === null ? 'fresh' : d <= t ? 'due' : 'later']++; } return o; }
-function draw(ids, n){             // due cards first, then new ones, then the ones due soonest
+function draw(ids, n){             // due cards first, then new ones; the ones put off to a later day only when nothing is due or new
   const t = today(), key = id => { const d = dueOf(id); return d === null ? 0.5 + letterWait(id) : d <= t ? 0 : d - t; };
-  return shuffle(shuffle(ids.slice()).sort((a, b) => key(a) - key(b)).slice(0, n));
+  const ready = ids.filter(id => { const d = dueOf(id); return d === null || d <= t; });
+  return shuffle(shuffle((ready.length ? ready : ids).slice()).sort((a, b) => key(a) - key(b)).slice(0, n));
 }
 function newRound(ids){
   const list = letterOrder(ids ? shuffle(ids.slice()) : draw(pool().map(c => c.id), +state.settings.len));

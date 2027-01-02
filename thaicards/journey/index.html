@@ -2004,9 +2004,10 @@ function plan(id){                 // days until the card returns for each ratin
 const span = n => n === 1 ? '1 day' : n < 30 ? n + ' days' : n < 365 ? (n / 30.4).toFixed(1).replace('.0', '') + ' mo' : '1 year';
 function dueText(id){ const d = dueOf(id); if (d === null) return 'New'; const n = d - today(); return n <= 0 ? 'Due now' : 'Due in ' + span(n); }
 function tally(cards){ const t = today(), o = {due: 0, fresh: 0, later: 0}; for (const c of cards){ const d = dueOf(c.id); o[d === null ? 'fresh' : d <= t ? 'due' : 'later']++; } return o; }
-function draw(ids, n){             // due cards first, then new ones, then the ones due soonest
+function draw(ids, n){             // due cards first, then new ones; the ones put off to a later day only when nothing is due or new
   const t = today(), key = id => { const d = dueOf(id); return d === null ? 0.5 + letterWait(id) : d <= t ? 0 : d - t; };
-  return shuffle(shuffle(ids.slice()).sort((a, b) => key(a) - key(b)).slice(0, n));
+  const ready = ids.filter(id => { const d = dueOf(id); return d === null || d <= t; });
+  return shuffle(shuffle((ready.length ? ready : ids).slice()).sort((a, b) => key(a) - key(b)).slice(0, n));
 }
 function newRound(ids){
   const list = letterOrder(ids ? shuffle(ids.slice()) : draw(pool().map(c => c.id), +state.settings.len));
@@ -2635,7 +2636,7 @@ const dayText = d => new Date(d * 864e5).toLocaleDateString('en-GB', {day: 'nume
 let toastT = null; const toastQ = [];
 function toast(html, kind){        // one waiting toast of a kind, three waiting at most: a toast is news, and old news is dropped
   if (kind) for (let i = toastQ.length - 1; i >= 0; i--) if (toastQ[i].kind === kind) toastQ.splice(i, 1);
-  if (kind === 'stop'){ toastQ.unshift({html, kind}); nextToast(); return; }   // an arrival is shown at once
+  if (kind === 'stop' || kind === 'ahead'){ toastQ.unshift({html, kind}); nextToast(); return; }   // an arrival is shown at once, and so is the answer to a tap that started nothing
   toastQ.push({html, kind}); while (toastQ.length > 3) toastQ.shift();
   if (!toastT) nextToast();
 }
@@ -2671,12 +2672,27 @@ function srcCards(s){
   if (s.t === 'flag') return flagged();
   return s.t === 'custom' ? pool() : deckNow();
 }
-const srcName = s => s.n ? 'Quick ' + s.n : s.t === 'unit' ? `${UNIT[s.key].tag}: ${UNIT[s.key].name}` : s.t === 'flag' ? 'Review list' : s.t === 'custom' ? 'Custom round' : "Today's cards";
+const srcName = s => (s.ahead ? 'Ahead of time · ' : '') + (s.n ? 'Quick ' + s.n : s.t === 'unit' ? `${UNIT[s.key].tag}: ${UNIT[s.key].name}` : s.t === 'flag' ? 'Review list' : s.t === 'custom' ? 'Custom round' : "Today's cards");
+/* A round holds what is due and what is new (draw, in the page). When a section, or the whole deck, has neither, every card in it
+   has been put off to a later day: the first tap says when the next one comes back, and a second tap plays them ahead of time.
+   The owner, 2 Jan 2027: "it seems like the app is not doing a good job of tracking what I already did and marked as easy":
+   a section smaller than a round used to come back whole each time, the cards just rated Easy among them. */
+const readyIn = cs => { const t = today(); return cs.filter(c => { const d = dueOf(c.id); return d === null || d <= t; }).length; };
+const backIn = cs => { const t = today(); let n = Infinity; for (const c of cs){ const d = dueOf(c.id); if (d !== null && d > t) n = Math.min(n, d - t); } return n === Infinity ? '' : n === 1 ? 'tomorrow' : 'in ' + span(n); };
+let aheadAsk = null;
 function startFrom(s){
   let cs = srcCards(s); const pic = state.settings.dir === 'pic'; if (pic) cs = cs.filter(c => c.img);
   if (!cs.length){ toast(`<b>Nothing to play here</b><span>${pic ? 'No picture cards in this one. Change the question style under Custom round.' : 'No cards in this one.'}</span>`); return; }
+  if (s.t !== 'flag' && !readyIn(cs)){                          // the review list is his own choice of cards, due or not
+    const key = s.t + ':' + (s.key || '') + ':' + (s.n || ''), asked = aheadAsk && aheadAsk.key === key && Date.now() - aheadAsk.at < 8000;
+    if (!s.ahead && !asked){ aheadAsk = {key, at: Date.now()}; toast(`<b>Nothing due here</b><span>The next card comes back ${backIn(cs)}. Tap again to practise ahead.</span>`, 'ahead'); return; }
+    s = Object.assign({}, s, {ahead: 1});
+  } else if (s.ahead){ s = Object.assign({}, s); delete s.ahead; }
+  aheadAsk = null;
   gsrc = s; state.view = 'play'; state.mode = 'play'; starting = true;
-  try { newRound(draw(cs.map(c => c.id), s.n || (s.t === 'flag' ? 40 : +state.settings.len))); } finally { starting = false; }
+  const ids = cs.map(c => c.id), t0 = today(), soon = id => { const d = dueOf(id); return d === null ? 0.5 : d <= t0 ? 0 : d - t0; };
+  const list = s.t === 'flag' ? shuffle(shuffle(ids).sort((a, b) => soon(a) - soon(b)).slice(0, 40)) : draw(ids, s.n || +state.settings.len);   // the review list is played whole, due or not
+  try { newRound(list); } finally { starting = false; }
   renderView(); toTop(); $('#card').focus({preventScroll: true});
 }
 const flagBtn = id => { const on = !!G().flag[id]; return `<button class="g-flag" data-g="flag:${id}" aria-pressed="${on}">${on ? 'On your review list' : 'Review again'}</button>`; };
@@ -2747,7 +2763,7 @@ renderDone = function(){           // the end of a round: what it earned and whe
     (r.stamps = r.stamps || []).push(...checkStamps(true));  // quietly: this screen lists them
     persist(); renderStatus();
   }
-  const left = tally(srcCards(gsrc));
+  const left = tally(srcCards(gsrc)), more = left.due + left.fresh > 0 || gsrc.t === 'flag' || gsrc.t === 'custom';   // anything still due or new where this round came from
   let h = `<div class="done">
     <h2>${!r.total ? 'No cards here' : r.clean ? 'Clean run' : wrong ? 'Round finished' : 'Every card right first time'}</h2>
     <div class="score g-score"><div><b>${r.total - wrong}/${r.total}</b><span>right first try</span></div><div><b>+${r.xp || 0}</b><span>XP earned</span></div><div><b>${r.best}</b><span>longest streak</span></div></div>
@@ -2758,8 +2774,8 @@ renderDone = function(){           // the end of a round: what it earned and whe
     h += `<p>Missed, or rated Again:</p><ul class="g-miss">` + missed.map(id => { const c = byId[id];
       return `<li><span class="th" lang="th">${esc(c.th)}</span><small>${esc(c.ro)} · ${esc(c.en)}</small>${flagBtn(id)}</li>`; }).join('') + `</ul>`;
   }
-  h += `<div class="actions">${missed.length ? `<button class="primary" data-act="missed">Practise those ${missed.length}</button>` : ''}<button class="${missed.length ? 'ghost' : 'primary'}" data-g="next">Next round</button><button class="ghost" data-g="home">Done</button></div>
-    <p class="fb-meta">${r.bonus ? `The XP includes ${r.fin || XP.round} for finishing${r.clean ? ` and ${XP.clean} for none missed` : ''}. ` : ''}${esc(srcName(gsrc))}: ${left.due} still due today, ${left.fresh} new.</p></div>`;
+  h += `<div class="actions">${missed.length ? `<button class="primary" data-act="missed">Practise those ${missed.length}</button>` : ''}<button class="${missed.length || !more ? 'ghost' : 'primary'}" data-g="${more ? 'next' : 'ahead'}">${more ? 'Next round' : 'Practise ahead'}</button><button class="${more ? 'ghost' : 'primary'}" data-g="home">Done</button></div>
+    <p class="fb-meta">${r.bonus ? `The XP includes ${r.fin || XP.round} for finishing${r.clean ? ` and ${XP.clean} for none missed` : ''}. ` : ''}${esc(srcName(gsrc))}: ${left.due} still due today, ${left.fresh} new.${more ? '' : ` Nothing else here is due: the next card comes back ${backIn(srcCards(gsrc))}.`}</p></div>`;
   $('#card').innerHTML = h;
   state.lastMissed = missed;
 };
@@ -2929,6 +2945,7 @@ document.addEventListener('click', e => {
   else if (what === 'fixback'){ delete G().fix[a]; delete state.gone[a]; persist(); renderHome(); chrome(); }
   else if (what === 'unit') startFrom({t: 'unit', key: a + ':' + n});
   else if (what === 'next'){ if (gsrc.t === 'custom'){ state.mode = 'play'; newRound(); toTop(); } else startFrom(gsrc); }
+  else if (what === 'ahead') startFrom(Object.assign({}, gsrc, {ahead: 1}));
   else if (what === 'goal'){ G().goal = +a; persist(); renderPass(); }
   else if (what === 'flag'){
     const f = G().flag; if (f[a]) delete f[a]; else f[a] = 1; persist();
