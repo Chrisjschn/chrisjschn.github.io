@@ -1858,9 +1858,13 @@ applySettings(saved.settings);
 
 /* ---------- speech (only if this device has a Thai voice) ---------- */
 let thVoice = null;
+/* In the iPhone app the shell reads Thai aloud itself (the Speaker plugin): a web view's speech is muted by the
+   ring/silent switch, and Hear it was silent on the owner's phone. On the web there is no plugin and the page speaks. */
+const shellVoice = () => { const C = window.Capacitor; return (C && C.Plugins && C.Plugins.Speaker) || null; };
+let shellSpeaks = false;   // the shell has said it has a Thai voice
 function loadVoices(){
   try {
-    thVoice = speechSynthesis.getVoices().find(v => /^th([-_]|$)/i.test(v.lang)) || null;
+    thVoice = shellSpeaks ? { shell: true } : (speechSynthesis.getVoices().find(v => /^th([-_]|$)/i.test(v.lang)) || null);
     document.documentElement.classList.toggle('has-voice', !!thVoice);
     const n = $('#voice-note'); if (n) n.textContent = thVoice ? '' : 'No Thai voice was found on this device, so the Hear it buttons are hidden and Listen cards show the Thai instead.';
     const q = state.round && state.round.cur; if (state.mode === 'play' && q && q.dir === 'lis' && !q.picked) renderCard();
@@ -1868,9 +1872,17 @@ function loadVoices(){
 }
 if ('speechSynthesis' in window){ loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch(e){} }
 else { const n = $('#voice-note'); if (n) n.textContent = 'This browser cannot read Thai aloud, so the Hear it buttons are hidden and Listen cards show the Thai instead.'; }
+let spoken = null;   // the utterance being said is kept: one that is let go can be dropped before it is heard
 function say(text){
-  try { const u = new SpeechSynthesisUtterance(text); u.lang = 'th-TH'; if (thVoice) u.voice = thVoice; u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e){}
+  if (shellSpeaks){ try { Promise.resolve(shellVoice().speak({ text: String(text), rate: 0.85 })).catch(() => {}); } catch(e){} return; }
+  try {
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'th-TH'; if (thVoice) u.voice = thVoice; u.rate = 0.85; spoken = u;
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();   // only what is being said: a cancel() straight before speak() can swallow the new line in WebKit
+    speechSynthesis.speak(u);
+  } catch(e){}
 }
+(function(){ const P = shellVoice(); if (!P) return;
+  try { Promise.resolve(P.voice()).then(r => { if (r && r.thai){ shellSpeaks = true; loadVoices(); } }).catch(() => {}); } catch(e){} })();
 
 /* ---------- round logic ---------- */
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }

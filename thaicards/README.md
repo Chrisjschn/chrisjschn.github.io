@@ -250,7 +250,10 @@ order on the Northern Line: no corrections); none of it by a native speaker.
 
 No service worker (the page is not a PWA, so there is no `VERSION` to bump; in the app the files are
 bundled), no `data/` directory, no telemetry, no network at all. Speech uses the device's own Thai
-voice through `speechSynthesis`; nothing leaves the phone.
+voice; nothing leaves the phone. On the web that is the browser's `speechSynthesis`. In the iPhone apps
+it is the shell's Speaker plugin (`store/thaicards/speaker-plugin.py`), since 2 Jan 2027, when the owner
+reported Hear it silent in Thai Journey: the app speaks through `AVSpeechSynthesizer` on a playback audio
+session, so the ring/silent switch does not mute it.
 
 ## Run and test
 
